@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useState, useMemo } from "react";
 import {
@@ -72,7 +72,7 @@ export default function ContactInfoSidebar({
   const phone = isGroup ? null : otherUser?.phone || "+91 98765 43210";
   const about = isGroup
     ? conversation.description || "Group created for collaborative chat"
-    : otherUser?.about || "Hey there! I am using WhatsApp.";
+    : otherUser?.about || "Hey there! I am using PulseChat.";
 
   const avatar = isGroup ? conversation.avatar : otherUser?.avatar;
 
@@ -114,8 +114,8 @@ export default function ContactInfoSidebar({
   };
 
   const handleReport = () => {
-    if (confirm(`Report ${title} to WhatsApp? The last 5 messages will be forwarded to WhatsApp security.`)) {
-      alert("Report submitted. Thank you for keeping WhatsApp secure.");
+    if (confirm(`Report ${title} to PulseChat? The last 5 messages will be forwarded to PulseChat security.`)) {
+      alert("Report submitted. Thank you for keeping PulseChat secure.");
     }
   };
 
@@ -133,41 +133,41 @@ export default function ContactInfoSidebar({
   };
 
   return (
-    <aside className="fixed inset-0 z-40 md:relative md:inset-auto md:w-[360px] lg:w-[380px] h-full bg-[#111b21] border-l border-[#222e35] flex flex-col overflow-hidden text-[#e9edef] flex-shrink-0 animate-in slide-in-from-right duration-200 shadow-2xl md:shadow-none">
+    <aside className="fixed inset-0 z-40 md:relative md:inset-auto md:w-[360px] lg:w-[380px] h-full bg-[#081422] border-l border-[#162940] flex flex-col overflow-hidden text-[#e9edef] flex-shrink-0 animate-in slide-in-from-right duration-200 shadow-2xl md:shadow-none">
       {/* 1. Header with Close Button */}
-      <div className="h-[60px] min-h-[60px] max-h-[60px] px-4 bg-[#202c33] border-b border-[#222e35] flex items-center justify-between flex-shrink-0">
+      <div className="h-[60px] min-h-[60px] max-h-[60px] px-4 bg-[#0d1d31] border-b border-[#162940] flex items-center justify-between flex-shrink-0">
         <h3 className="font-semibold text-sm text-[#e9edef]">
           {isGroup ? "Group info" : "Contact info"}
         </h3>
         <button
           type="button"
           onClick={onClose}
-          className="p-1.5 rounded-full hover:bg-[#2a3942] text-[#8696a0] hover:text-[#e9edef] transition-colors"
+          className="p-1.5 rounded-full hover:bg-[#172b45] text-[#8696a0] hover:text-[#e9edef] transition-colors"
         >
           <X className="w-5 h-5" />
         </button>
       </div>
 
       {/* 2. Scrollable Body */}
-      <div className="flex-1 overflow-y-auto divide-y divide-[#222e35]/70 space-y-2">
+      <div className="flex-1 overflow-y-auto divide-y divide-[#162940]/70 space-y-2">
         {/* Profile Card */}
-        <div className="p-6 flex flex-col items-center text-center bg-[#111b21]">
+        <div className="p-6 flex flex-col items-center text-center bg-[#081422]">
           <div className="relative mb-4">
             {avatar ? (
               <img
                 src={avatar}
                 alt={title}
-                className="w-32 h-32 rounded-full object-cover ring-4 ring-[#202c33] shadow-lg"
+                className="w-32 h-32 rounded-full object-cover ring-4 ring-[#0d1d31] shadow-lg"
               />
             ) : (
-              <div className="w-32 h-32 rounded-full bg-[#534b3e] flex items-center justify-center text-white font-bold text-4xl shadow-lg ring-4 ring-[#202c33]">
+              <div className="w-32 h-32 rounded-full bg-[#534b3e] flex items-center justify-center text-white font-bold text-4xl shadow-lg ring-4 ring-[#0d1d31]">
                 {isGroup ? <Users className="w-16 h-16 text-[#d1d7db]" /> : getInitials(title)}
               </div>
             )}
 
             {!isGroup && (
               <span
-                className={`absolute bottom-1 right-2 w-5 h-5 rounded-full border-3 border-[#111b21] ${
+                className={`absolute bottom-1 right-2 w-5 h-5 rounded-full border-3 border-[#081422] ${
                   isOtherUserOnline ? "bg-[#25d366]" : "bg-[#8696a0]"
                 }`}
               />
@@ -177,7 +177,7 @@ export default function ContactInfoSidebar({
           <h2 className="text-lg font-bold text-white flex items-center gap-2">
             <span>{title}</span>
             {isGroup && (
-              <span className="text-[10px] font-semibold uppercase px-2 py-0.5 rounded-md bg-[#103629] text-[#25d366] border border-[#25d366]/20">
+              <span className="text-[10px] font-semibold uppercase px-2 py-0.5 rounded-md bg-[#3b0d14] text-[#ef4444] border border-[#D9232E]/20">
                 Group
               </span>
             )}
@@ -189,7 +189,7 @@ export default function ContactInfoSidebar({
             </p>
           )}
 
-          <p className="text-xs text-[#00a884] font-medium mt-1">
+          <p className="text-xs text-[#D9232E] font-medium mt-1">
             {isGroup
               ? `${conversation.members?.length || 0} participants`
               : isOtherUserOnline
@@ -202,9 +202,9 @@ export default function ContactInfoSidebar({
             <button
               type="button"
               onClick={onStartVoiceCall}
-              className="flex flex-col items-center gap-1.5 text-xs text-[#00a884] hover:text-[#25d366] transition-colors group active:scale-95"
+              className="flex flex-col items-center gap-1.5 text-xs text-[#D9232E] hover:text-[#ef4444] transition-colors group active:scale-95"
             >
-              <div className="w-10 h-10 rounded-full bg-[#202c33] group-hover:bg-[#2a3942] flex items-center justify-center border border-[#2a3942] shadow-xs">
+              <div className="w-10 h-10 rounded-full bg-[#0d1d31] group-hover:bg-[#172b45] flex items-center justify-center border border-[#172b45] shadow-xs">
                 <Phone className="w-4 h-4" />
               </div>
               <span className="text-[11px] font-medium text-[#d1d7db]">Audio</span>
@@ -213,9 +213,9 @@ export default function ContactInfoSidebar({
             <button
               type="button"
               onClick={onStartVideoCall}
-              className="flex flex-col items-center gap-1.5 text-xs text-[#00a884] hover:text-[#25d366] transition-colors group active:scale-95"
+              className="flex flex-col items-center gap-1.5 text-xs text-[#D9232E] hover:text-[#ef4444] transition-colors group active:scale-95"
             >
-              <div className="w-10 h-10 rounded-full bg-[#202c33] group-hover:bg-[#2a3942] flex items-center justify-center border border-[#2a3942] shadow-xs">
+              <div className="w-10 h-10 rounded-full bg-[#0d1d31] group-hover:bg-[#172b45] flex items-center justify-center border border-[#172b45] shadow-xs">
                 <Video className="w-4 h-4" />
               </div>
               <span className="text-[11px] font-medium text-[#d1d7db]">Video</span>
@@ -226,7 +226,7 @@ export default function ContactInfoSidebar({
               onClick={onOpenSearch}
               className="flex flex-col items-center gap-1.5 text-xs text-[#8696a0] hover:text-[#e9edef] transition-colors group active:scale-95"
             >
-              <div className="w-10 h-10 rounded-full bg-[#202c33] group-hover:bg-[#2a3942] flex items-center justify-center border border-[#2a3942] shadow-xs">
+              <div className="w-10 h-10 rounded-full bg-[#0d1d31] group-hover:bg-[#172b45] flex items-center justify-center border border-[#172b45] shadow-xs">
                 <Search className="w-4 h-4 text-[#aebac1]" />
               </div>
               <span className="text-[11px] font-medium text-[#d1d7db]">Search</span>
@@ -235,12 +235,12 @@ export default function ContactInfoSidebar({
         </div>
 
         {/* About & Phone Section */}
-        <div className="p-4 bg-[#111b21] space-y-3">
+        <div className="p-4 bg-[#081422] space-y-3">
           <div>
             <span className="text-xs font-semibold text-[#8696a0] uppercase tracking-wider block mb-1">
               {isGroup ? "Group Description" : "About"}
             </span>
-            <p className="text-xs sm:text-sm text-[#e9edef] leading-relaxed bg-[#202c33]/50 p-2.5 rounded-lg border border-[#2a3942]/40">
+            <p className="text-xs sm:text-sm text-[#e9edef] leading-relaxed bg-[#0d1d31]/50 p-2.5 rounded-lg border border-[#172b45]/40">
               {about}
             </p>
           </div>
@@ -256,12 +256,12 @@ export default function ContactInfoSidebar({
         </div>
 
         {/* Media, Links & Docs Drawer */}
-        <div className="p-4 bg-[#111b21]">
+        <div className="p-4 bg-[#081422]">
           <div className="flex items-center justify-between mb-3">
             <span className="text-xs font-semibold text-[#8696a0] uppercase tracking-wider">
               Media, links and docs
             </span>
-            <div className="flex items-center gap-1 text-xs text-[#00a884]">
+            <div className="flex items-center gap-1 text-xs text-[#D9232E]">
               <span>{sharedMedia.length + sharedDocs.length + sharedLinks.length}</span>
               <ChevronRight className="w-3.5 h-3.5" />
             </div>
@@ -282,8 +282,8 @@ export default function ContactInfoSidebar({
                   onClick={() => setActiveMediaTab(tab.id)}
                   className={`flex-1 py-1 px-2 rounded-lg text-[11px] font-medium flex items-center justify-center gap-1 transition-all ${
                     activeMediaTab === tab.id
-                      ? "bg-[#202c33] text-[#00a884] border border-[#2a3942]"
-                      : "bg-[#111b21] text-[#8696a0] hover:text-[#d1d7db]"
+                      ? "bg-[#0d1d31] text-[#D9232E] border border-[#172b45]"
+                      : "bg-[#081422] text-[#8696a0] hover:text-[#d1d7db]"
                   }`}
                 >
                   <IconComp className="w-3 h-3" />
@@ -297,7 +297,7 @@ export default function ContactInfoSidebar({
           {activeMediaTab === "media" && (
             <div>
               {sharedMedia.length === 0 ? (
-                <div className="p-4 text-center text-xs text-[#8696a0] bg-[#202c33]/40 rounded-xl border border-[#2a3942]/40">
+                <div className="p-4 text-center text-xs text-[#8696a0] bg-[#0d1d31]/40 rounded-xl border border-[#172b45]/40">
                   No photos or videos shared yet
                 </div>
               ) : (
@@ -308,7 +308,7 @@ export default function ContactInfoSidebar({
                       href={url}
                       target="_blank"
                       rel="noreferrer"
-                      className="aspect-square rounded-lg overflow-hidden bg-[#202c33] border border-[#2a3942] hover:opacity-90 transition-opacity"
+                      className="aspect-square rounded-lg overflow-hidden bg-[#0d1d31] border border-[#172b45] hover:opacity-90 transition-opacity"
                     >
                       <img src={url} alt="media" className="w-full h-full object-cover" />
                     </a>
@@ -322,16 +322,16 @@ export default function ContactInfoSidebar({
           {activeMediaTab === "docs" && (
             <div className="space-y-1.5">
               {sharedDocs.length === 0 ? (
-                <div className="p-4 text-center text-xs text-[#8696a0] bg-[#202c33]/40 rounded-xl border border-[#2a3942]/40">
+                <div className="p-4 text-center text-xs text-[#8696a0] bg-[#0d1d31]/40 rounded-xl border border-[#172b45]/40">
                   No documents shared yet
                 </div>
               ) : (
                 sharedDocs.slice(0, 4).map((doc, idx) => (
                   <div
                     key={idx}
-                    className="flex items-center gap-2 p-2 rounded-lg bg-[#202c33] border border-[#2a3942] text-xs"
+                    className="flex items-center gap-2 p-2 rounded-lg bg-[#0d1d31] border border-[#172b45] text-xs"
                   >
-                    <FileText className="w-4 h-4 text-[#00a884] flex-shrink-0" />
+                    <FileText className="w-4 h-4 text-[#D9232E] flex-shrink-0" />
                     <span className="truncate text-[#e9edef] flex-1">
                       {doc.attachments?.[0]?.fileName || doc.content || "Document"}
                     </span>
@@ -345,14 +345,14 @@ export default function ContactInfoSidebar({
           {activeMediaTab === "links" && (
             <div className="space-y-1.5">
               {sharedLinks.length === 0 ? (
-                <div className="p-4 text-center text-xs text-[#8696a0] bg-[#202c33]/40 rounded-xl border border-[#2a3942]/40">
+                <div className="p-4 text-center text-xs text-[#8696a0] bg-[#0d1d31]/40 rounded-xl border border-[#172b45]/40">
                   No links shared in this conversation
                 </div>
               ) : (
                 sharedLinks.slice(0, 4).map((link, idx) => (
                   <div
                     key={idx}
-                    className="flex items-center gap-2 p-2 rounded-lg bg-[#202c33] border border-[#2a3942] text-xs"
+                    className="flex items-center gap-2 p-2 rounded-lg bg-[#0d1d31] border border-[#172b45] text-xs"
                   >
                     <Link2 className="w-4 h-4 text-cyan-400 flex-shrink-0" />
                     <span className="truncate text-[#e9edef] flex-1 font-mono">
@@ -366,7 +366,7 @@ export default function ContactInfoSidebar({
         </div>
 
         {/* Starred Messages Section */}
-        <div className="p-4 bg-[#111b21] hover:bg-[#202c33]/50 cursor-pointer transition-colors flex items-center justify-between">
+        <div className="p-4 bg-[#081422] hover:bg-[#0d1d31]/50 cursor-pointer transition-colors flex items-center justify-between">
           <div className="flex items-center gap-3">
             <Star className="w-4 h-4 text-[#8696a0]" />
             <span className="text-xs font-medium text-[#e9edef]">Starred messages</span>
@@ -378,7 +378,7 @@ export default function ContactInfoSidebar({
         </div>
 
         {/* Notifications & Mute */}
-        <div className="p-4 bg-[#111b21] space-y-3">
+        <div className="p-4 bg-[#081422] space-y-3">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-3">
               {isMuted ? (
@@ -397,7 +397,7 @@ export default function ContactInfoSidebar({
               type="checkbox"
               checked={isMuted}
               onChange={handleToggleMute}
-              className="w-4 h-4 accent-[#00a884] rounded cursor-pointer"
+              className="w-4 h-4 accent-[#D9232E] rounded cursor-pointer"
             />
           </div>
 
@@ -413,7 +413,7 @@ export default function ContactInfoSidebar({
             <select
               value={disappearingTimer}
               onChange={(e) => setDisappearingTimer(e.target.value)}
-              className="bg-[#202c33] border border-[#2a3942] rounded-lg px-2 py-1 text-xs text-white focus:outline-none"
+              className="bg-[#0d1d31] border border-[#172b45] rounded-lg px-2 py-1 text-xs text-white focus:outline-none"
             >
               <option value="Off">Off</option>
               <option value="24 hours">24 hours</option>
@@ -426,10 +426,10 @@ export default function ContactInfoSidebar({
         {/* Encryption Verification */}
         <div
           onClick={() => setShowQrModal(true)}
-          className="p-4 bg-[#111b21] hover:bg-[#202c33]/50 cursor-pointer transition-colors"
+          className="p-4 bg-[#081422] hover:bg-[#0d1d31]/50 cursor-pointer transition-colors"
         >
           <div className="flex items-start gap-3">
-            <ShieldCheck className="w-4 h-4 text-[#00a884] flex-shrink-0 mt-0.5" />
+            <ShieldCheck className="w-4 h-4 text-[#D9232E] flex-shrink-0 mt-0.5" />
             <div className="min-w-0 flex-1">
               <div className="text-xs font-medium text-[#e9edef] flex items-center justify-between">
                 <span>Encryption</span>
@@ -444,7 +444,7 @@ export default function ContactInfoSidebar({
 
         {/* Group Participants Section if Group */}
         {isGroup && (
-          <div className="p-4 bg-[#111b21] space-y-3">
+          <div className="p-4 bg-[#081422] space-y-3">
             <div className="flex items-center justify-between">
               <span className="text-xs font-semibold text-[#8696a0] uppercase tracking-wider">
                 {conversation.members?.length || 0} Participants
@@ -453,7 +453,7 @@ export default function ContactInfoSidebar({
                 <button
                   type="button"
                   onClick={onOpenGroupSettings}
-                  className="text-xs text-[#00a884] hover:underline flex items-center gap-1"
+                  className="text-xs text-[#D9232E] hover:underline flex items-center gap-1"
                 >
                   <Edit2 className="w-3 h-3" />
                   <span>Manage</span>
@@ -466,16 +466,16 @@ export default function ContactInfoSidebar({
               <button
                 type="button"
                 onClick={onOpenGroupSettings}
-                className="w-full flex items-center gap-3 py-2 px-1 rounded-xl hover:bg-[#202c33] text-[#00a884] font-medium text-xs transition-colors group"
+                className="w-full flex items-center gap-3 py-2 px-1 rounded-xl hover:bg-[#0d1d31] text-[#D9232E] font-medium text-xs transition-colors group"
               >
-                <div className="w-8 h-8 rounded-full bg-[#103629] group-hover:bg-[#154635] flex items-center justify-center text-[#25d366] flex-shrink-0 transition-colors">
+                <div className="w-8 h-8 rounded-full bg-[#3b0d14] group-hover:bg-[#4f121b] flex items-center justify-center text-[#ef4444] flex-shrink-0 transition-colors">
                   <UserPlus className="w-4 h-4" />
                 </div>
                 <span>Add participant</span>
               </button>
             )}
 
-            <div className="max-h-52 overflow-y-auto divide-y divide-[#222e35] space-y-1">
+            <div className="max-h-52 overflow-y-auto divide-y divide-[#162940] space-y-1">
               {(conversation.members || []).map((member) => {
                 const mId = (member._id || member.id || member)?.toString();
                 const isMe = mId === currentUserId;
@@ -511,7 +511,7 @@ export default function ContactInfoSidebar({
                     </div>
 
                     {isMAdmin && (
-                      <span className="text-[10px] font-semibold text-[#00a884] bg-emerald-950/60 px-1.5 py-0.5 rounded border border-[#00a884]/30">
+                      <span className="text-[10px] font-semibold text-[#D9232E] bg-[#3b0d14]/80 px-1.5 py-0.5 rounded border border-[#D9232E]/30">
                         Group Admin
                       </span>
                     )}
@@ -523,14 +523,14 @@ export default function ContactInfoSidebar({
         )}
 
         {/* Bottom Actions: Block / Report */}
-        <div className="p-4 bg-[#111b21] space-y-2">
+        <div className="p-4 bg-[#081422] space-y-2">
           {!isGroup && (
             <button
               type="button"
               onClick={handleBlockToggle}
               className={`w-full py-2.5 px-3 rounded-xl text-xs font-medium flex items-center gap-2.5 transition-colors ${
                 blocked
-                  ? "text-[#00a884] hover:bg-[#202c33]"
+                  ? "text-[#D9232E] hover:bg-[#0d1d31]"
                   : "text-rose-400 hover:bg-rose-500/10"
               }`}
             >
@@ -573,7 +573,7 @@ export default function ContactInfoSidebar({
       {/* Security Code QR Verification Modal */}
       {showQrModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-xs">
-          <div className="w-full max-w-sm rounded-2xl bg-[#111b21] border border-[#222e35] p-6 text-center shadow-2xl animate-in zoom-in-95">
+          <div className="w-full max-w-sm rounded-2xl bg-[#081422] border border-[#162940] p-6 text-center shadow-2xl animate-in zoom-in-95">
             <h3 className="font-bold text-base text-white mb-2">Verify Security Code</h3>
             <p className="text-xs text-[#8696a0] mb-4">
               To verify that end-to-end encryption is enabled with {title}, scan this QR code on your phone:
@@ -586,14 +586,14 @@ export default function ContactInfoSidebar({
               </div>
             </div>
 
-            <p className="font-mono text-[11px] text-[#25d366] tracking-widest mb-6">
+            <p className="font-mono text-[11px] text-[#ef4444] tracking-widest mb-6">
               12849 59302 91823 48192 48194
             </p>
 
             <button
               type="button"
               onClick={() => setShowQrModal(false)}
-              className="w-full py-2.5 rounded-full bg-[#00a884] hover:bg-[#008069] text-white text-xs font-semibold"
+              className="w-full py-2.5 rounded-full bg-[#D9232E] hover:bg-[#A0121E] text-white text-xs font-semibold"
             >
               Done
             </button>

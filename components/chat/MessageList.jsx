@@ -88,9 +88,9 @@ export default function MessageList({
     >
       {/* Top Loading Indicator for Infinite Scroll */}
       {loadingMore && (
-        <div className="flex justify-center items-center py-2 text-violet-400">
+        <div className="flex justify-center items-center py-2 text-[#ef4444]">
           <Loader2 className="w-5 h-5 animate-spin" />
-          <span className="text-xs ml-2 text-zinc-400">Loading older messages...</span>
+          <span className="text-xs ml-2 text-slate-300">Loading older messages...</span>
         </div>
       )}
 
@@ -134,7 +134,7 @@ export default function MessageList({
             <div key={uniqueMsgKey}>
               {showDateDivider && (
                 <div className="flex items-center justify-center my-4">
-                  <span className="px-3 py-1 rounded-full bg-zinc-900/90 border border-zinc-800 text-[11px] font-medium text-zinc-400 shadow-sm">
+                  <span className="px-3.5 py-1 rounded-full bg-[#081422]/80 backdrop-blur-md border border-white/14 text-[11px] font-medium text-slate-200 shadow-sm">
                     {dateDivider}
                   </span>
                 </div>
@@ -168,7 +168,7 @@ export default function MessageList({
         <button
           type="button"
           onClick={scrollToBottom}
-          className="fixed bottom-24 right-8 z-30 p-3 rounded-full bg-violet-600 text-white shadow-xl hover:bg-violet-500 active:scale-95 transition-all flex items-center justify-center border border-violet-400/30"
+          className="fixed bottom-24 right-8 z-30 p-3 rounded-full pc-btn-red text-white shadow-xl active:scale-95 transition-all flex items-center justify-center border border-white/20 cursor-pointer"
           title="Scroll to bottom"
         >
           <ArrowDown className="w-4 h-4" />

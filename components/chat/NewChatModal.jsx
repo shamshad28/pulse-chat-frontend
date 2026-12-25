@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useState, useEffect } from "react";
 import { searchUsers, getAllUsers } from "../../services/userService";
@@ -60,17 +60,17 @@ export default function NewChatModal({ isOpen, onClose, onSelectConversation }) 
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs animate-in fade-in duration-150">
-      <div className="relative w-full max-w-md rounded-2xl bg-[#111b21] border border-[#222e35] shadow-2xl overflow-hidden text-[#e9edef] animate-in zoom-in-95 duration-150">
+      <div className="relative w-full max-w-md rounded-2xl bg-[#081422] border border-[#162940] shadow-2xl overflow-hidden text-[#e9edef] animate-in zoom-in-95 duration-150">
         {/* WhatsApp Signature Header */}
-        <div className="flex items-center justify-between px-5 py-4 bg-[#202c33] border-b border-[#222e35] text-white">
+        <div className="flex items-center justify-between px-5 py-4 bg-[#0d1d31] border-b border-[#162940] text-white">
           <div className="flex items-center gap-2">
-            <MessageSquarePlus className="w-5 h-5 text-[#00a884]" />
+            <MessageSquarePlus className="w-5 h-5 text-[#D9232E]" />
             <h2 className="text-base font-semibold">New Chat</h2>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="p-1.5 rounded-full hover:bg-[#2a3942] text-[#8696a0] hover:text-white transition-colors"
+            className="p-1.5 rounded-full hover:bg-[#172b45] text-[#8696a0] hover:text-white transition-colors"
           >
             <X className="w-5 h-5" />
           </button>
@@ -85,15 +85,15 @@ export default function NewChatModal({ isOpen, onClose, onSelectConversation }) 
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search name, username or email..."
-              className="w-full pl-10 pr-4 py-2.5 rounded-lg bg-[#202c33] text-sm text-[#e9edef] placeholder-[#8696a0] border border-[#2a3942] focus:outline-none focus:border-[#00a884]"
+              className="w-full pl-10 pr-4 py-2.5 rounded-lg bg-[#0d1d31] text-sm text-[#e9edef] placeholder-[#8696a0] border border-[#172b45] focus:outline-none focus:border-[#D9232E]"
               autoFocus
             />
           </div>
 
           {/* Users list */}
-          <div className="max-h-72 overflow-y-auto divide-y divide-[#222e35]/60 scrollbar-thin">
+          <div className="max-h-72 overflow-y-auto divide-y divide-[#162940]/60 scrollbar-thin">
             {loading ? (
-              <div className="py-8 flex justify-center text-[#00a884]">
+              <div className="py-8 flex justify-center text-[#D9232E]">
                 <Loader2 className="w-6 h-6 animate-spin" />
               </div>
             ) : users.length === 0 ? (
@@ -109,7 +109,7 @@ export default function NewChatModal({ isOpen, onClose, onSelectConversation }) 
                   <div
                     key={`${u._id}-${idx}`}
                     onClick={() => handleStartChat(u)}
-                    className="flex items-center justify-between py-2.5 px-2 hover:bg-[#202c33] cursor-pointer rounded-lg transition-colors"
+                    className="flex items-center justify-between py-2.5 px-2 hover:bg-[#0d1d31] cursor-pointer rounded-lg transition-colors"
                   >
                     <div className="flex items-center gap-3 min-w-0">
                       <div className="relative flex-shrink-0">
@@ -117,7 +117,7 @@ export default function NewChatModal({ isOpen, onClose, onSelectConversation }) 
                           <img
                             src={u.avatar}
                             alt={u.name}
-                            className="w-10 h-10 rounded-full object-cover ring-1 ring-[#222e35]"
+                            className="w-10 h-10 rounded-full object-cover ring-1 ring-[#162940]"
                           />
                         ) : (
                           <div
@@ -127,7 +127,7 @@ export default function NewChatModal({ isOpen, onClose, onSelectConversation }) 
                           </div>
                         )}
                         <span
-                          className={`absolute bottom-0 right-0 w-3 h-3 rounded-full border-2 border-[#111b21] ${
+                          className={`absolute bottom-0 right-0 w-3 h-3 rounded-full border-2 border-[#081422] ${
                             isOnline ? "bg-[#25d366]" : "bg-[#8696a0]"
                           }`}
                         />
@@ -138,7 +138,7 @@ export default function NewChatModal({ isOpen, onClose, onSelectConversation }) 
                           <span>@{u.username}</span>
                           <span>•</span>
                           {isOnline ? (
-                            <span className="text-[#00a884] font-medium">online</span>
+                            <span className="text-[#D9232E] font-medium">online</span>
                           ) : (
                             <span>{formatLiveLastSeen(u.lastSeen)}</span>
                           )}
@@ -148,7 +148,7 @@ export default function NewChatModal({ isOpen, onClose, onSelectConversation }) 
                     <button
                       type="button"
                       disabled={creating}
-                      className="px-3.5 py-1.5 rounded-full bg-[#00a884] hover:bg-[#008069] text-white text-xs font-medium transition-all shadow-xs"
+                      className="px-3.5 py-1.5 rounded-full bg-[#D9232E] hover:bg-[#A0121E] text-white text-xs font-medium transition-all shadow-xs"
                     >
                       Chat
                     </button>

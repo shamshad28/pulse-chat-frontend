@@ -1,22 +1,36 @@
 @import "tailwindcss";
 
 :root {
-  --background: #111b21;
-  --foreground: #e9edef;
-  --wa-dark-bg: #111b21;
-  --wa-dark-rail: #202c33;
-  --wa-dark-panel: #111b21;
-  --wa-dark-hover: #202c33;
-  --wa-dark-active: #2a3942;
-  --wa-dark-border: #222e35;
-  --wa-green: #00a884;
-  --wa-badge: #25d366;
-  --wa-chat-bg: #0b141a;
-  --wa-sent: #005c4b;
-  --wa-received: #202c33;
-  --wa-border: #222e35;
-  --wa-gray: #8696a0;
-  --wa-blue-ticks: #53bdeb;
+  --background: #081422;
+  --foreground: #f1f5f9;
+  --pc-navy: #081422;
+  --pc-navy-glass: rgba(8, 20, 34, 0.8);
+  --pc-navy-glass-strong: rgba(8, 20, 34, 0.9);
+  --pc-navy-glass-soft: rgba(12, 28, 48, 0.68);
+  --pc-panel-border: rgba(255, 255, 255, 0.14);
+  --pc-border-subtle: rgba(148, 163, 184, 0.18);
+  --pc-red-dark: #a0121e;
+  --pc-red: #d9232e;
+  --pc-red-hover: #e5323d;
+  --pc-red-soft: rgba(160, 18, 30, 0.28);
+  --pc-muted: #94a3b8;
+  --pc-online: #25d366;
+  --pc-blue-ticks: #60a5fa;
+  /* Legacy vars mapped to PulseChat theme */
+  --wa-dark-bg: #081422;
+  --wa-dark-rail: rgba(8, 20, 34, 0.84);
+  --wa-dark-panel: rgba(8, 20, 34, 0.82);
+  --wa-dark-hover: rgba(18, 38, 62, 0.72);
+  --wa-dark-active: rgba(160, 18, 30, 0.28);
+  --wa-dark-border: rgba(148, 163, 184, 0.16);
+  --wa-green: #d9232e;
+  --wa-badge: #d9232e;
+  --wa-chat-bg: #081422;
+  --wa-sent: #a0121e;
+  --wa-received: rgba(8, 20, 34, 0.78);
+  --wa-border: rgba(148, 163, 184, 0.16);
+  --wa-gray: #94a3b8;
+  --wa-blue-ticks: #60a5fa;
 }
 
 @theme inline {
@@ -36,24 +50,117 @@ body {
   -webkit-text-size-adjust: 100%;
 }
 
-/* Authentic WhatsApp dark theme chat wallpaper texture */
-.wa-chat-pattern {
-  background-color: #0b141a;
+/* Rainy Spider-Man cinematic backdrop for Chat, Login & Register */
+.spider-rain-bg {
+  position: relative;
+  background-color: #081422;
   background-image:
-    radial-gradient(#1f2c34 1px, transparent 1px),
-    radial-gradient(#1f2c34 1px, #0b141a 1px);
-  background-size: 28px 28px;
-  background-position: 0 0, 14px 14px;
+    linear-gradient(
+      180deg,
+      rgba(5, 13, 24, 0.56) 0%,
+      rgba(8, 20, 34, 0.52) 45%,
+      rgba(6, 15, 27, 0.68) 100%
+    ),
+    radial-gradient(circle at 20% 25%, rgba(217, 35, 46, 0.18), transparent 55%),
+    radial-gradient(circle at 80% 75%, rgba(8, 20, 34, 0.7), transparent 60%),
+    url('/spider-rain-bg.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
 }
 
-/* WhatsApp light theme wallpaper texture (if toggled) */
-.wa-chat-pattern-light {
-  background-color: #efeae2;
-  background-image:
-    radial-gradient(#d3cebe 1px, transparent 1px),
-    radial-gradient(#d3cebe 1px, #efeae2 1px);
-  background-size: 24px 24px;
-  background-position: 0 0, 12px 12px;
+/* Slightly darkened & blurred chat wallpaper layer so messages remain sharp & readable */
+.wa-chat-pattern {
+  position: relative;
+  background-color: transparent;
+}
+
+.spider-chat-wallpaper {
+  position: relative;
+  overflow: hidden;
+  background-color: #081422;
+}
+
+.spider-chat-wallpaper::before {
+  content: "";
+  position: absolute;
+  inset: -12px;
+  background-image: url('/spider-rain-bg.jpg');
+  background-size: cover;
+  background-position: center;
+  filter: blur(1.5px) brightness(0.78) saturate(1.1);
+  transform: scale(1.03);
+  z-index: 0;
+  pointer-events: none;
+}
+
+.spider-chat-wallpaper::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(8, 20, 34, 0.36) 0%,
+    rgba(8, 20, 34, 0.24) 45%,
+    rgba(5, 12, 22, 0.5) 100%
+  );
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* Glassmorphism surfaces */
+.pc-glass-panel {
+  background: rgba(8, 20, 34, 0.8);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+.pc-glass-card {
+  background: rgba(8, 20, 34, 0.78);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+}
+
+.pc-msg-sent {
+  background: linear-gradient(135deg, #a0121e 0%, #d9232e 100%);
+  box-shadow: 0 6px 20px rgba(160, 18, 30, 0.35);
+}
+
+.pc-msg-received {
+  background: rgba(8, 20, 34, 0.78);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(186, 212, 240, 0.26);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.32);
+}
+
+.pc-btn-red {
+  background: linear-gradient(135deg, #a0121e 0%, #d9232e 100%);
+  box-shadow: 0 6px 18px rgba(217, 35, 46, 0.35);
+}
+
+.pc-btn-red:hover {
+  background: linear-gradient(135deg, #b81523 0%, #e52e3a 100%);
+}
+
+/* Loading screen red indeterminate progress bar */
+@keyframes pulsechat-progress {
+  0% {
+    transform: translateX(-100%);
+  }
+  50% {
+    transform: translateX(65%);
+  }
+  100% {
+    transform: translateX(220%);
+  }
+}
+
+.animate-pulsechat-progress {
+  animation: pulsechat-progress 1.45s cubic-bezier(0.4, 0, 0.2, 1) infinite;
 }
 
 /* Meta AI Glowing Gradient Icon & Badge */
@@ -66,7 +173,16 @@ body {
   background: conic-gradient(from 180deg at 50% 50%, #c084fc 0deg, #818cf8 120deg, #38bdf8 240deg, #c084fc 360deg);
 }
 
-/* Custom WhatsApp smooth dark scrollbars */
+/* Hide scrollbars utility for pill row */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Custom smooth dark navy scrollbars */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
@@ -77,10 +193,10 @@ body {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(134, 150, 160, 0.25);
+  background: rgba(148, 163, 184, 0.22);
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(134, 150, 160, 0.5);
+  background: rgba(217, 35, 46, 0.55);
 }

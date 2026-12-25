@@ -307,8 +307,8 @@ Here is what you should consider:
         const code = (hasLang ? lines.slice(1) : lines).join("\n");
 
         return (
-          <div key={index} className="my-3 rounded-lg overflow-hidden bg-[#0c1317] border border-[#2a3942]">
-            <div className="flex items-center justify-between px-3 py-1.5 bg-[#1f2c34] text-[#8696a0] text-xs font-mono">
+          <div key={index} className="my-3 rounded-lg overflow-hidden bg-[#060f1a] border border-[#172b45]">
+            <div className="flex items-center justify-between px-3 py-1.5 bg-[#102238] text-[#8696a0] text-xs font-mono">
               <span>{language}</span>
               <button
                 type="button"
@@ -317,8 +317,8 @@ Here is what you should consider:
               >
                 {copiedId === `code-${index}` ? (
                   <>
-                    <Check className="w-3.5 h-3.5 text-[#25d366]" />
-                    <span className="text-[#25d366]">Copied</span>
+                    <Check className="w-3.5 h-3.5 text-[#ef4444]" />
+                    <span className="text-[#ef4444]">Copied</span>
                   </>
                 ) : (
                   <>
@@ -348,7 +348,7 @@ Here is what you should consider:
             }
             if (line.startsWith("#### ")) {
               return (
-                <h4 key={lIdx} className="text-sm font-semibold text-[#00a884] mt-2">
+                <h4 key={lIdx} className="text-sm font-semibold text-[#D9232E] mt-2">
                   {line.replace("#### ", "")}
                 </h4>
               );
@@ -394,7 +394,7 @@ Here is what you should consider:
       }
       if (p.startsWith("`") && p.endsWith("`")) {
         return (
-          <code key={idx} className="px-1.5 py-0.5 rounded bg-[#1f2c34] text-[#c084fc] font-mono text-xs">
+          <code key={idx} className="px-1.5 py-0.5 rounded bg-[#102238] text-[#c084fc] font-mono text-xs">
             {p.slice(1, -1)}
           </code>
         );
@@ -404,15 +404,15 @@ Here is what you should consider:
   };
 
   return (
-    <div className="flex-1 flex flex-col h-full bg-[#0b141a] text-[#e9edef] relative overflow-hidden select-none">
+    <div className="flex-1 flex flex-col h-full bg-[#081422] text-[#e9edef] relative overflow-hidden select-none">
       {/* Top Header: Meta AI Brand Header */}
-      <header className="h-[60px] min-h-[60px] max-h-[60px] px-4 sm:px-6 bg-[#202c33] border-b border-[#222e35] flex items-center justify-between z-10 flex-shrink-0">
+      <header className="h-[60px] min-h-[60px] max-h-[60px] px-4 sm:px-6 bg-[#0d1d31] border-b border-[#162940] flex items-center justify-between z-10 flex-shrink-0">
         <div className="flex items-center gap-3">
           {onClose && (
             <button
               type="button"
               onClick={onClose}
-              className="p-1.5 -ml-2 rounded-full text-[#8696a0] hover:text-[#e9edef] hover:bg-[#2a3942] transition-colors"
+              className="p-1.5 -ml-2 rounded-full text-[#8696a0] hover:text-[#e9edef] hover:bg-[#172b45] transition-colors"
             >
               <ChevronLeft className="w-5 h-5" />
             </button>
@@ -420,10 +420,10 @@ Here is what you should consider:
 
           {/* Meta AI Gradient Ring Avatar */}
           <div className="relative w-10 h-10 rounded-full p-[2px] bg-gradient-to-tr from-purple-500 via-indigo-500 to-cyan-400 shadow-[0_0_12px_rgba(168,85,247,0.5)]">
-            <div className="w-full h-full rounded-full bg-[#111b21] flex items-center justify-center">
+            <div className="w-full h-full rounded-full bg-[#081422] flex items-center justify-center">
               <div className="w-4 h-4 rounded-full bg-gradient-to-br from-purple-400 to-cyan-400 animate-pulse" />
             </div>
-            <span className="absolute bottom-0 right-0 w-3 h-3 rounded-full bg-[#25d366] border-2 border-[#202c33]" />
+            <span className="absolute bottom-0 right-0 w-3 h-3 rounded-full bg-[#25d366] border-2 border-[#0d1d31]" />
           </div>
 
           <div className="flex flex-col">
@@ -448,7 +448,7 @@ Here is what you should consider:
           <select
             value={selectedModel}
             onChange={(e) => setSelectedModel(e.target.value)}
-            className="hidden sm:block text-xs bg-[#111b21] border border-[#2a3942] rounded-lg px-2.5 py-1 text-[#d1d7db] focus:outline-none focus:border-purple-400"
+            className="hidden sm:block text-xs bg-[#081422] border border-[#172b45] rounded-lg px-2.5 py-1 text-[#d1d7db] focus:outline-none focus:border-purple-400"
           >
             <option value="Llama 3.3 (70B)">Llama 3.3 (70B)</option>
             <option value="Llama 3.2 Vision">Llama 3.2 Vision</option>
@@ -459,20 +459,21 @@ Here is what you should consider:
             type="button"
             onClick={handleClearHistory}
             title="Clear conversation"
-            className="p-2 rounded-full text-[#8696a0] hover:text-rose-400 hover:bg-[#2a3942] transition-colors"
+            className="p-2 rounded-full text-[#8696a0] hover:text-rose-400 hover:bg-[#172b45] transition-colors"
           >
             <Trash2 className="w-4 h-4" />
           </button>
         </div>
       </header>
 
-      {/* Messages Scroll Area with WhatsApp Dark Pattern Background */}
-      <div className="flex-1 overflow-y-auto p-4 sm:p-6 space-y-4 wa-chat-pattern">
+      {/* Messages Scroll Area with Rainy Spider-Man Background */}
+      <div className="flex-1 overflow-hidden flex flex-col spider-chat-wallpaper">
+      <div className="relative z-10 flex-1 overflow-y-auto p-4 sm:p-6 space-y-4">
         {/* Starter suggestion cards if only welcome message exists */}
         {messages.length <= 1 && (
           <div className="max-w-xl mx-auto my-6 text-center space-y-4">
             <div className="w-16 h-16 rounded-full mx-auto p-[3px] bg-gradient-to-tr from-purple-500 via-indigo-500 to-cyan-400 shadow-[0_0_24px_rgba(168,85,247,0.4)]">
-              <div className="w-full h-full rounded-full bg-[#111b21] flex items-center justify-center">
+              <div className="w-full h-full rounded-full bg-[#081422] flex items-center justify-center">
                 <Sparkles className="w-7 h-7 text-purple-400 animate-pulse" />
               </div>
             </div>
@@ -491,9 +492,9 @@ Here is what you should consider:
                     key={idx}
                     type="button"
                     onClick={() => handleSend(item.prompt)}
-                    className="p-3 rounded-xl bg-[#202c33]/90 hover:bg-[#2a3942] border border-[#2a3942] transition-all flex items-start gap-3 text-left group active:scale-98"
+                    className="p-3 rounded-xl bg-[#0d1d31]/90 hover:bg-[#172b45] border border-[#172b45] transition-all flex items-start gap-3 text-left group active:scale-98"
                   >
-                    <div className="p-2 rounded-lg bg-[#111b21] text-purple-400 group-hover:text-purple-300 transition-colors flex-shrink-0">
+                    <div className="p-2 rounded-lg bg-[#081422] text-purple-400 group-hover:text-purple-300 transition-colors flex-shrink-0">
                       <IconComponent className="w-4 h-4" />
                     </div>
                     <div className="min-w-0">
@@ -520,8 +521,8 @@ Here is what you should consider:
               <div
                 className={`relative px-4 py-3 rounded-2xl shadow-sm text-sm ${
                   isUser
-                    ? "bg-[#005c4b] text-[#e9edef] rounded-tr-xs"
-                    : "bg-[#202c33] text-[#e9edef] rounded-tl-xs border border-[#2a3942]/60"
+                    ? "pc-msg-sent text-white rounded-tr-xs"
+                    : "pc-msg-received text-slate-100 rounded-tl-xs"
                 }`}
               >
                 {!isUser && (
@@ -545,8 +546,8 @@ Here is what you should consider:
                     >
                       {copiedId === msg.id ? (
                         <>
-                          <Check className="w-3 h-3 text-[#25d366]" />
-                          <span className="text-[#25d366]">Copied</span>
+                          <Check className="w-3 h-3 text-[#ef4444]" />
+                          <span className="text-[#ef4444]">Copied</span>
                         </>
                       ) : (
                         <>
@@ -567,7 +568,7 @@ Here is what you should consider:
                       key={cIdx}
                       type="button"
                       onClick={() => handleSend(chip)}
-                      className="px-3 py-1 rounded-full bg-[#1f2c34] hover:bg-[#2a3942] border border-[#2a3942] text-[11px] text-[#8696a0] hover:text-[#d1d7db] transition-colors"
+                      className="px-3 py-1 rounded-full bg-[#102238] hover:bg-[#172b45] border border-[#172b45] text-[11px] text-[#8696a0] hover:text-[#d1d7db] transition-colors"
                     >
                       {chip} →
                     </button>
@@ -580,7 +581,7 @@ Here is what you should consider:
 
         {/* AI Typing Indicator */}
         {isTyping && (
-          <div className="flex items-center gap-2 p-3 rounded-2xl bg-[#202c33] border border-[#2a3942] max-w-xs text-xs text-purple-300 animate-pulse">
+          <div className="flex items-center gap-2 p-3 rounded-2xl bg-[#0d1d31] border border-[#172b45] max-w-xs text-xs text-purple-300 animate-pulse">
             <Loader2 className="w-4 h-4 animate-spin text-purple-400" />
             <span>Meta AI is generating response...</span>
           </div>
@@ -588,9 +589,10 @@ Here is what you should consider:
 
         <div ref={messagesEndRef} />
       </div>
+      </div>
 
       {/* Message Composer Footer */}
-      <footer className="p-3 sm:p-4 bg-[#202c33] border-t border-[#222e35]">
+      <footer className="p-3 sm:p-4 bg-[#0d1d31] border-t border-[#162940]">
         <form
           onSubmit={(e) => {
             e.preventDefault();
@@ -606,7 +608,7 @@ Here is what you should consider:
               onChange={(e) => setInput(e.target.value)}
               placeholder="Ask Meta AI anything..."
               disabled={isTyping}
-              className="w-full bg-[#2a3942] border border-[#2a3942] focus:border-purple-400 rounded-xl px-4 py-2.5 text-sm text-[#e9edef] placeholder-[#8696a0] focus:outline-none transition-colors"
+              className="w-full bg-[#172b45] border border-[#172b45] focus:border-purple-400 rounded-xl px-4 py-2.5 text-sm text-[#e9edef] placeholder-[#8696a0] focus:outline-none transition-colors"
             />
           </div>
 

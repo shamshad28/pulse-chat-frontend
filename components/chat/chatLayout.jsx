@@ -573,7 +573,7 @@ export default function ChatLayout({ initialConversationId = null }) {
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = `WhatsApp_Chat_${title.replace(/\s+/g, "_")}.txt`;
+    a.download = `PulseChat_Chat_${title.replace(/\s+/g, "_")}.txt`;
     a.click();
     URL.revokeObjectURL(url);
     setHeaderToast("Chat exported successfully");
@@ -719,14 +719,14 @@ export default function ChatLayout({ initialConversationId = null }) {
   };
 
   return (
-    <div className="flex flex-col h-screen h-[100dvh] w-full max-w-[100vw] overflow-hidden bg-[#111b21] text-[#e9edef] font-sans">
+    <div className="flex flex-col h-screen h-[100dvh] w-full max-w-[100vw] overflow-hidden bg-[#081422] text-[#f1f5f9] font-sans">
       {/* 1. NATIVE-LOOKING WINDOW TITLE BAR (Desktop Only) */}
       <div className="hidden md:block flex-shrink-0">
         <WhatsAppTitleBar />
       </div>
 
       {/* 2. MAIN APPLICATION WORKSPACE */}
-      <div className="flex flex-1 overflow-hidden relative">
+      <div className="flex flex-1 overflow-hidden relative md:bg-[#050d17]">
         {/* A. Far Left Vertical Dock (Desktop) & Bottom Navigation Bar (Mobile) */}
         <WhatsAppSidebarDock
           activeView={showMetaAIChat ? "meta-ai" : activeDockView}
@@ -755,7 +755,7 @@ export default function ChatLayout({ initialConversationId = null }) {
           style={isDesktop ? { width: `${sidebarWidth}px`, minWidth: "280px", maxWidth: "580px" } : {}}
           className={`${
             showMobileSidebar && !showMetaAIChat ? "flex" : "hidden"
-          } md:flex flex-col w-full flex-shrink-0 bg-[#111b21] md:border-r border-[#222e35] z-10 pb-[56px] md:pb-0 h-full`}
+          } md:flex flex-col w-full flex-shrink-0 bg-[#081422]/85 backdrop-blur-xl md:border md:border-white/15 md:rounded-2xl md:my-2 md:ml-2 overflow-hidden z-10 pb-[58px] md:pb-0 h-full md:h-[calc(100%-16px)] shadow-[0_12px_40px_rgba(0,0,0,0.45)]`}
         >
           {/* Resilience Socket Status Warning */}
           {!socketConnected && (
@@ -766,7 +766,7 @@ export default function ChatLayout({ initialConversationId = null }) {
           )}
 
           {/* Dynamic Middle Panel View based on Dock Selection */}
-          <div className="flex-1 overflow-hidden bg-[#111b21]">
+          <div className="flex-1 overflow-hidden bg-transparent">
             {activeDockView === "chats" && (
               <ConversationList
                 onSelectConversation={(conv) => {
@@ -857,12 +857,12 @@ export default function ChatLayout({ initialConversationId = null }) {
           onMouseDown={handleStartResize}
           onDoubleClick={() => setSidebarWidth(380)}
           title="Drag to resize sidebar width (Double click to reset)"
-          className="hidden md:flex w-1 hover:w-1.5 bg-transparent hover:bg-[#00a884] active:bg-[#00a884] cursor-col-resize select-none h-full z-20 transition-all items-center justify-center group flex-shrink-0"
+          className="hidden md:flex w-2 bg-transparent hover:bg-[#D9232E]/40 active:bg-[#D9232E]/70 cursor-col-resize select-none h-full z-20 transition-all items-center justify-center group flex-shrink-0"
         >
-          <div className="w-0.5 h-8 rounded-full bg-[#2a3942] group-hover:bg-[#00a884] transition-colors" />
+          <div className="w-0.5 h-10 rounded-full bg-white/15 group-hover:bg-[#D9232E] transition-colors" />
         </div>
 
-        {/* C. Right Main Pane: Meta AI Chat / Active Chat / WhatsApp Empty State */}
+        {/* C. Right Main Pane: AI Chat / Active Chat / PulseChat Empty State */}
         <main
           onDragEnter={handleDragEnter}
           onDragOver={handleDragOver}
@@ -870,21 +870,21 @@ export default function ChatLayout({ initialConversationId = null }) {
           onDrop={handleDrop}
           className={`${
             !showMobileSidebar || showMetaAIChat ? "flex" : "hidden"
-          } md:flex flex-1 flex-col h-full overflow-hidden bg-[#0b141a] relative`}
+          } md:flex flex-1 flex-col h-full md:h-[calc(100%-16px)] md:my-2 md:mr-2 md:rounded-2xl md:border md:border-white/15 overflow-hidden bg-[#081422] relative shadow-[0_12px_40px_rgba(0,0,0,0.45)]`}
         >
           {/* Drag & Drop Visual Overlay */}
           {isDraggingOver && activeConversation && (
-            <div className="absolute inset-0 z-50 bg-[#0b141a]/90 backdrop-blur-xs flex flex-col items-center justify-center p-6 border-2 border-dashed border-[#00a884] m-3 rounded-2xl pointer-events-none animate-in fade-in zoom-in-95 duration-150">
-              <div className="w-20 h-20 rounded-full bg-[#00a884]/20 border border-[#00a884]/40 flex items-center justify-center text-[#00a884] mb-4 shadow-[0_0_30px_rgba(0,168,132,0.3)] animate-pulse">
+            <div className="absolute inset-0 z-50 bg-[#081422]/90 backdrop-blur-sm flex flex-col items-center justify-center p-6 border-2 border-dashed border-[#D9232E] m-3 rounded-2xl pointer-events-none animate-in fade-in zoom-in-95 duration-150">
+              <div className="w-20 h-20 rounded-full bg-[#D9232E]/20 border border-[#D9232E]/50 flex items-center justify-center text-[#ef4444] mb-4 shadow-[0_0_30px_rgba(217,35,46,0.35)] animate-pulse">
                 <UploadCloud className="w-10 h-10" />
               </div>
-              <h3 className="text-xl font-bold text-[#e9edef] tracking-tight">
+              <h3 className="text-xl font-bold text-white tracking-tight">
                 Drop files here to send
               </h3>
-              <p className="text-sm text-[#8696a0] mt-1.5 max-w-xs text-center">
+              <p className="text-sm text-slate-300 mt-1.5 max-w-xs text-center">
                 Photos, videos, audio, and documents will be attached instantly
               </p>
-              <div className="mt-4 flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#202c33] border border-[#2a3942] text-xs text-[#25d366] font-medium">
+              <div className="mt-4 flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#081422] border border-[#D9232E]/40 text-xs text-red-300 font-medium">
                 <Sparkles className="w-3.5 h-3.5" />
                 <span>Ready to attach</span>
               </div>
@@ -900,14 +900,14 @@ export default function ChatLayout({ initialConversationId = null }) {
             />
           ) : activeConversation ? (
             <>
-              {/* Active Conversation Header (WhatsApp Dark Desktop Style) */}
-              <header className="flex items-center justify-between px-2.5 sm:px-6 h-[60px] min-h-[60px] max-h-[60px] border-b border-[#222e35] bg-[#202c33] z-10 flex-shrink-0">
+              {/* Active Conversation Header (Dark Navy Glass) */}
+              <header className="flex items-center justify-between px-3 sm:px-5 h-[62px] min-h-[62px] max-h-[62px] border-b border-white/12 bg-[#081422]/85 backdrop-blur-xl z-20 flex-shrink-0">
                 <div className="flex items-center gap-2 sm:gap-3 min-w-0 flex-1 mr-2">
                   {/* Mobile Back Button */}
                   <button
                     type="button"
                     onClick={() => setShowMobileSidebar(true)}
-                    className="md:hidden p-1.5 -ml-1 rounded-full text-[#8696a0] hover:text-[#e9edef] hover:bg-[#2a3942]"
+                    className="md:hidden p-1.5 -ml-1 rounded-full text-slate-300 hover:text-white hover:bg-white/10"
                   >
                     <ChevronLeft className="w-5 h-5" />
                   </button>
@@ -922,11 +922,11 @@ export default function ChatLayout({ initialConversationId = null }) {
                         <img
                           src={conversationAvatar}
                           alt={conversationTitle}
-                          className="w-9 h-9 sm:w-10 sm:h-10 rounded-full object-cover ring-1 ring-[#222e35] group-hover:ring-[#00a884] transition-all"
+                          className="w-9 h-9 sm:w-10 sm:h-10 rounded-full object-cover ring-1 ring-white/15 group-hover:ring-[#D9232E] transition-all"
                         />
                       ) : (
                         <div
-                          className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[#534b3e] flex items-center justify-center text-[#e9edef] font-semibold text-xs sm:text-sm shadow-xs group-hover:ring-1 group-hover:ring-[#00a884] transition-all"
+                          className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[#6b5643] flex items-center justify-center text-white font-semibold text-xs sm:text-sm shadow-xs group-hover:ring-1 group-hover:ring-[#D9232E] transition-all"
                         >
                           {isGroup ? <Users className="w-4 h-4 sm:w-5 sm:h-5" /> : getInitials(conversationTitle)}
                         </div>
@@ -934,10 +934,10 @@ export default function ChatLayout({ initialConversationId = null }) {
 
                       {!isGroup && (
                         <span
-                          className={`absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full border-2 border-[#202c33] ${
+                          className={`absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full border-2 border-[#081422] ${
                             isOtherUserOnline
                               ? "bg-[#25d366] shadow-xs"
-                              : "bg-[#8696a0]"
+                              : "bg-slate-500"
                           }`}
                         />
                       )}
@@ -945,29 +945,29 @@ export default function ChatLayout({ initialConversationId = null }) {
 
                     {/* Contact Title & Status */}
                     <div className="min-w-0 flex flex-col justify-center flex-1">
-                      <h1 className="font-semibold text-sm sm:text-base text-[#e9edef] group-hover:text-white truncate flex items-center gap-1.5 leading-tight transition-colors">
+                      <h1 className="font-semibold text-sm sm:text-base text-white group-hover:text-red-100 truncate flex items-center gap-1.5 leading-tight transition-colors">
                         <span className="truncate">{conversationTitle}</span>
                         {isGroup && (
-                          <span className="text-[10px] font-semibold uppercase tracking-wider px-1.5 py-0.5 rounded-md bg-[#103629] text-[#25d366] border border-[#25d366]/20 flex-shrink-0">
+                          <span className="text-[10px] font-semibold uppercase tracking-wider px-1.5 py-0.5 rounded-md bg-[#A0121E]/30 text-red-300 border border-[#D9232E]/40 flex-shrink-0">
                             Group
                           </span>
                         )}
                       </h1>
 
-                      <p className="text-xs text-[#8696a0] truncate flex items-center gap-1.5 leading-tight mt-0.5">
+                      <p className="text-xs text-slate-400 truncate flex items-center gap-1.5 leading-tight mt-0.5">
                         {isGroup ? (
                           <span>{activeConversation.members?.length || 0} members</span>
                         ) : currentTypers.some((t) => (t._id || t.id)?.toString() === (otherUser?._id || otherUser?.id)?.toString()) ? (
-                          <span className="text-[#00a884] font-medium flex items-center gap-1 animate-pulse">
+                          <span className="text-[#ef4444] font-medium flex items-center gap-1 animate-pulse">
                             typing...
                           </span>
                         ) : isOtherUserOnline ? (
-                          <span className="text-[#00a884] font-medium flex items-center gap-1">
+                          <span className="text-[#4ade80] font-medium flex items-center gap-1">
                             <span className="w-1.5 h-1.5 rounded-full bg-[#25d366] animate-pulse" />
                             online
                           </span>
                         ) : (
-                          <span className="text-[#8696a0] font-normal truncate">
+                          <span className="text-slate-400 font-normal truncate">
                             {formatLiveLastSeen(otherUser?.lastSeen)}
                           </span>
                         )}
@@ -980,13 +980,13 @@ export default function ChatLayout({ initialConversationId = null }) {
                 <div className="flex items-center gap-1 sm:gap-2 flex-shrink-0">
                   <LiveClock className="hidden lg:inline-flex" />
 
-                  <div className="flex items-center gap-0.5 sm:gap-1 text-[#aebac1]">
+                  <div className="flex items-center gap-0.5 sm:gap-1 text-slate-300">
                     {/* 1. Video Call Button */}
                     <button
                       type="button"
                       onClick={handleStartVideoCall}
                       title={isGroup ? "Start group video call" : "Video call"}
-                      className="p-1.5 sm:p-2 rounded-full hover:text-[#00a884] hover:bg-[#2a3942] active:scale-95 transition-all"
+                      className="p-1.5 sm:p-2 rounded-full hover:text-[#ef4444] hover:bg-white/10 active:scale-95 transition-all"
                     >
                       <Video className="w-4 h-4" />
                     </button>
@@ -996,7 +996,7 @@ export default function ChatLayout({ initialConversationId = null }) {
                       type="button"
                       onClick={handleStartVoiceCall}
                       title={isGroup ? "Start group voice call" : "Voice call"}
-                      className="p-1.5 sm:p-2 rounded-full hover:text-[#00a884] hover:bg-[#2a3942] active:scale-95 transition-all"
+                      className="p-1.5 sm:p-2 rounded-full hover:text-[#ef4444] hover:bg-white/10 active:scale-95 transition-all"
                     >
                       <Phone className="w-4 h-4" />
                     </button>
@@ -1008,14 +1008,14 @@ export default function ChatLayout({ initialConversationId = null }) {
                       onClick={() => setIsInChatSearchOpen(!isInChatSearchOpen)}
                       className={`p-1.5 sm:p-2 rounded-full transition-colors ${
                         isInChatSearchOpen
-                          ? "text-[#00a884] bg-[#103629]"
-                          : "text-[#aebac1] hover:text-[#e9edef] hover:bg-[#2a3942]"
+                          ? "text-white bg-[#D9232E]/30 border border-[#D9232E]/50"
+                          : "text-slate-300 hover:text-white hover:bg-white/10"
                       }`}
                     >
                       <Search className="w-4 h-4" />
                     </button>
 
-                    {/* 4. WhatsApp 3-Dots Dropdown Menu */}
+                    {/* 4. 3-Dots Dropdown Menu */}
                     <div className="relative" ref={headerMenuRef}>
                       <button
                         type="button"
@@ -1023,15 +1023,15 @@ export default function ChatLayout({ initialConversationId = null }) {
                         onClick={() => setIsHeaderMenuOpen(!isHeaderMenuOpen)}
                         className={`p-1.5 sm:p-2 rounded-full transition-colors ${
                           isHeaderMenuOpen
-                            ? "text-[#00a884] bg-[#2a3942]"
-                            : "text-[#aebac1] hover:text-[#e9edef] hover:bg-[#2a3942]"
+                            ? "text-[#ef4444] bg-white/10"
+                            : "text-slate-300 hover:text-white hover:bg-white/10"
                         }`}
                       >
                         <MoreVertical className="w-4 h-4" />
                       </button>
 
                       {isHeaderMenuOpen && (
-                        <div className="absolute right-0 top-11 w-64 max-h-[85vh] overflow-y-auto py-1.5 rounded-2xl bg-[#233138] border border-[#2a3942] shadow-2xl z-50 text-xs text-[#d1d7db] animate-in zoom-in-95 duration-150 scrollbar-thin divide-y divide-[#2a3942]/70">
+                        <div className="absolute right-0 top-11 w-64 max-h-[85vh] overflow-y-auto py-1.5 rounded-2xl bg-[#081422]/95 backdrop-blur-xl border border-white/15 shadow-2xl z-50 text-xs text-slate-200 animate-in zoom-in-95 duration-150 scrollbar-thin divide-y divide-white/10">
                           {/* Group 1: Contact & Chat Actions */}
                           <div className="py-1">
                             <button
@@ -1040,7 +1040,7 @@ export default function ChatLayout({ initialConversationId = null }) {
                                 setIsHeaderMenuOpen(false);
                                 setIsContactInfoOpen(true);
                               }}
-                              className="w-full px-4 py-2.5 text-left hover:bg-[#182229] hover:text-white flex items-center gap-3 transition-colors"
+                              className="w-full px-4 py-2.5 text-left hover:bg-[#0a1728] hover:text-white flex items-center gap-3 transition-colors"
                             >
                               <Info className="w-4 h-4 text-[#8696a0]" />
                               <span>Contact info</span>
@@ -1052,7 +1052,7 @@ export default function ChatLayout({ initialConversationId = null }) {
                                 setIsHeaderMenuOpen(false);
                                 setIsInChatSearchOpen(true);
                               }}
-                              className="w-full px-4 py-2.5 text-left hover:bg-[#182229] hover:text-white flex items-center gap-3 transition-colors"
+                              className="w-full px-4 py-2.5 text-left hover:bg-[#0a1728] hover:text-white flex items-center gap-3 transition-colors"
                             >
                               <Search className="w-4 h-4 text-[#8696a0]" />
                               <span>Search</span>
@@ -1065,7 +1065,7 @@ export default function ChatLayout({ initialConversationId = null }) {
                                 setHeaderToast("Select messages enabled");
                                 setTimeout(() => setHeaderToast(""), 2500);
                               }}
-                              className="w-full px-4 py-2.5 text-left hover:bg-[#182229] hover:text-white flex items-center gap-3 transition-colors"
+                              className="w-full px-4 py-2.5 text-left hover:bg-[#0a1728] hover:text-white flex items-center gap-3 transition-colors"
                             >
                               <CheckSquare className="w-4 h-4 text-[#8696a0]" />
                               <span>Select messages</span>
@@ -1078,7 +1078,7 @@ export default function ChatLayout({ initialConversationId = null }) {
                                 setHeaderToast("Notifications muted");
                                 setTimeout(() => setHeaderToast(""), 2500);
                               }}
-                              className="w-full px-4 py-2.5 text-left hover:bg-[#182229] hover:text-white flex items-center justify-between transition-colors"
+                              className="w-full px-4 py-2.5 text-left hover:bg-[#0a1728] hover:text-white flex items-center justify-between transition-colors"
                             >
                               <div className="flex items-center gap-3">
                                 <BellOff className="w-4 h-4 text-[#8696a0]" />
@@ -1094,7 +1094,7 @@ export default function ChatLayout({ initialConversationId = null }) {
                                 setHeaderToast("Disappearing messages: Off");
                                 setTimeout(() => setHeaderToast(""), 2500);
                               }}
-                              className="w-full px-4 py-2.5 text-left hover:bg-[#182229] hover:text-white flex items-center gap-3 transition-colors"
+                              className="w-full px-4 py-2.5 text-left hover:bg-[#0a1728] hover:text-white flex items-center gap-3 transition-colors"
                             >
                               <Clock className="w-4 h-4 text-[#8696a0]" />
                               <span>Disappearing messages</span>
@@ -1107,7 +1107,7 @@ export default function ChatLayout({ initialConversationId = null }) {
                                 setHeaderToast("Added to favourites");
                                 setTimeout(() => setHeaderToast(""), 2500);
                               }}
-                              className="w-full px-4 py-2.5 text-left hover:bg-[#182229] hover:text-white flex items-center gap-3 transition-colors"
+                              className="w-full px-4 py-2.5 text-left hover:bg-[#0a1728] hover:text-white flex items-center gap-3 transition-colors"
                             >
                               <Heart className="w-4 h-4 text-[#8696a0]" />
                               <span>Add to favourites</span>
@@ -1120,7 +1120,7 @@ export default function ChatLayout({ initialConversationId = null }) {
                                 setHeaderToast("Added to custom list");
                                 setTimeout(() => setHeaderToast(""), 2500);
                               }}
-                              className="w-full px-4 py-2.5 text-left hover:bg-[#182229] hover:text-white flex items-center justify-between transition-colors"
+                              className="w-full px-4 py-2.5 text-left hover:bg-[#0a1728] hover:text-white flex items-center justify-between transition-colors"
                             >
                               <div className="flex items-center gap-3">
                                 <FolderPlus className="w-4 h-4 text-[#8696a0]" />
@@ -1132,7 +1132,7 @@ export default function ChatLayout({ initialConversationId = null }) {
                             <button
                               type="button"
                               onClick={handleExportChat}
-                              className="w-full px-4 py-2.5 text-left hover:bg-[#182229] hover:text-white flex items-center gap-3 transition-colors"
+                              className="w-full px-4 py-2.5 text-left hover:bg-[#0a1728] hover:text-white flex items-center gap-3 transition-colors"
                             >
                               <Download className="w-4 h-4 text-[#8696a0]" />
                               <span>Export chat</span>
@@ -1145,7 +1145,7 @@ export default function ChatLayout({ initialConversationId = null }) {
                                 setActiveConversation(null);
                                 setShowMobileSidebar(true);
                               }}
-                              className="w-full px-4 py-2.5 text-left hover:bg-[#182229] hover:text-white flex items-center gap-3 transition-colors"
+                              className="w-full px-4 py-2.5 text-left hover:bg-[#0a1728] hover:text-white flex items-center gap-3 transition-colors"
                             >
                               <XCircle className="w-4 h-4 text-[#8696a0]" />
                               <span>Close chat</span>
@@ -1157,7 +1157,7 @@ export default function ChatLayout({ initialConversationId = null }) {
                             <button
                               type="button"
                               onClick={handleSendCallLink}
-                              className="w-full px-4 py-2.5 text-left hover:bg-[#182229] hover:text-white flex items-center gap-3 transition-colors"
+                              className="w-full px-4 py-2.5 text-left hover:bg-[#0a1728] hover:text-white flex items-center gap-3 transition-colors"
                             >
                               <Link2 className="w-4 h-4 text-[#8696a0]" />
                               <span>Send call link</span>
@@ -1170,7 +1170,7 @@ export default function ChatLayout({ initialConversationId = null }) {
                                 setHeaderToast("Call scheduled");
                                 setTimeout(() => setHeaderToast(""), 2500);
                               }}
-                              className="w-full px-4 py-2.5 text-left hover:bg-[#182229] hover:text-white flex items-center gap-3 transition-colors"
+                              className="w-full px-4 py-2.5 text-left hover:bg-[#0a1728] hover:text-white flex items-center gap-3 transition-colors"
                             >
                               <Calendar className="w-4 h-4 text-[#8696a0]" />
                               <span>Schedule call</span>
@@ -1182,7 +1182,7 @@ export default function ChatLayout({ initialConversationId = null }) {
                                 setIsHeaderMenuOpen(false);
                                 handleStartVoiceCall();
                               }}
-                              className="w-full px-4 py-2.5 text-left hover:bg-[#182229] hover:text-white flex items-center gap-3 transition-colors"
+                              className="w-full px-4 py-2.5 text-left hover:bg-[#0a1728] hover:text-white flex items-center gap-3 transition-colors"
                             >
                               <UserPlus className="w-4 h-4 text-[#8696a0]" />
                               <span>New group call</span>
@@ -1236,21 +1236,21 @@ export default function ChatLayout({ initialConversationId = null }) {
 
               {/* In-Chat Search Bar Drawer */}
               {isInChatSearchOpen && (
-                <div className="flex items-center gap-2 px-6 py-2 bg-[#202c33] border-b border-[#222e35] animate-in slide-in-from-top-2 duration-150">
-                  <Search className="w-4 h-4 text-[#8696a0] flex-shrink-0" />
+                <div className="flex items-center gap-2 px-5 py-2 bg-[#081422]/90 backdrop-blur-xl border-b border-white/10 z-10 animate-in slide-in-from-top-2 duration-150">
+                  <Search className="w-4 h-4 text-slate-400 flex-shrink-0" />
                   <input
                     type="text"
                     value={inChatSearchQuery}
                     onChange={(e) => setInChatSearchQuery(e.target.value)}
                     placeholder="Filter messages in this conversation..."
-                    className="flex-1 bg-[#111b21] px-3 py-1.5 rounded-lg border border-[#2a3942] text-xs text-[#e9edef] placeholder-[#8696a0] focus:outline-none focus:border-[#00a884]"
+                    className="flex-1 bg-white/8 px-3 py-1.5 rounded-lg border border-white/12 text-xs text-white placeholder-slate-400 focus:outline-none focus:border-[#D9232E]"
                     autoFocus
                   />
                   {inChatSearchQuery && (
                     <button
                       type="button"
                       onClick={() => setInChatSearchQuery("")}
-                      className="text-xs text-[#8696a0] hover:text-[#e9edef]"
+                      className="text-xs text-slate-400 hover:text-white"
                     >
                       Clear
                     </button>
@@ -1261,20 +1261,22 @@ export default function ChatLayout({ initialConversationId = null }) {
               {/* Message Feed & Right Contact Info Drawer Container */}
               <div className="flex-1 flex overflow-hidden">
                 <div className="flex-1 flex flex-col h-full overflow-hidden">
-                  {/* Message Feed with WhatsApp Wallpaper Pattern */}
-                  <div className="flex-1 overflow-hidden flex flex-col wa-chat-pattern">
-                    <MessageList
-                      messages={displayedMessages}
-                      currentUser={currentUser}
-                      isGroup={isGroup}
-                      typers={currentTypers}
-                      hasMore={hasMoreMessages && !inChatSearchQuery}
-                      loadingMore={loadingMoreMessages}
-                      onLoadMore={handleLoadMoreMessages}
-                      onReply={handleReplyToMessage}
-                      onReact={handleReactToMessage}
-                      onDeleteMessage={promptDeleteMessage}
-                    />
+                  {/* Message Feed with Rainy Spider-Man Wallpaper */}
+                  <div className="flex-1 overflow-hidden flex flex-col spider-chat-wallpaper">
+                    <div className="relative z-10 flex-1 overflow-hidden flex flex-col">
+                      <MessageList
+                        messages={displayedMessages}
+                        currentUser={currentUser}
+                        isGroup={isGroup}
+                        typers={currentTypers}
+                        hasMore={hasMoreMessages && !inChatSearchQuery}
+                        loadingMore={loadingMoreMessages}
+                        onLoadMore={handleLoadMoreMessages}
+                        onReply={handleReplyToMessage}
+                        onReact={handleReactToMessage}
+                        onDeleteMessage={promptDeleteMessage}
+                      />
+                    </div>
                   </div>
 
                   {/* Message Composer Input */}
@@ -1398,8 +1400,8 @@ export default function ChatLayout({ initialConversationId = null }) {
 
       {/* Floating Action Feedback Toast Pill */}
       {headerToast && (
-        <div className="fixed top-12 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-[#202c33] border border-[#2a3942] text-xs font-medium text-[#e9edef] shadow-2xl flex items-center gap-2 animate-in fade-in slide-in-from-top-2 duration-150">
-          <Check className="w-3.5 h-3.5 text-[#00a884]" />
+        <div className="fixed top-12 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-[#081422]/92 backdrop-blur-xl border border-white/15 text-xs font-medium text-white shadow-2xl flex items-center gap-2 animate-in fade-in slide-in-from-top-2 duration-150">
+          <Check className="w-3.5 h-3.5 text-[#ef4444]" />
           <span>{headerToast}</span>
         </div>
       )}

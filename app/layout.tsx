@@ -13,16 +13,16 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "WhatsApp • Made by Shamshad Khan",
+  title: "PulseChat • Made by Shamshad Khan",
   description:
-    "WhatsApp Web & Desktop - End-to-end encrypted messaging, Meta AI Assistant, and calls. Made by Shamshad Khan.",
+    "PulseChat Web & Desktop - End-to-end encrypted messaging, AI Assistant, and calls. Made by Shamshad Khan.",
 };
 
 export const viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: "#111b21",
+  themeColor: "#081422",
 };
 
 export default function RootLayout({
@@ -35,7 +35,7 @@ export default function RootLayout({
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full min-h-[100dvh] antialiased dark`}
     >
-      <body className="h-full min-h-[100dvh] w-full bg-[#111b21] text-[#e9edef] flex flex-col overflow-hidden">
+      <body className="h-full min-h-[100dvh] w-full bg-[#081422] text-[#f1f5f9] flex flex-col overflow-hidden">
         {children}
       </body>
     </html>

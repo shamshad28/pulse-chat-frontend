@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useState, useEffect } from "react";
 import { updateUserProfile } from "../../services/userService";
@@ -49,17 +49,17 @@ export default function ProfileModal({ isOpen, onClose }) {
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs animate-in fade-in duration-150">
-      <div className="relative w-full max-w-md rounded-2xl bg-[#111b21] border border-[#222e35] shadow-2xl overflow-hidden text-[#e9edef] animate-in zoom-in-95 duration-150">
+      <div className="relative w-full max-w-md rounded-2xl bg-[#081422] border border-[#162940] shadow-2xl overflow-hidden text-[#e9edef] animate-in zoom-in-95 duration-150">
         {/* WhatsApp Signature Header */}
-        <div className="flex items-center justify-between p-4 bg-[#202c33] border-b border-[#222e35] text-white">
+        <div className="flex items-center justify-between p-4 bg-[#0d1d31] border-b border-[#162940] text-white">
           <div className="flex items-center gap-3">
-            <User className="w-5 h-5 text-[#00a884]" />
+            <User className="w-5 h-5 text-[#D9232E]" />
             <h2 className="text-base font-semibold">Profile</h2>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="p-1.5 rounded-full hover:bg-[#2a3942] text-[#8696a0] hover:text-white transition-colors"
+            className="p-1.5 rounded-full hover:bg-[#172b45] text-[#8696a0] hover:text-white transition-colors"
           >
             <X className="w-5 h-5" />
           </button>
@@ -72,18 +72,18 @@ export default function ProfileModal({ isOpen, onClose }) {
               <img
                 src={avatar}
                 alt={name}
-                className="w-24 h-24 rounded-full object-cover ring-4 ring-[#202c33]"
+                className="w-24 h-24 rounded-full object-cover ring-4 ring-[#0d1d31]"
               />
             ) : (
               <div
-                className={`w-24 h-24 rounded-full bg-[#534b3e] flex items-center justify-center text-white text-3xl font-bold shadow-sm ring-4 ring-[#202c33]`}
+                className={`w-24 h-24 rounded-full bg-[#534b3e] flex items-center justify-center text-white text-3xl font-bold shadow-sm ring-4 ring-[#0d1d31]`}
               >
                 {getInitials(name || currentUser.name)}
               </div>
             )}
-            <span className="absolute bottom-1 right-1 w-4 h-4 rounded-full bg-[#25d366] border-2 border-[#111b21]" />
+            <span className="absolute bottom-1 right-1 w-4 h-4 rounded-full bg-[#25d366] border-2 border-[#081422]" />
           </div>
-          <p className="mt-2 text-xs font-medium text-[#00a884] flex items-center gap-1.5">
+          <p className="mt-2 text-xs font-medium text-[#D9232E] flex items-center gap-1.5">
             <span className="w-2 h-2 rounded-full bg-[#25d366]" />
             Online
           </p>
@@ -99,7 +99,7 @@ export default function ProfileModal({ isOpen, onClose }) {
               value={name}
               onChange={(e) => setName(e.target.value)}
               required
-              className="w-full px-4 py-2.5 rounded-xl bg-[#202c33] border border-[#2a3942] text-sm text-[#e9edef] focus:outline-none focus:border-[#00a884]"
+              className="w-full px-4 py-2.5 rounded-xl bg-[#0d1d31] border border-[#172b45] text-sm text-[#e9edef] focus:outline-none focus:border-[#D9232E]"
             />
           </div>
 
@@ -112,11 +112,11 @@ export default function ProfileModal({ isOpen, onClose }) {
               value={avatar}
               onChange={(e) => setAvatar(e.target.value)}
               placeholder="https://images.unsplash.com/..."
-              className="w-full px-4 py-2.5 rounded-xl bg-[#202c33] border border-[#2a3942] text-sm text-[#e9edef] placeholder-[#8696a0] focus:outline-none focus:border-[#00a884]"
+              className="w-full px-4 py-2.5 rounded-xl bg-[#0d1d31] border border-[#172b45] text-sm text-[#e9edef] placeholder-[#8696a0] focus:outline-none focus:border-[#D9232E]"
             />
           </div>
 
-          <div className="p-3.5 rounded-xl bg-[#202c33] border border-[#2a3942] space-y-2 text-xs text-[#8696a0]">
+          <div className="p-3.5 rounded-xl bg-[#0d1d31] border border-[#172b45] space-y-2 text-xs text-[#8696a0]">
             <div className="flex items-center gap-2">
               <AtSign className="w-3.5 h-3.5 text-[#8696a0]" />
               <span>Username: <strong className="text-[#e9edef]">@{currentUser.username}</strong></span>
@@ -127,18 +127,18 @@ export default function ProfileModal({ isOpen, onClose }) {
             </div>
           </div>
 
-          <div className="flex items-center justify-end gap-3 pt-3 border-t border-[#222e35]">
+          <div className="flex items-center justify-end gap-3 pt-3 border-t border-[#162940]">
             <button
               type="button"
               onClick={onClose}
-              className="px-4 py-2 rounded-full hover:bg-[#202c33] text-sm font-medium text-[#8696a0] hover:text-[#e9edef] transition-colors"
+              className="px-4 py-2 rounded-full hover:bg-[#0d1d31] text-sm font-medium text-[#8696a0] hover:text-[#e9edef] transition-colors"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={saving || !name.trim()}
-              className="px-6 py-2.5 rounded-full bg-[#00a884] hover:bg-[#008069] text-white text-sm font-medium shadow-xs disabled:opacity-50 transition-all flex items-center gap-2"
+              className="px-6 py-2.5 rounded-full bg-[#D9232E] hover:bg-[#A0121E] text-white text-sm font-medium shadow-xs disabled:opacity-50 transition-all flex items-center gap-2"
             >
               {saving ? (
                 <Loader2 className="w-4 h-4 animate-spin" />

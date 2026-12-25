@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useState, useEffect } from "react";
 import {
@@ -287,7 +287,7 @@ export default function StatusList({ currentUser, onSendReply }) {
   const viewedStatuses = contactStatuses.filter((s) => s.viewed);
 
   return (
-    <div className="flex flex-col h-full bg-[#111b21] text-[#e9edef] select-none border-r border-[#222e35]">
+    <div className="flex flex-col h-full bg-[#081422] text-[#e9edef] select-none border-r border-[#162940]">
       {/* 1. Header */}
       <div className="flex items-center justify-between px-4 pt-3.5 pb-2">
         <h1 className="text-xl font-bold tracking-tight text-[#e9edef]">Status</h1>
@@ -295,16 +295,16 @@ export default function StatusList({ currentUser, onSendReply }) {
           type="button"
           onClick={() => setIsAddStatusOpen(true)}
           title="Add status update"
-          className="w-8 h-8 rounded-full bg-[#00a884] hover:bg-[#008069] text-white flex items-center justify-center shadow-xs active:scale-95 transition-all"
+          className="w-8 h-8 rounded-full bg-[#D9232E] hover:bg-[#A0121E] text-white flex items-center justify-center shadow-xs active:scale-95 transition-all"
         >
           <Plus className="w-5 h-5 stroke-[2.5]" />
         </button>
       </div>
 
       {/* 2. Scrollable Status List */}
-      <div className="flex-1 overflow-y-auto divide-y divide-[#222e35]/40">
+      <div className="flex-1 overflow-y-auto divide-y divide-[#162940]/40">
         {/* My Status */}
-        <div className="flex items-center justify-between px-3 py-3 hover:bg-[#202c33] cursor-pointer transition-colors group">
+        <div className="flex items-center justify-between px-3 py-3 hover:bg-[#0d1d31] cursor-pointer transition-colors group">
           <div
             onClick={() => {
               if (myStatus && myStatus.caption) {
@@ -318,7 +318,7 @@ export default function StatusList({ currentUser, onSendReply }) {
             <div className="relative flex-shrink-0">
               <div
                 className={`w-12 h-12 rounded-full overflow-hidden flex items-center justify-center text-white font-bold text-sm ${
-                  myStatus ? "p-[2.5px] border-2 border-[#25d366]" : "bg-[#534b3e]"
+                  myStatus ? "p-[2.5px] border-2 border-[#D9232E]" : "bg-[#534b3e]"
                 }`}
               >
                 {currentUser?.avatar ? (
@@ -337,7 +337,7 @@ export default function StatusList({ currentUser, onSendReply }) {
                   e.stopPropagation();
                   setIsAddStatusOpen(true);
                 }}
-                className="absolute bottom-0 right-0 w-4 h-4 rounded-full bg-[#00a884] border-2 border-[#111b21] flex items-center justify-center text-white text-[10px] font-bold hover:scale-110 transition-transform"
+                className="absolute bottom-0 right-0 w-4 h-4 rounded-full bg-[#D9232E] border-2 border-[#081422] flex items-center justify-center text-white text-[10px] font-bold hover:scale-110 transition-transform"
                 title="Add new status"
               >
                 +
@@ -362,7 +362,7 @@ export default function StatusList({ currentUser, onSendReply }) {
                   e.stopPropagation();
                   handleDeleteMyStatus();
                 }}
-                className="p-1.5 rounded-full hover:bg-[#2a3942] text-[#8696a0] hover:text-rose-400 transition-colors"
+                className="p-1.5 rounded-full hover:bg-[#172b45] text-[#8696a0] hover:text-rose-400 transition-colors"
                 title="Delete my status"
               >
                 <Trash2 className="w-4 h-4" />
@@ -375,7 +375,7 @@ export default function StatusList({ currentUser, onSendReply }) {
                 e.stopPropagation();
                 setIsAddStatusOpen(true);
               }}
-              className="p-1.5 rounded-full hover:bg-[#2a3942] text-[#8696a0] hover:text-[#00a884] transition-colors"
+              className="p-1.5 rounded-full hover:bg-[#172b45] text-[#8696a0] hover:text-[#D9232E] transition-colors"
               title="Add status update"
             >
               <Camera className="w-4 h-4" />
@@ -386,17 +386,17 @@ export default function StatusList({ currentUser, onSendReply }) {
         {/* Recent Updates */}
         {recentStatuses.length > 0 && (
           <div>
-            <div className="px-3 py-2 text-[11px] font-semibold text-[#8696a0] uppercase tracking-wider bg-[#111b21]">
+            <div className="px-3 py-2 text-[11px] font-semibold text-[#8696a0] uppercase tracking-wider bg-[#081422]">
               Recent updates
             </div>
             {recentStatuses.map((st) => (
               <div
                 key={st.id}
                 onClick={() => handleOpenStory(st)}
-                className="flex items-center gap-3 px-3 py-2.5 hover:bg-[#202c33] cursor-pointer transition-colors"
+                className="flex items-center gap-3 px-3 py-2.5 hover:bg-[#0d1d31] cursor-pointer transition-colors"
               >
                 {/* Green Ring Avatar */}
-                <div className="relative p-[2.5px] rounded-full border-2 border-[#25d366] flex-shrink-0 shadow-xs">
+                <div className="relative p-[2.5px] rounded-full border-2 border-[#D9232E] flex-shrink-0 shadow-xs">
                   {st.avatar ? (
                     <img
                       src={st.avatar}
@@ -426,14 +426,14 @@ export default function StatusList({ currentUser, onSendReply }) {
         {/* Viewed Updates */}
         {viewedStatuses.length > 0 && (
           <div>
-            <div className="px-3 py-2 text-[11px] font-semibold text-[#8696a0] uppercase tracking-wider bg-[#111b21]">
+            <div className="px-3 py-2 text-[11px] font-semibold text-[#8696a0] uppercase tracking-wider bg-[#081422]">
               Viewed updates
             </div>
             {viewedStatuses.map((st) => (
               <div
                 key={st.id}
                 onClick={() => handleOpenStory(st)}
-                className="flex items-center gap-3 px-3 py-2.5 hover:bg-[#202c33] cursor-pointer transition-colors opacity-75 hover:opacity-100"
+                className="flex items-center gap-3 px-3 py-2.5 hover:bg-[#0d1d31] cursor-pointer transition-colors opacity-75 hover:opacity-100"
               >
                 {/* Gray Ring Avatar */}
                 <div className="relative p-[2px] rounded-full border-2 border-[#8696a0]/50 flex-shrink-0">
@@ -466,8 +466,8 @@ export default function StatusList({ currentUser, onSendReply }) {
         {/* Empty state when no contact updates exist */}
         {contactStatuses.length === 0 && (
           <div className="py-16 px-4 text-center text-[#8696a0]">
-            <div className="w-12 h-12 rounded-full bg-[#202c33] flex items-center justify-center mx-auto mb-2.5 text-lg">
-              <CircleDot className="w-6 h-6 text-[#00a884]" />
+            <div className="w-12 h-12 rounded-full bg-[#0d1d31] flex items-center justify-center mx-auto mb-2.5 text-lg">
+              <CircleDot className="w-6 h-6 text-[#D9232E]" />
             </div>
             <p className="text-sm font-semibold text-[#e9edef]">No recent updates</p>
             <p className="text-xs text-[#8696a0] mt-1 max-w-xs mx-auto">
@@ -480,7 +480,7 @@ export default function StatusList({ currentUser, onSendReply }) {
       {/* 3. Fullscreen Story Viewer Modal */}
       {activeStory && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/95 backdrop-blur-md select-none animate-in fade-in duration-150">
-          <div className="relative w-full max-w-md h-full sm:h-[90vh] sm:max-h-[720px] rounded-none sm:rounded-2xl overflow-hidden bg-[#111b21] border-0 sm:border border-[#2a3942] flex flex-col justify-between shadow-2xl">
+          <div className="relative w-full max-w-md h-full sm:h-[90vh] sm:max-h-[720px] rounded-none sm:rounded-2xl overflow-hidden bg-[#081422] border-0 sm:border border-[#172b45] flex flex-col justify-between shadow-2xl">
             {/* Top Progress Bar */}
             <div className="absolute top-0 left-0 right-0 p-3 z-20 space-y-2 bg-gradient-to-b from-black/85 via-black/40 to-transparent">
               <div className="w-full h-1 bg-white/30 rounded-full overflow-hidden">
@@ -493,7 +493,7 @@ export default function StatusList({ currentUser, onSendReply }) {
               {/* Story Header */}
               <div className="flex items-center justify-between text-white">
                 <div className="flex items-center gap-2.5">
-                  <div className="w-9 h-9 rounded-full bg-[#534b3e] flex items-center justify-center text-xs font-bold ring-2 ring-[#00a884] overflow-hidden">
+                  <div className="w-9 h-9 rounded-full bg-[#534b3e] flex items-center justify-center text-xs font-bold ring-2 ring-[#D9232E] overflow-hidden">
                     {activeStory.avatar ? (
                       <img
                         src={activeStory.avatar}
@@ -535,7 +535,7 @@ export default function StatusList({ currentUser, onSendReply }) {
             </div>
 
             {/* Middle Media / Image */}
-            <div className="flex-1 flex items-center justify-center relative overflow-hidden bg-[#0c1317]">
+            <div className="flex-1 flex items-center justify-center relative overflow-hidden bg-[#060f1a]">
               {activeStory.mediaUrl ? (
                 <img
                   src={activeStory.mediaUrl}
@@ -557,10 +557,10 @@ export default function StatusList({ currentUser, onSendReply }) {
             </div>
 
             {/* Bottom Actions: Reply if other contact's story, views counter if own story */}
-            <div className="p-3 bg-[#202c33] border-t border-[#222e35] z-20">
+            <div className="p-3 bg-[#0d1d31] border-t border-[#162940] z-20">
               {activeStory.isMine ? (
                 <div className="flex items-center justify-between text-xs text-[#8696a0] px-2 py-1">
-                  <div className="flex items-center gap-1.5 text-[#00a884]">
+                  <div className="flex items-center gap-1.5 text-[#D9232E]">
                     <Eye className="w-4 h-4" />
                     <span className="font-medium">Viewed by contacts</span>
                   </div>
@@ -573,13 +573,13 @@ export default function StatusList({ currentUser, onSendReply }) {
                     value={replyText}
                     onChange={(e) => setReplyText(e.target.value)}
                     placeholder={`Reply to ${activeStory.contactName}...`}
-                    className="flex-1 bg-[#111b21] border border-[#2a3942] rounded-full px-4 py-2 text-xs text-white placeholder-[#8696a0] focus:outline-none focus:border-[#00a884]"
+                    className="flex-1 bg-[#081422] border border-[#172b45] rounded-full px-4 py-2 text-xs text-white placeholder-[#8696a0] focus:outline-none focus:border-[#D9232E]"
                     autoFocus
                   />
                   <button
                     type="submit"
                     disabled={!replyText.trim()}
-                    className="p-2 rounded-full bg-[#00a884] hover:bg-[#008069] text-white disabled:opacity-40 transition-colors"
+                    className="p-2 rounded-full bg-[#D9232E] hover:bg-[#A0121E] text-white disabled:opacity-40 transition-colors"
                   >
                     <Send className="w-4 h-4" />
                   </button>
@@ -593,7 +593,7 @@ export default function StatusList({ currentUser, onSendReply }) {
       {/* 4. Add Status Dialog */}
       {isAddStatusOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/65 backdrop-blur-xs animate-in fade-in duration-150">
-          <div className="w-full max-w-md rounded-2xl bg-[#111b21] border border-[#222e35] p-5 shadow-2xl animate-in zoom-in-95 duration-150">
+          <div className="w-full max-w-md rounded-2xl bg-[#081422] border border-[#162940] p-5 shadow-2xl animate-in zoom-in-95 duration-150">
             <div className="flex items-center justify-between mb-3.5">
               <h3 className="font-semibold text-base text-white">New Status Update</h3>
               <button
@@ -615,7 +615,7 @@ export default function StatusList({ currentUser, onSendReply }) {
                   onChange={(e) => setNewStatusText(e.target.value)}
                   placeholder="What's on your mind? Type a status update..."
                   rows={3}
-                  className="w-full bg-[#202c33] border border-[#2a3942] rounded-xl p-3 text-sm text-white placeholder-[#8696a0] focus:outline-none focus:border-[#00a884]"
+                  className="w-full bg-[#0d1d31] border border-[#172b45] rounded-xl p-3 text-sm text-white placeholder-[#8696a0] focus:outline-none focus:border-[#D9232E]"
                   autoFocus
                 />
               </div>
@@ -636,7 +636,7 @@ export default function StatusList({ currentUser, onSendReply }) {
                       }}
                       className={`relative h-14 rounded-lg overflow-hidden border-2 transition-all ${
                         selectedBg === bg.url
-                          ? "border-[#00a884] shadow-md scale-102"
+                          ? "border-[#D9232E] shadow-md scale-102"
                           : "border-transparent opacity-70 hover:opacity-100"
                       }`}
                     >
@@ -645,7 +645,7 @@ export default function StatusList({ currentUser, onSendReply }) {
                         {bg.label}
                       </span>
                       {selectedBg === bg.url && (
-                        <span className="absolute top-1 right-1 w-3.5 h-3.5 rounded-full bg-[#00a884] flex items-center justify-center text-white text-[8px]">
+                        <span className="absolute top-1 right-1 w-3.5 h-3.5 rounded-full bg-[#D9232E] flex items-center justify-center text-white text-[8px]">
                           ✓
                         </span>
                       )}
@@ -664,7 +664,7 @@ export default function StatusList({ currentUser, onSendReply }) {
                     setSelectedBg("");
                   }}
                   placeholder="Or paste an image URL (optional)..."
-                  className="w-full bg-[#202c33] border border-[#2a3942] rounded-lg px-3 py-2 text-xs text-white placeholder-[#8696a0] focus:outline-none focus:border-[#00a884]"
+                  className="w-full bg-[#0d1d31] border border-[#172b45] rounded-lg px-3 py-2 text-xs text-white placeholder-[#8696a0] focus:outline-none focus:border-[#D9232E]"
                 />
               </div>
 
@@ -675,14 +675,14 @@ export default function StatusList({ currentUser, onSendReply }) {
                     setIsAddStatusOpen(false);
                     setSelectedBg("");
                   }}
-                  className="px-4 py-2 rounded-full text-xs font-medium text-[#8696a0] hover:bg-[#202c33]"
+                  className="px-4 py-2 rounded-full text-xs font-medium text-[#8696a0] hover:bg-[#0d1d31]"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={!newStatusText.trim() && !newStatusMedia && !selectedBg}
-                  className="px-5 py-2 rounded-full bg-[#00a884] hover:bg-[#008069] text-white text-xs font-semibold disabled:opacity-40 active:scale-95 transition-all shadow-md"
+                  className="px-5 py-2 rounded-full bg-[#D9232E] hover:bg-[#A0121E] text-white text-xs font-semibold disabled:opacity-40 active:scale-95 transition-all shadow-md"
                 >
                   Post Status
                 </button>

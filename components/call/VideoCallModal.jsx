@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useEffect, useRef } from "react";
 import useCallStore from "../../store/callStore";
@@ -78,7 +78,7 @@ export default function VideoCallModal({
   // 1. Minimized View (PiP floating in bottom-right corner)
   if (isMinimized) {
     return (
-      <div className="fixed bottom-6 right-6 z-50 w-72 rounded-3xl bg-[#111b21] border border-[#202c33] shadow-2xl overflow-hidden p-3 text-zinc-100 backdrop-blur-xl animate-in zoom-in-95">
+      <div className="fixed bottom-6 right-6 z-50 w-72 rounded-3xl bg-[#081422] border border-[#0d1d31] shadow-2xl overflow-hidden p-3 text-zinc-100 backdrop-blur-xl animate-in zoom-in-95">
         <div className="flex items-center justify-between mb-2">
           <div className="flex items-center gap-2 truncate">
             <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
@@ -121,7 +121,7 @@ export default function VideoCallModal({
             type="button"
             onClick={toggleMute}
             className={`p-2 rounded-full text-xs transition-colors ${
-              isMuted ? "bg-rose-600 text-white" : "bg-[#202c33] text-zinc-300 hover:bg-[#2a3942]"
+              isMuted ? "bg-rose-600 text-white" : "bg-[#0d1d31] text-zinc-300 hover:bg-[#172b45]"
             }`}
           >
             {isMuted ? <MicOff className="w-3.5 h-3.5" /> : <Mic className="w-3.5 h-3.5" />}
@@ -141,19 +141,19 @@ export default function VideoCallModal({
   // 2. Fullscreen / Expanded WhatsApp Call Window
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-6 bg-black/90 backdrop-blur-xl animate-in fade-in duration-200">
-      <div className="relative w-full max-w-4xl h-full max-h-[85vh] rounded-3xl bg-[#0b141a] border border-[#202c33] shadow-2xl overflow-hidden flex flex-col text-zinc-100">
+      <div className="relative w-full max-w-4xl h-full max-h-[85vh] rounded-3xl bg-[#081422] border border-[#0d1d31] shadow-2xl overflow-hidden flex flex-col text-zinc-100">
         
         {/* Top Header Bar */}
         <div className="absolute top-0 left-0 right-0 z-20 flex items-center justify-between px-6 py-4 bg-gradient-to-b from-black/80 via-black/40 to-transparent">
           <div className="flex items-center gap-3">
-            <div className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#111b21]/80 border border-[#202c33] text-zinc-300 text-xs">
-              <Lock className="w-3 h-3 text-emerald-400" />
+            <div className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#081422]/80 border border-[#0d1d31] text-zinc-300 text-xs">
+              <Lock className="w-3 h-3 text-[#ef4444]" />
               <span>End-to-end encrypted</span>
             </div>
           </div>
 
           <div className="flex items-center gap-3">
-            <span className="px-3 py-1 rounded-full bg-[#111b21]/80 border border-[#202c33] text-xs font-mono text-emerald-400">
+            <span className="px-3 py-1 rounded-full bg-[#081422]/80 border border-[#0d1d31] text-xs font-mono text-[#ef4444]">
               {callStatus === "connected"
                 ? formatTime(callDuration)
                 : callStatus === "ended"
@@ -165,7 +165,7 @@ export default function VideoCallModal({
               type="button"
               onClick={toggleMinimized}
               title="Minimize call"
-              className="p-2 rounded-xl bg-[#111b21]/80 border border-[#202c33] text-zinc-400 hover:text-white hover:bg-[#202c33] transition-colors"
+              className="p-2 rounded-xl bg-[#081422]/80 border border-[#0d1d31] text-zinc-400 hover:text-white hover:bg-[#0d1d31] transition-colors"
             >
               <Minimize2 className="w-4 h-4" />
             </button>
@@ -173,7 +173,7 @@ export default function VideoCallModal({
         </div>
 
         {/* Central Display: Remote Video / Calling State */}
-        <div className="relative flex-1 w-full h-full bg-[#111b21] flex items-center justify-center overflow-hidden">
+        <div className="relative flex-1 w-full h-full bg-[#081422] flex items-center justify-center overflow-hidden">
           {callStatus === "connected" && remoteStream && !remoteMediaState.isVideoOff ? (
             <video
               ref={remoteVideoRef}
@@ -187,8 +187,8 @@ export default function VideoCallModal({
               <div className="relative flex items-center justify-center mb-6">
                 {callStatus === "calling" && (
                   <>
-                    <div className="absolute w-36 h-36 rounded-full bg-emerald-500/15 animate-ping duration-1000" />
-                    <div className="absolute w-32 h-32 rounded-full bg-emerald-500/20 animate-pulse" />
+                    <div className="absolute w-36 h-36 rounded-full bg-[#D9232E]/15 animate-ping duration-1000" />
+                    <div className="absolute w-32 h-32 rounded-full bg-[#D9232E]/20 animate-pulse" />
                   </>
                 )}
 
@@ -196,13 +196,13 @@ export default function VideoCallModal({
                   <img
                     src={otherUserAvatar}
                     alt={otherUserName}
-                    className="relative w-28 h-28 rounded-full object-cover ring-4 ring-[#202c33] shadow-2xl"
+                    className="relative w-28 h-28 rounded-full object-cover ring-4 ring-[#0d1d31] shadow-2xl"
                   />
                 ) : (
                   <div
                     className={`relative w-28 h-28 rounded-full bg-gradient-to-tr ${getAvatarColor(
                       otherUserId
-                    )} flex items-center justify-center text-white font-bold text-3xl ring-4 ring-[#202c33] shadow-2xl`}
+                    )} flex items-center justify-center text-white font-bold text-3xl ring-4 ring-[#0d1d31] shadow-2xl`}
                   >
                     {getInitials(otherUserName)}
                   </div>
@@ -223,7 +223,7 @@ export default function VideoCallModal({
           )}
 
           {/* Picture-in-Picture Local Self Video */}
-          <div className="absolute top-20 right-6 z-20 w-36 sm:w-48 aspect-video rounded-2xl overflow-hidden bg-black/70 border border-[#202c33] shadow-2xl backdrop-blur-md">
+          <div className="absolute top-20 right-6 z-20 w-36 sm:w-48 aspect-video rounded-2xl overflow-hidden bg-black/70 border border-[#0d1d31] shadow-2xl backdrop-blur-md">
             {!isVideoOff && localStream ? (
               <video
                 ref={localVideoRef}
@@ -233,7 +233,7 @@ export default function VideoCallModal({
                 className="w-full h-full object-cover transform -scale-x-100"
               />
             ) : (
-              <div className="w-full h-full flex flex-col items-center justify-center bg-[#111b21] text-zinc-500 text-xs">
+              <div className="w-full h-full flex flex-col items-center justify-center bg-[#081422] text-zinc-500 text-xs">
                 <VideoOff className="w-5 h-5 mb-1 text-zinc-600" />
                 <span>Camera Off</span>
               </div>
@@ -243,7 +243,7 @@ export default function VideoCallModal({
 
         {/* Floating WhatsApp Control Bar (Bottom) */}
         <div className="absolute bottom-6 left-1/2 -translate-x-1/2 z-20">
-          <div className="flex items-center gap-3 sm:gap-4 px-6 py-3.5 rounded-full bg-[#111b21]/95 border border-[#202c33] shadow-2xl backdrop-blur-2xl">
+          <div className="flex items-center gap-3 sm:gap-4 px-6 py-3.5 rounded-full bg-[#081422]/95 border border-[#0d1d31] shadow-2xl backdrop-blur-2xl">
             {/* 1. Mute Audio */}
             <button
               type="button"
@@ -252,7 +252,7 @@ export default function VideoCallModal({
               className={`p-3 rounded-full transition-all active:scale-95 ${
                 isMuted
                   ? "bg-rose-600 text-white"
-                  : "bg-[#202c33] text-zinc-200 hover:bg-[#2a3942]"
+                  : "bg-[#0d1d31] text-zinc-200 hover:bg-[#172b45]"
               }`}
             >
               {isMuted ? <MicOff className="w-5 h-5" /> : <Mic className="w-5 h-5" />}
@@ -266,7 +266,7 @@ export default function VideoCallModal({
               className={`p-3 rounded-full transition-all active:scale-95 ${
                 isVideoOff
                   ? "bg-rose-600 text-white"
-                  : "bg-[#202c33] text-zinc-200 hover:bg-[#2a3942]"
+                  : "bg-[#0d1d31] text-zinc-200 hover:bg-[#172b45]"
               }`}
             >
               {isVideoOff ? <VideoOff className="w-5 h-5" /> : <Video className="w-5 h-5" />}
@@ -280,7 +280,7 @@ export default function VideoCallModal({
               className={`p-3 rounded-full transition-all active:scale-95 ${
                 isScreenSharing
                   ? "bg-violet-600 text-white"
-                  : "bg-[#202c33] text-zinc-200 hover:bg-[#2a3942]"
+                  : "bg-[#0d1d31] text-zinc-200 hover:bg-[#172b45]"
               }`}
             >
               <Monitor className="w-5 h-5" />

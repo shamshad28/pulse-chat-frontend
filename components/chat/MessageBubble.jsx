@@ -102,7 +102,7 @@ export default function MessageBubble({
       <div className={`relative max-w-[85%] sm:max-w-[70%] md:max-w-[60%] flex flex-col ${isMe ? "items-end" : "items-start"}`}>
         {/* Sender name in group */}
         {!isMe && isGroup && (
-          <span className="text-[11px] font-semibold text-[#008069] mb-0.5 ml-1">
+          <span className="text-[11px] font-semibold text-[#ef4444] mb-0.5 ml-1">
             {message.sender?.name || message.sender?.username || "Member"}
           </span>
         )}
@@ -111,7 +111,7 @@ export default function MessageBubble({
         <div
           className={`absolute z-20 -top-8 ${
             showMobileActions ? "flex" : "hidden group-hover:flex"
-          } items-center gap-0.5 px-2 py-0.5 rounded-full bg-[#202c33] border border-[#2a3942] shadow-xl text-[#e9edef] ${
+          } items-center gap-0.5 px-2 py-0.5 rounded-full bg-[#081422]/92 backdrop-blur-xl border border-white/15 shadow-xl text-white ${
             isMe ? "right-2" : "left-2"
           }`}
         >
@@ -122,7 +122,7 @@ export default function MessageBubble({
               setShowReactionPicker(!showReactionPicker);
               setShowMobileActions(false);
             }}
-            className="p-1 rounded-full text-[#8696a0] hover:text-[#e9edef] hover:bg-[#2a3942] transition-colors"
+            className="p-1 rounded-full text-slate-400 hover:text-white hover:bg-white/10 transition-colors"
           >
             <Smile className="w-3.5 h-3.5" />
           </button>
@@ -133,7 +133,7 @@ export default function MessageBubble({
               onReply(message);
               setShowMobileActions(false);
             }}
-            className="p-1 rounded-full text-[#8696a0] hover:text-[#e9edef] hover:bg-[#2a3942] transition-colors"
+            className="p-1 rounded-full text-slate-400 hover:text-white hover:bg-white/10 transition-colors"
           >
             <CornerUpLeft className="w-3.5 h-3.5" />
           </button>
@@ -145,7 +145,7 @@ export default function MessageBubble({
                 handleCopy();
                 setShowMobileActions(false);
               }}
-              className="p-1 rounded-full text-[#8696a0] hover:text-[#e9edef] hover:bg-[#2a3942] transition-colors"
+              className="p-1 rounded-full text-slate-400 hover:text-white hover:bg-white/10 transition-colors"
             >
               <Copy className="w-3.5 h-3.5" />
             </button>
@@ -158,7 +158,7 @@ export default function MessageBubble({
                 onDeleteMessage(message._id);
                 setShowMobileActions(false);
               }}
-              className="p-1 rounded-full text-[#8696a0] hover:text-rose-400 hover:bg-rose-500/10 transition-colors"
+              className="p-1 rounded-full text-slate-400 hover:text-red-400 hover:bg-[#D9232E]/15 transition-colors"
             >
               <Trash2 className="w-3.5 h-3.5" />
             </button>
@@ -174,12 +174,12 @@ export default function MessageBubble({
           />
         )}
 
-        {/* Main Bubble Card (WhatsApp Dark: Outgoing #005c4b, Incoming #202c33) */}
+        {/* Main Bubble Card (Suit Red #A0121E->#D9232E sent, Dark Navy Glass received) */}
         <div
-          className={`relative px-3 py-2 shadow-[0_1px_0.5px_rgba(11,20,26,0.13)] transition-all ${
+          className={`relative px-4 py-2.5 transition-all ${
             isMe
-              ? "bg-[#005c4b] text-[#e9edef] rounded-xl rounded-tr-xs"
-              : "bg-[#202c33] text-[#e9edef] rounded-xl rounded-tl-xs"
+              ? "pc-msg-sent text-white rounded-2xl rounded-tr-xs"
+              : "pc-msg-received text-slate-100 rounded-2xl rounded-tl-xs"
           }`}
         >
           {/* Threaded Reply Quote Preview */}
@@ -188,18 +188,18 @@ export default function MessageBubble({
               onClick={() => onScrollToMessage && onScrollToMessage(message.replyTo._id)}
               className={`mb-2 p-2 rounded-lg text-xs cursor-pointer border-l-4 transition-opacity hover:opacity-90 ${
                 isMe
-                  ? "bg-black/20 border-[#25d366] text-[#e9edef]"
-                  : "bg-[#182229] border-[#00a884] text-[#e9edef]"
+                  ? "bg-black/25 border-white/80 text-white"
+                  : "bg-white/8 border-[#D9232E] text-slate-100"
               }`}
             >
-              <div className="flex items-center gap-1 font-semibold text-[11px] mb-0.5 text-[#00a884]">
+              <div className={`flex items-center gap-1 font-semibold text-[11px] mb-0.5 ${isMe ? "text-red-100" : "text-[#ef4444]"}`}>
                 <CornerUpLeft className="w-3 h-3 opacity-80" />
                 <span>
                   {message.replyTo.sender?.name ||
                     (message.replyTo.sender === currentUserId ? "You" : "User")}
                 </span>
               </div>
-              <p className="truncate line-clamp-1 italic text-[11px] text-[#8696a0]">
+              <p className={`truncate line-clamp-1 italic text-[11px] ${isMe ? "text-red-100/80" : "text-slate-300"}`}>
                 {message.replyTo.content ||
                   (message.replyTo.type === "image" ? "📷 Photo" : "📎 Attachment")}
               </p>
@@ -211,6 +211,7 @@ export default function MessageBubble({
             <div className="space-y-1.5 mb-1.5">
               {message.attachments.map((att, idx) => {
                 const attType = att.type || (att.mimeType?.startsWith("image/") ? "image" : "document");
+                const rawUrl = att.url || "";
                 const baseUrl = getBaseURL() || (typeof window !== "undefined" ? window.location.origin : "");
                 const computedMediaUrl = rawUrl.startsWith("http://") || rawUrl.startsWith("https://") || rawUrl.startsWith("blob:") || rawUrl.startsWith("data:")
                   ? rawUrl
@@ -264,19 +265,19 @@ export default function MessageBubble({
                     rel="noopener noreferrer"
                     className={`flex items-center gap-3 p-2.5 rounded-xl transition-all ${
                       isMe
-                        ? "bg-black/5 hover:bg-black/10 text-[#111b21]"
-                        : "bg-[#f0f2f5] hover:bg-[#e9edef] text-[#111b21]"
+                        ? "bg-black/20 hover:bg-black/30 text-white"
+                        : "bg-white/8 hover:bg-white/14 text-white"
                     }`}
                   >
-                    <div className="p-2 rounded-lg bg-[#008069]/15 text-[#008069]">
+                    <div className={`p-2 rounded-lg ${isMe ? "bg-white/15 text-white" : "bg-[#D9232E]/20 text-[#ef4444]"}`}>
                       <FileText className="w-4 h-4" />
                     </div>
                     <div className="flex-1 min-w-0">
                       <p className="font-medium text-xs truncate">{att.fileName || "File"}</p>
-                      <p className="text-[10px] text-[#667781]">{formatFileSize(att.size)}</p>
+                      <p className={`text-[10px] ${isMe ? "text-red-100/80" : "text-slate-400"}`}>{formatFileSize(att.size)}</p>
                     </div>
-                    <div className="p-1.5 rounded-lg hover:bg-black/5">
-                      <Download className="w-3.5 h-3.5 text-[#54656f]" />
+                    <div className="p-1.5 rounded-lg hover:bg-white/10">
+                      <Download className="w-3.5 h-3.5 opacity-80" />
                     </div>
                   </a>
                 );
@@ -286,15 +287,15 @@ export default function MessageBubble({
 
           {/* Text Content */}
           {message.content && (
-            <p className="text-[14.2px] text-[#e9edef] leading-relaxed break-words whitespace-pre-wrap select-text pr-2">
+            <p className="text-[14.2px] text-white leading-relaxed break-words whitespace-pre-wrap select-text pr-2">
               {message.content}
             </p>
           )}
 
-          {/* Footer: Time & WhatsApp Blue Check Receipts */}
+          {/* Footer: Time & Read Receipts */}
           <div
-            className={`flex items-center gap-1 mt-0.5 text-[11px] ${
-              isMe ? "justify-end text-[#8696a0]" : "justify-end text-[#8696a0]"
+            className={`flex items-center gap-1 mt-0.5 text-[11px] justify-end ${
+              isMe ? "text-red-100/85" : "text-slate-400"
             }`}
           >
             <span className="text-[10.5px] leading-none">{formatMessageTime(message.createdAt)}</span>
@@ -303,13 +304,13 @@ export default function MessageBubble({
             {isMe && (
               <span className="flex items-center ml-0.5">
                 {isPending ? (
-                  <Clock className="w-3 h-3 text-[#8696a0] animate-spin" />
+                  <Clock className="w-3 h-3 text-red-100/80 animate-spin" />
                 ) : isRead ? (
-                  <CheckCheck className="w-4 h-4 text-[#53bdeb] stroke-[2.2]" title="Read" />
+                  <CheckCheck className="w-4 h-4 text-[#93c5fd] stroke-[2.2]" title="Read" />
                 ) : isDelivered ? (
-                  <CheckCheck className="w-4 h-4 text-[#8696a0]" title="Delivered" />
+                  <CheckCheck className="w-4 h-4 text-red-100/80" title="Delivered" />
                 ) : (
-                  <Check className="w-3.5 h-3.5 text-[#8696a0]" title="Sent" />
+                  <Check className="w-3.5 h-3.5 text-red-100/80" title="Sent" />
                 )}
               </span>
             )}
@@ -326,8 +327,8 @@ export default function MessageBubble({
                 onClick={() => onReact(message._id, emoji)}
                 className={`flex items-center gap-1 px-1.5 py-0.5 rounded-full text-xs shadow-xs transition-all active:scale-95 ${
                   group.hasUserReacted
-                    ? "bg-[#005c4b] border border-[#25d366]/40 text-[#25d366]"
-                    : "bg-[#202c33] hover:bg-[#2a3942] border border-[#2a3942] text-[#e9edef]"
+                    ? "bg-[#A0121E]/60 border border-[#D9232E]/70 text-white"
+                    : "bg-[#081422]/85 backdrop-blur-md hover:bg-white/10 border border-white/15 text-slate-200"
                 }`}
               >
                 <span>{emoji}</span>

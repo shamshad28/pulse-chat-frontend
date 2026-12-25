@@ -99,18 +99,18 @@ export default function ConversationItem({
     if (isSomeoneTyping) {
       const typerName = typers[0]?.name || "Someone";
       return (
-        <span className="text-[#00a884] font-medium italic animate-pulse">
+        <span className="text-[#ef4444] font-medium italic animate-pulse">
           {typerName} is typing...
         </span>
       );
     }
 
     if (isMetaAI) {
-      return <span className="text-[#8696a0]">Ask Meta AI anything...</span>;
+      return <span className="text-slate-400">Ask AI anything...</span>;
     }
 
     if (!lastMessage) {
-      return <span className="text-[#8696a0] italic">No messages yet</span>;
+      return <span className="text-slate-400 italic">No messages yet</span>;
     }
 
     const senderPrefix =
@@ -125,7 +125,7 @@ export default function ConversationItem({
 
     if (lastMessage.type === "image") {
       return (
-        <span className="flex items-center gap-1 text-[#8696a0]">
+        <span className="flex items-center gap-1 text-slate-400">
           <ImageIcon className="w-3.5 h-3.5" />
           <span>{senderPrefix}Photo</span>
         </span>
@@ -133,7 +133,7 @@ export default function ConversationItem({
     }
 
     return (
-      <span className="truncate text-[#8696a0]">
+      <span className="truncate text-slate-400">
         {senderPrefix}
         {lastMessage.content || "Message"}
       </span>
@@ -161,32 +161,36 @@ export default function ConversationItem({
       onClick={onClick}
       role="button"
       tabIndex={0}
-      className={`group relative flex items-center gap-3 px-3 py-3 cursor-pointer transition-colors duration-100 select-none border-b border-[#222e35]/60 ${
+      className={`group relative flex items-center gap-3 px-3 py-3 cursor-pointer transition-all duration-150 select-none rounded-xl border ${
         isSelected
-          ? "bg-[#2a3942]"
-          : "bg-transparent hover:bg-[#202c33]"
+          ? "bg-gradient-to-r from-[#A0121E]/35 to-[#D9232E]/15 border-[#D9232E]/60 shadow-[0_0_20px_rgba(160,18,30,0.22)]"
+          : "bg-transparent border-transparent hover:bg-white/6 hover:border-white/10"
       }`}
     >
       {/* Avatar Container */}
       <div className="relative flex-shrink-0">
         {isMetaAI ? (
-          <div className="w-12 h-12 rounded-full p-[2px] bg-gradient-to-tr from-purple-500 via-indigo-500 to-cyan-400 shadow-[0_0_12px_rgba(168,85,247,0.4)]">
-            <div className="w-full h-full rounded-full bg-[#111b21] flex items-center justify-center">
-              <Sparkles className="w-5 h-5 text-purple-400" />
+          <div className="w-12 h-12 rounded-full p-[2px] bg-gradient-to-tr from-[#A0121E] via-[#D9232E] to-blue-400 shadow-[0_0_12px_rgba(217,35,46,0.4)]">
+            <div className="w-full h-full rounded-full bg-[#081422] flex items-center justify-center">
+              <Sparkles className="w-5 h-5 text-[#ef4444]" />
             </div>
           </div>
         ) : avatarUrl ? (
           <img
             src={avatarUrl}
             alt={title}
-            className="w-12 h-12 rounded-full object-cover ring-1 ring-[#222e35]"
+            className="w-12 h-12 rounded-full object-cover ring-1 ring-white/15"
           />
         ) : (
           <div
-            className={`w-12 h-12 rounded-full bg-[#534b3e] flex items-center justify-center text-[#e9edef] font-semibold text-base shadow-xs`}
+            className={`w-12 h-12 rounded-full flex items-center justify-center text-white font-semibold text-base shadow-xs ${
+              isSelected
+                ? "bg-[#6b5643]"
+                : "bg-gradient-to-br from-blue-600 to-blue-900"
+            }`}
           >
             {isGroup ? (
-              <Users className="w-5 h-5 text-[#d1d7db]" />
+              <Users className="w-5 h-5 text-white" />
             ) : (
               getInitials(title)
             )}
@@ -196,8 +200,8 @@ export default function ConversationItem({
         {/* Presence Indicator */}
         {!isGroup && !isMetaAI && (
           <span
-            className={`absolute bottom-0 right-0 w-3 h-3 rounded-full border-2 border-[#111b21] transition-colors ${
-              isOnline ? "bg-[#25d366]" : "bg-[#8696a0]"
+            className={`absolute bottom-0 right-0 w-3 h-3 rounded-full border-2 border-[#081422] transition-colors ${
+              isOnline ? "bg-[#25d366]" : "bg-slate-500"
             }`}
             title={isOnline ? "Online" : "Offline"}
           />
@@ -208,12 +212,14 @@ export default function ConversationItem({
       <div className="flex-1 min-w-0">
         {/* Top Line: Contact Name & Timestamp */}
         <div className="flex items-center justify-between gap-1 mb-1">
-          <h3 className="font-medium text-sm truncate text-[#e9edef] flex items-center gap-1.5">
+          <h3 className="font-semibold text-sm truncate text-white flex items-center gap-1.5">
             {title}
           </h3>
           <span
             className={`text-[11px] flex-shrink-0 ${
-              unreadCount > 0 ? "text-[#25d366] font-medium" : "text-[#8696a0]"
+              isSelected || unreadCount > 0
+                ? "text-[#ef4444] font-semibold"
+                : "text-slate-400"
             }`}
           >
             {renderTime()}
@@ -224,10 +230,10 @@ export default function ConversationItem({
         <div className="flex items-center justify-between gap-2">
           <div className="flex items-center gap-1 min-w-0 flex-1 text-xs">
             {showDoubleBlueCheck && (
-              <CheckCheck className="w-4 h-4 text-[#53bdeb] flex-shrink-0" />
+              <CheckCheck className="w-4 h-4 text-[#60a5fa] flex-shrink-0" />
             )}
             {!showDoubleBlueCheck && showSingleCheck && (
-              <Check className="w-3.5 h-3.5 text-[#8696a0] flex-shrink-0" />
+              <Check className="w-3.5 h-3.5 text-slate-400 flex-shrink-0" />
             )}
             <p className="truncate flex-1 leading-normal">
               {renderLastMessageSnippet()}
@@ -236,10 +242,10 @@ export default function ConversationItem({
 
           {/* Right Status Badges & Quick Action Dropdown */}
           <div className="flex items-center gap-1.5 flex-shrink-0">
-            {isMuted && <VolumeX className="w-3.5 h-3.5 text-[#8696a0]" />}
-            {isPinned && <Pin className="w-3.5 h-3.5 text-[#8696a0] rotate-45" />}
+            {isMuted && <VolumeX className="w-3.5 h-3.5 text-slate-400" />}
+            {isPinned && <Pin className="w-3.5 h-3.5 text-slate-400 rotate-45" />}
             {unreadCount > 0 && (
-              <span className="min-w-[19px] h-[19px] px-1 rounded-full bg-[#25d366] text-[#111b21] font-bold text-[10px] flex items-center justify-center">
+              <span className="min-w-[19px] h-[19px] px-1 rounded-full bg-gradient-to-r from-[#A0121E] to-[#D9232E] text-white font-bold text-[10px] flex items-center justify-center shadow-[0_0_10px_rgba(217,35,46,0.45)]">
                 {unreadCount}
               </span>
             )}
@@ -253,7 +259,7 @@ export default function ConversationItem({
                   setMenuOpen(!menuOpen);
                 }}
                 title="Options"
-                className="p-1 rounded-full text-[#8696a0] hover:text-[#d1d7db] hover:bg-[#2a3942] opacity-0 group-hover:opacity-100 transition-opacity"
+                className="p-1 rounded-full text-slate-400 hover:text-white hover:bg-white/10 opacity-0 group-hover:opacity-100 transition-opacity"
               >
                 <MoreVertical className="w-3.5 h-3.5" />
               </button>
@@ -261,12 +267,12 @@ export default function ConversationItem({
               {menuOpen && (
                 <div
                   onClick={(e) => e.stopPropagation()}
-                  className="absolute right-0 top-6 w-36 py-1 rounded-lg bg-[#233138] border border-[#2a3942] shadow-2xl z-50 text-xs animate-in zoom-in-95 duration-100"
+                  className="absolute right-0 top-6 w-36 py-1 rounded-xl bg-[#081422]/95 backdrop-blur-xl border border-white/15 shadow-2xl z-50 text-xs animate-in zoom-in-95 duration-100"
                 >
                   <button
                     type="button"
                     onClick={handleClear}
-                    className="w-full px-3 py-2 text-left text-amber-400 hover:bg-[#182229] flex items-center gap-2"
+                    className="w-full px-3 py-2 text-left text-amber-400 hover:bg-white/10 flex items-center gap-2"
                   >
                     <Eraser className="w-3.5 h-3.5" />
                     <span>Clear chat</span>
@@ -274,7 +280,7 @@ export default function ConversationItem({
                   <button
                     type="button"
                     onClick={handleDelete}
-                    className="w-full px-3 py-2 text-left text-rose-400 hover:bg-rose-500/10 flex items-center gap-2"
+                    className="w-full px-3 py-2 text-left text-red-400 hover:bg-[#D9232E]/15 flex items-center gap-2"
                   >
                     <Trash2 className="w-3.5 h-3.5" />
                     <span>Delete chat</span>

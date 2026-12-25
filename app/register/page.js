@@ -5,7 +5,8 @@ import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { registerUser } from "../../services/authService";
 import useAuthStore from "../../store/authStore";
-import { MessageSquare, User, AtSign, Mail, Lock, Loader2 } from "lucide-react";
+import SpiderEmblem from "../../components/ui/SpiderEmblem";
+import { User, AtSign, Mail, Lock, Loader2, ArrowRight } from "lucide-react";
 
 export default function RegisterPage() {
   const router = useRouter();
@@ -68,40 +69,49 @@ export default function RegisterPage() {
   };
 
   return (
-    <main className="relative min-h-screen w-screen flex flex-col items-center justify-center p-4 bg-[#eae6df] text-[#111b21] overflow-hidden font-sans">
-      {/* WhatsApp Signature Top Green Banner */}
-      <div className="absolute top-0 left-0 right-0 h-56 bg-[#00a884] shadow-sm pointer-events-none" />
+    <main className="relative min-h-screen w-screen flex flex-col items-center justify-center p-4 bg-[#081422] text-[#f1f5f9] overflow-hidden font-sans">
+      {/* Rainy Spider-Man blurred background */}
+      <div className="absolute inset-0 spider-chat-wallpaper pointer-events-none" />
+      <div className="absolute inset-0 bg-[#081422]/35 backdrop-blur-[2px] pointer-events-none" />
 
       {/* Brand Top Header */}
-      <div className="relative z-10 flex items-center gap-3 mb-6 text-white select-none">
-        <div className="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center shadow-xs">
-          <MessageSquare className="w-6 h-6 text-white" />
+      <div className="relative z-10 flex items-center gap-3 mb-5 text-white select-none">
+        <div className="w-12 h-12 rounded-full bg-[#081422]/85 border border-[#D9232E]/50 flex items-center justify-center shadow-[0_0_24px_rgba(217,35,46,0.35)] backdrop-blur-md">
+          <SpiderEmblem className="w-7 h-7 text-[#D9232E]" glow />
         </div>
-        <span className="text-xl font-bold tracking-tight">PULSECHAT FOR WEB</span>
+        <div className="flex flex-col leading-tight">
+          <span className="text-2xl font-bold tracking-tight text-white">
+            Pulse<span className="text-[#D9232E]">Chat</span>
+          </span>
+          <span className="text-[11px] uppercase tracking-[0.2em] text-slate-300/80">
+            Web Messenger
+          </span>
+        </div>
       </div>
 
-      <div className="relative z-10 w-full max-w-md rounded-2xl bg-white border border-[#e9edef] shadow-xl p-8 backdrop-blur-md">
+      {/* Dark Navy Glass Card */}
+      <div className="relative z-10 w-full max-w-md rounded-2xl bg-[#081422]/80 border border-white/15 shadow-[0_24px_64px_rgba(0,0,0,0.65)] p-7 sm:p-8 backdrop-blur-xl">
         {/* Header */}
         <div className="text-center mb-6">
-          <h1 className="text-2xl font-semibold text-[#111b21]">Create Account</h1>
-          <p className="text-xs text-[#667781] mt-1">
+          <h1 className="text-2xl font-semibold text-white">Create Account</h1>
+          <p className="text-xs text-slate-400 mt-1">
             Join PulseChat today with real-time last seen and calling
           </p>
         </div>
 
         {error && (
-          <div className="mb-4 p-3 rounded-lg bg-rose-50 border border-rose-200 text-rose-600 text-xs font-medium text-center">
+          <div className="mb-4 p-3 rounded-lg bg-[#A0121E]/25 border border-[#D9232E]/50 text-red-200 text-xs font-medium text-center">
             {error}
           </div>
         )}
 
         <form onSubmit={handleSubmit} className="space-y-3.5">
           <div>
-            <label className="block text-xs font-medium text-[#54656f] mb-1.5">
+            <label className="block text-xs font-medium text-slate-300 mb-1.5">
               Full Name
             </label>
             <div className="relative">
-              <User className="absolute left-3.5 top-3.5 w-4 h-4 text-[#8696a0]" />
+              <User className="absolute left-3.5 top-3.5 w-4 h-4 text-slate-400" />
               <input
                 type="text"
                 name="name"
@@ -109,17 +119,17 @@ export default function RegisterPage() {
                 value={form.name}
                 onChange={handleChange}
                 required
-                className="w-full pl-10 pr-4 py-2.5 rounded-lg bg-[#f0f2f5] border border-[#e9edef] text-sm text-[#111b21] placeholder-[#8696a0] focus:outline-none focus:ring-1 focus:ring-[#00a884]"
+                className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white/5 border border-white/12 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-[#D9232E] focus:ring-1 focus:ring-[#D9232E]/70 transition-all"
               />
             </div>
           </div>
 
           <div>
-            <label className="block text-xs font-medium text-[#54656f] mb-1.5">
+            <label className="block text-xs font-medium text-slate-300 mb-1.5">
               Username
             </label>
             <div className="relative">
-              <AtSign className="absolute left-3.5 top-3.5 w-4 h-4 text-[#8696a0]" />
+              <AtSign className="absolute left-3.5 top-3.5 w-4 h-4 text-slate-400" />
               <input
                 type="text"
                 name="username"
@@ -127,17 +137,17 @@ export default function RegisterPage() {
                 value={form.username}
                 onChange={handleChange}
                 required
-                className="w-full pl-10 pr-4 py-2.5 rounded-lg bg-[#f0f2f5] border border-[#e9edef] text-sm text-[#111b21] placeholder-[#8696a0] focus:outline-none focus:ring-1 focus:ring-[#00a884]"
+                className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white/5 border border-white/12 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-[#D9232E] focus:ring-1 focus:ring-[#D9232E]/70 transition-all"
               />
             </div>
           </div>
 
           <div>
-            <label className="block text-xs font-medium text-[#54656f] mb-1.5">
+            <label className="block text-xs font-medium text-slate-300 mb-1.5">
               Email Address
             </label>
             <div className="relative">
-              <Mail className="absolute left-3.5 top-3.5 w-4 h-4 text-[#8696a0]" />
+              <Mail className="absolute left-3.5 top-3.5 w-4 h-4 text-slate-400" />
               <input
                 type="email"
                 name="email"
@@ -145,17 +155,17 @@ export default function RegisterPage() {
                 value={form.email}
                 onChange={handleChange}
                 required
-                className="w-full pl-10 pr-4 py-2.5 rounded-lg bg-[#f0f2f5] border border-[#e9edef] text-sm text-[#111b21] placeholder-[#8696a0] focus:outline-none focus:ring-1 focus:ring-[#00a884]"
+                className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white/5 border border-white/12 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-[#D9232E] focus:ring-1 focus:ring-[#D9232E]/70 transition-all"
               />
             </div>
           </div>
 
           <div>
-            <label className="block text-xs font-medium text-[#54656f] mb-1.5">
+            <label className="block text-xs font-medium text-slate-300 mb-1.5">
               Password
             </label>
             <div className="relative">
-              <Lock className="absolute left-3.5 top-3.5 w-4 h-4 text-[#8696a0]" />
+              <Lock className="absolute left-3.5 top-3.5 w-4 h-4 text-slate-400" />
               <input
                 type="password"
                 name="password"
@@ -164,7 +174,7 @@ export default function RegisterPage() {
                 onChange={handleChange}
                 required
                 minLength={6}
-                className="w-full pl-10 pr-4 py-2.5 rounded-lg bg-[#f0f2f5] border border-[#e9edef] text-sm text-[#111b21] placeholder-[#8696a0] focus:outline-none focus:ring-1 focus:ring-[#00a884]"
+                className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white/5 border border-white/12 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-[#D9232E] focus:ring-1 focus:ring-[#D9232E]/70 transition-all"
               />
             </div>
           </div>
@@ -172,25 +182,32 @@ export default function RegisterPage() {
           <button
             type="submit"
             disabled={loading}
-            className="w-full py-3 rounded-full bg-[#008069] hover:bg-[#00a884] text-white font-medium text-sm shadow-xs active:scale-95 disabled:opacity-50 transition-all flex items-center justify-center gap-2 mt-4"
+            className="w-full py-3 rounded-full bg-gradient-to-r from-[#A0121E] to-[#D9232E] hover:from-[#b81523] hover:to-[#e52e3a] text-white font-semibold text-sm shadow-[0_8px_24px_rgba(217,35,46,0.4)] active:scale-[0.98] disabled:opacity-50 transition-all flex items-center justify-center gap-2 mt-4 cursor-pointer"
           >
-            {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : <span>Create Account</span>}
+            {loading ? (
+              <Loader2 className="w-4 h-4 animate-spin" />
+            ) : (
+              <>
+                <span>Create Account</span>
+                <ArrowRight className="w-4 h-4" />
+              </>
+            )}
           </button>
         </form>
 
-        <p className="mt-6 text-center text-xs text-[#667781]">
+        <p className="mt-6 text-center text-xs text-slate-400">
           Already have an account?{" "}
           <Link
             href="/login"
-            className="font-semibold text-[#008069] hover:underline transition-colors"
+            className="font-semibold text-[#ef4444] hover:text-[#ff6b72] hover:underline transition-colors"
           >
             Sign in
           </Link>
         </p>
 
-        <div className="mt-8 pt-4 border-t border-[#e9edef] flex items-center justify-center gap-1.5 text-xs text-[#8696a0]">
+        <div className="mt-8 pt-4 border-t border-white/10 flex items-center justify-center gap-1.5 text-xs text-slate-400">
           <span>Made with ❤️ by</span>
-          <span className="font-semibold text-[#008069]">Shamshad Khan</span>
+          <span className="font-semibold text-[#ef4444]">Shamshad Khan</span>
         </div>
       </div>
     </main>

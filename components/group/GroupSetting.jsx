@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useState, useEffect } from "react";
 import {
@@ -170,17 +170,17 @@ export default function GroupSetting({ isOpen, onClose, conversation, onConversa
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs animate-in fade-in duration-150">
-      <div className="relative w-full max-w-lg rounded-2xl bg-[#111b21] border border-[#222e35] shadow-2xl overflow-hidden text-[#e9edef] animate-in zoom-in-95 duration-150">
+      <div className="relative w-full max-w-lg rounded-2xl bg-[#081422] border border-[#162940] shadow-2xl overflow-hidden text-[#e9edef] animate-in zoom-in-95 duration-150">
         {/* WhatsApp Signature Header */}
-        <div className="flex items-center justify-between p-4 bg-[#202c33] border-b border-[#222e35] text-white">
+        <div className="flex items-center justify-between p-4 bg-[#0d1d31] border-b border-[#162940] text-white">
           <div className="flex items-center gap-3">
-            <Users className="w-5 h-5 text-[#00a884]" />
+            <Users className="w-5 h-5 text-[#D9232E]" />
             <h2 className="text-base font-semibold">Group Info</h2>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="p-1.5 rounded-full hover:bg-[#2a3942] text-[#8696a0] hover:text-white transition-colors"
+            className="p-1.5 rounded-full hover:bg-[#172b45] text-[#8696a0] hover:text-white transition-colors"
           >
             <X className="w-5 h-5" />
           </button>
@@ -188,9 +188,9 @@ export default function GroupSetting({ isOpen, onClose, conversation, onConversa
 
         <div className="p-5 max-h-[80vh] overflow-y-auto">
           {/* Group Icon & Name */}
-          <div className="flex flex-col items-center pb-5 border-b border-[#222e35] text-center">
+          <div className="flex flex-col items-center pb-5 border-b border-[#162940] text-center">
             <div
-              className={`w-20 h-20 rounded-full bg-[#534b3e] flex items-center justify-center text-white text-2xl font-bold shadow-sm mb-3 ring-4 ring-[#202c33]`}
+              className={`w-20 h-20 rounded-full bg-[#534b3e] flex items-center justify-center text-white text-2xl font-bold shadow-sm mb-3 ring-4 ring-[#0d1d31]`}
             >
               {conversation.avatar ? (
                 <img
@@ -209,13 +209,13 @@ export default function GroupSetting({ isOpen, onClose, conversation, onConversa
                   type="text"
                   value={groupName}
                   onChange={(e) => setGroupName(e.target.value)}
-                  className="flex-1 px-3 py-1.5 rounded-lg bg-[#202c33] border border-[#00a884] text-sm text-[#e9edef] focus:outline-none"
+                  className="flex-1 px-3 py-1.5 rounded-lg bg-[#0d1d31] border border-[#D9232E] text-sm text-[#e9edef] focus:outline-none"
                   autoFocus
                 />
                 <button
                   type="button"
                   onClick={handleSaveName}
-                  className="p-2 rounded-lg bg-[#00a884] hover:bg-[#008069] text-white"
+                  className="p-2 rounded-lg bg-[#D9232E] hover:bg-[#A0121E] text-white"
                 >
                   <Check className="w-4 h-4" />
                 </button>
@@ -227,7 +227,7 @@ export default function GroupSetting({ isOpen, onClose, conversation, onConversa
                   <button
                     type="button"
                     onClick={() => setIsEditingName(true)}
-                    className="p-1 text-[#8696a0] hover:text-[#00a884] transition-colors"
+                    className="p-1 text-[#8696a0] hover:text-[#D9232E] transition-colors"
                     title="Edit group name"
                   >
                     <Edit2 className="w-3.5 h-3.5" />
@@ -246,7 +246,7 @@ export default function GroupSetting({ isOpen, onClose, conversation, onConversa
               <button
                 type="button"
                 onClick={() => setIsAddingMembers(true)}
-                className="w-full flex items-center justify-center gap-2 py-2.5 rounded-xl bg-[#103629] hover:bg-[#154635] text-[#25d366] font-medium text-xs transition-colors border border-[#25d366]/20"
+                className="w-full flex items-center justify-center gap-2 py-2.5 rounded-xl bg-[#3b0d14] hover:bg-[#4f121b] text-[#ef4444] font-medium text-xs transition-colors border border-[#D9232E]/20"
               >
                 <UserPlus className="w-4 h-4" />
                 <span>Add participants</span>
@@ -255,9 +255,9 @@ export default function GroupSetting({ isOpen, onClose, conversation, onConversa
           )}
 
           {isAddingMembers && (
-            <div className="my-3 p-3.5 rounded-xl bg-[#202c33] border border-[#2a3942] space-y-3">
+            <div className="my-3 p-3.5 rounded-xl bg-[#0d1d31] border border-[#172b45] space-y-3">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-semibold text-[#00a884]">Add Participants</span>
+                <span className="text-xs font-semibold text-[#D9232E]">Add Participants</span>
                 <button
                   type="button"
                   onClick={() => {
@@ -277,13 +277,13 @@ export default function GroupSetting({ isOpen, onClose, conversation, onConversa
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Search user..."
-                  className="w-full pl-9 pr-3 py-1.5 rounded-lg bg-[#111b21] border border-[#2a3942] text-xs text-[#e9edef] placeholder-[#8696a0] focus:outline-none focus:border-[#00a884]"
+                  className="w-full pl-9 pr-3 py-1.5 rounded-lg bg-[#081422] border border-[#172b45] text-xs text-[#e9edef] placeholder-[#8696a0] focus:outline-none focus:border-[#D9232E]"
                   autoFocus
                 />
               </div>
 
               {loadingSearch ? (
-                <div className="py-3 flex justify-center text-[#00a884]">
+                <div className="py-3 flex justify-center text-[#D9232E]">
                   <Loader2 className="w-4 h-4 animate-spin" />
                 </div>
               ) : searchResults.length > 0 ? (
@@ -295,7 +295,7 @@ export default function GroupSetting({ isOpen, onClose, conversation, onConversa
                         key={user._id}
                         onClick={() => handleToggleAddSelect(user._id)}
                         className={`flex items-center justify-between p-2 rounded-lg cursor-pointer text-xs ${
-                          isChecked ? "bg-[#103629] text-[#25d366]" : "hover:bg-[#111b21] text-[#e9edef]"
+                          isChecked ? "bg-[#3b0d14] text-[#ef4444]" : "hover:bg-[#081422] text-[#e9edef]"
                         }`}
                       >
                         <div className="flex items-center gap-2">
@@ -306,7 +306,7 @@ export default function GroupSetting({ isOpen, onClose, conversation, onConversa
                         </div>
                         <div
                           className={`w-4 h-4 rounded border flex items-center justify-center ${
-                            isChecked ? "bg-[#00a884] border-[#00a884]" : "border-[#8696a0]"
+                            isChecked ? "bg-[#D9232E] border-[#D9232E]" : "border-[#8696a0]"
                           }`}
                         >
                           {isChecked && <Check className="w-3 h-3 text-white stroke-[3]" />}
@@ -328,7 +328,7 @@ export default function GroupSetting({ isOpen, onClose, conversation, onConversa
                   type="button"
                   onClick={handleAddMembersSubmit}
                   disabled={processing}
-                  className="w-full py-2 rounded-lg bg-[#00a884] hover:bg-[#008069] text-white text-xs font-medium flex items-center justify-center gap-1.5"
+                  className="w-full py-2 rounded-lg bg-[#D9232E] hover:bg-[#A0121E] text-white text-xs font-medium flex items-center justify-center gap-1.5"
                 >
                   {processing && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
                   <span>Add {selectedToAdd.length} Selected</span>
@@ -355,7 +355,7 @@ export default function GroupSetting({ isOpen, onClose, conversation, onConversa
                 return (
                   <div
                     key={`${mId}-${idx}`}
-                    className="flex items-center justify-between p-2.5 rounded-xl hover:bg-[#202c33] transition-colors"
+                    className="flex items-center justify-between p-2.5 rounded-xl hover:bg-[#0d1d31] transition-colors"
                   >
                     <div className="flex items-center gap-3">
                       <div className="relative">
@@ -373,7 +373,7 @@ export default function GroupSetting({ isOpen, onClose, conversation, onConversa
                           </div>
                         )}
                         <span
-                          className={`absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full border-2 border-[#111b21] ${
+                          className={`absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full border-2 border-[#081422] ${
                             isOnline ? "bg-[#25d366]" : "bg-[#8696a0]"
                           }`}
                         />
@@ -385,7 +385,7 @@ export default function GroupSetting({ isOpen, onClose, conversation, onConversa
                             {m.name || "Participant"} {isThisUser && "(You)"}
                           </span>
                           {isMemberAdmin && (
-                            <span className="flex items-center gap-0.5 px-1.5 py-0.5 rounded text-[10px] font-medium bg-[#103629] text-[#25d366] border border-[#25d366]/30">
+                            <span className="flex items-center gap-0.5 px-1.5 py-0.5 rounded text-[10px] font-medium bg-[#3b0d14] text-[#ef4444] border border-[#D9232E]/30">
                               <Shield className="w-2.5 h-2.5" />
                               Group Admin
                             </span>
@@ -393,7 +393,7 @@ export default function GroupSetting({ isOpen, onClose, conversation, onConversa
                         </div>
                         <p className="text-[11px] text-[#8696a0]">
                           {isOnline ? (
-                            <span className="text-[#00a884] font-medium">online</span>
+                            <span className="text-[#D9232E] font-medium">online</span>
                           ) : (
                             formatLiveLastSeen(m.lastSeen)
                           )}
@@ -409,7 +409,7 @@ export default function GroupSetting({ isOpen, onClose, conversation, onConversa
                             type="button"
                             onClick={() => handleToggleAdmin(mId, isMemberAdmin)}
                             title={isMemberAdmin ? "Dismiss as admin" : "Make group admin"}
-                            className="p-1.5 rounded-lg hover:bg-[#2a3942] text-[#8696a0] hover:text-[#00a884] transition-colors"
+                            className="p-1.5 rounded-lg hover:bg-[#172b45] text-[#8696a0] hover:text-[#D9232E] transition-colors"
                           >
                             <Shield className="w-4 h-4" />
                           </button>

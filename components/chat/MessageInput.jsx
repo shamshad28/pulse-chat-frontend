@@ -267,24 +267,24 @@ export default function MessageInput({
     <div
       onDragOver={handleDragOver}
       onDrop={handleDrop}
-      className="relative border-t border-[#222e35] bg-[#202c33] p-2 sm:p-3 select-none flex-shrink-0"
+      className="relative border-t border-white/12 bg-[#081422]/88 backdrop-blur-xl p-2.5 sm:p-3.5 select-none flex-shrink-0 z-20"
     >
       {/* Active Reply Banner */}
       {replyingTo && (
-        <div className="flex items-center justify-between gap-3 mb-2 px-3 py-1.5 rounded-xl bg-[#182229] border-l-4 border-[#00a884] text-xs shadow-md animate-in slide-in-from-bottom-2 duration-150">
+        <div className="flex items-center justify-between gap-3 mb-2 px-3 py-1.5 rounded-xl bg-white/6 border-l-4 border-[#D9232E] text-xs shadow-md animate-in slide-in-from-bottom-2 duration-150">
           <div className="flex items-center gap-2 overflow-hidden">
-            <CornerUpLeft className="w-3.5 h-3.5 text-[#00a884] flex-shrink-0" />
-            <span className="font-semibold text-[#00a884] flex-shrink-0">
+            <CornerUpLeft className="w-3.5 h-3.5 text-[#ef4444] flex-shrink-0" />
+            <span className="font-semibold text-[#ef4444] flex-shrink-0">
               Replying to {replyingTo.sender?.name || "User"}:
             </span>
-            <span className="text-[#8696a0] truncate italic">
+            <span className="text-slate-300 truncate italic">
               {replyingTo.content || (replyingTo.type === "image" ? "📷 Photo" : "📎 Attachment")}
             </span>
           </div>
           <button
             type="button"
             onClick={() => setReplyingTo(null)}
-            className="p-1 rounded-full text-[#8696a0] hover:text-[#e9edef] hover:bg-[#202c33] transition-colors"
+            className="p-1 rounded-full text-slate-400 hover:text-white hover:bg-white/10 transition-colors"
           >
             <X className="w-3.5 h-3.5" />
           </button>
@@ -304,9 +304,9 @@ export default function MessageInput({
               ) : (
                 <div className="w-full h-full flex flex-col items-center justify-center p-2 text-center text-[#8696a0]">
                   {preview.type.startsWith("video/") ? (
-                    <Video className="w-6 h-6 text-[#00a884]" />
+                    <Video className="w-6 h-6 text-[#ef4444]" />
                   ) : (
-                    <FileText className="w-6 h-6 text-[#00a884]" />
+                    <FileText className="w-6 h-6 text-[#ef4444]" />
                   )}
                   <span className="text-[9px] truncate w-full mt-1 font-medium text-[#d1d7db]">{preview.name}</span>
                 </div>
@@ -335,14 +335,14 @@ export default function MessageInput({
 
       {/* Emoji Picker Popup */}
       {showEmojiPicker && (
-        <div className="absolute bottom-16 left-2 sm:left-4 z-30 p-3 rounded-2xl bg-[#202c33] border border-[#2a3942] shadow-2xl animate-in zoom-in-95 duration-150">
+        <div className="absolute bottom-16 left-2 sm:left-4 z-30 p-3 rounded-2xl bg-[#081422]/95 backdrop-blur-xl border border-white/15 shadow-2xl animate-in zoom-in-95 duration-150">
           <div className="grid grid-cols-8 gap-1">
             {EMOJI_PALETTE.map((emoji) => (
               <button
                 key={emoji}
                 type="button"
                 onClick={() => addEmoji(emoji)}
-                className="w-8 h-8 flex items-center justify-center text-lg rounded-lg hover:bg-[#2a3942] hover:scale-120 transition-all active:scale-95"
+                className="w-8 h-8 flex items-center justify-center text-lg rounded-lg hover:bg-white/10 hover:scale-120 transition-all active:scale-95"
               >
                 {emoji}
               </button>
@@ -351,21 +351,21 @@ export default function MessageInput({
         </div>
       )}
 
-      {/* Input Bar Form (WhatsApp Style) */}
+      {/* Input Bar Form */}
       {isRecordingVoice ? (
-        <div className="flex items-center justify-between gap-3 max-w-5xl mx-auto px-2 py-1 bg-[#202c33] rounded-xl border border-[#2a3942] animate-in fade-in duration-100">
+        <div className="flex items-center justify-between gap-3 max-w-5xl mx-auto px-2 py-1 bg-[#081422]/90 rounded-xl border border-white/12 animate-in fade-in duration-100">
           <button
             type="button"
             onClick={handleDiscardVoiceNote}
             title="Discard voice recording"
-            className="p-2 rounded-full text-rose-400 hover:bg-rose-500/10 transition-colors"
+            className="p-2 rounded-full text-red-400 hover:bg-[#D9232E]/15 transition-colors"
           >
             <Trash2 className="w-5 h-5" />
           </button>
 
           <div className="flex items-center gap-2.5 text-xs text-white">
-            <span className="w-3 h-3 rounded-full bg-rose-500 animate-ping" />
-            <span className="font-medium text-rose-400">Recording</span>
+            <span className="w-3 h-3 rounded-full bg-[#D9232E] animate-ping" />
+            <span className="font-medium text-red-400">Recording</span>
             <span className="font-mono text-sm font-semibold">
               {Math.floor(recordingSeconds / 60)}:
               {recordingSeconds % 60 < 10 ? "0" : ""}
@@ -377,7 +377,7 @@ export default function MessageInput({
             type="button"
             onClick={handleSendVoiceNote}
             title="Send voice note"
-            className="p-2.5 rounded-full bg-[#00a884] hover:bg-[#008069] text-white shadow-sm active:scale-95 transition-all"
+            className="p-2.5 rounded-full pc-btn-red text-white shadow-sm active:scale-95 transition-all cursor-pointer"
           >
             <Send className="w-4 h-4" />
           </button>
@@ -419,20 +419,20 @@ export default function MessageInput({
             }}
             className={`p-1.5 sm:p-2 rounded-full transition-colors ${
               showEmojiPicker
-                ? "text-[#00a884] bg-[#103629]"
-                : "text-[#8696a0] hover:text-[#e9edef] hover:bg-[#2a3942]"
+                ? "text-[#ef4444] bg-[#D9232E]/20"
+                : "text-slate-400 hover:text-white hover:bg-white/10"
             }`}
           >
             <Smile className="w-5 h-5" />
           </button>
 
-          {/* Direct "Select Image" Button (Requested by User) */}
+          {/* Direct "Select Image" Button */}
           <button
             type="button"
             title="Select Photos & Videos"
             onClick={() => imageInputRef.current?.click()}
             disabled={uploading || sendingMessage}
-            className="p-1.5 sm:p-2 rounded-full text-[#8696a0] hover:text-[#00a884] hover:bg-[#2a3942] transition-colors disabled:opacity-50"
+            className="p-1.5 sm:p-2 rounded-full text-slate-400 hover:text-[#ef4444] hover:bg-white/10 transition-colors disabled:opacity-50"
           >
             <ImageIcon className="w-5 h-5" />
           </button>
@@ -449,25 +449,25 @@ export default function MessageInput({
               disabled={uploading || sendingMessage}
               className={`p-1.5 sm:p-2 rounded-full transition-colors disabled:opacity-50 ${
                 showAttachMenu
-                  ? "text-[#00a884] bg-[#103629]"
-                  : "text-[#8696a0] hover:text-[#e9edef] hover:bg-[#2a3942]"
+                  ? "text-[#ef4444] bg-[#D9232E]/20"
+                  : "text-slate-400 hover:text-white hover:bg-white/10"
               }`}
             >
               <Paperclip className="w-5 h-5" />
             </button>
 
-            {/* WhatsApp Attachment Menu Popup */}
+            {/* Attachment Menu Popup */}
             {showAttachMenu && (
-              <div className="absolute bottom-12 left-0 z-40 w-52 py-2 rounded-2xl bg-[#233138] border border-[#2a3942] shadow-2xl animate-in zoom-in-95 duration-150">
+              <div className="absolute bottom-12 left-0 z-40 w-52 py-2 rounded-2xl bg-[#081422]/95 backdrop-blur-xl border border-white/15 shadow-2xl animate-in zoom-in-95 duration-150">
                 <button
                   type="button"
                   onClick={() => {
                     setShowAttachMenu(false);
                     imageInputRef.current?.click();
                   }}
-                  className="w-full px-4 py-2.5 text-left text-xs font-medium text-[#e9edef] hover:bg-[#182229] flex items-center gap-3 transition-colors"
+                  className="w-full px-4 py-2.5 text-left text-xs font-medium text-slate-100 hover:bg-white/10 flex items-center gap-3 transition-colors"
                 >
-                  <div className="w-8 h-8 rounded-full bg-[#00a884]/20 text-[#00a884] flex items-center justify-center">
+                  <div className="w-8 h-8 rounded-full bg-[#D9232E]/20 text-[#ef4444] flex items-center justify-center">
                     <ImageIcon className="w-4 h-4" />
                   </div>
                   <span>Photos & Videos</span>
@@ -479,9 +479,9 @@ export default function MessageInput({
                     setShowAttachMenu(false);
                     fileInputRef.current?.click();
                   }}
-                  className="w-full px-4 py-2.5 text-left text-xs font-medium text-[#e9edef] hover:bg-[#182229] flex items-center gap-3 transition-colors"
+                  className="w-full px-4 py-2.5 text-left text-xs font-medium text-slate-100 hover:bg-white/10 flex items-center gap-3 transition-colors"
                 >
-                  <div className="w-8 h-8 rounded-full bg-indigo-500/20 text-indigo-400 flex items-center justify-center">
+                  <div className="w-8 h-8 rounded-full bg-blue-500/20 text-blue-400 flex items-center justify-center">
                     <FileText className="w-4 h-4" />
                   </div>
                   <span>Document</span>
@@ -498,24 +498,24 @@ export default function MessageInput({
               onChange={handleTextChange}
               onKeyDown={handleKeyDown}
               onPaste={handlePaste}
-              placeholder={selectedFiles.length > 0 ? "Add a caption..." : "Type a message"}
+              placeholder={selectedFiles.length > 0 ? "Add a caption..." : "Type a message..."}
               rows={1}
               disabled={uploading || sendingMessage}
-              className="w-full resize-none max-h-32 py-2 px-3 sm:px-4 rounded-lg bg-[#2a3942] border border-transparent text-[#e9edef] placeholder-[#8696a0] focus:outline-none focus:border-[#00a884]/60 text-[16px] sm:text-sm leading-relaxed"
+              className="w-full resize-none max-h-32 py-2.5 px-4 rounded-full bg-white/8 border border-white/10 text-white placeholder-slate-400 focus:outline-none focus:border-[#D9232E]/70 focus:ring-1 focus:ring-[#D9232E]/50 text-[16px] sm:text-sm leading-relaxed transition-all"
             />
           </div>
 
-          {/* Send or Voice Note Mic Button (WhatsApp Behavior) */}
+          {/* Send or Voice Note Mic Button (Suit Red) */}
           {content.trim() || selectedFiles.length > 0 ? (
             <button
               type="submit"
               disabled={uploading || sendingMessage}
-              className="p-2 sm:p-2.5 rounded-full bg-[#00a884] hover:bg-[#008069] text-white disabled:opacity-40 disabled:cursor-not-allowed shadow-sm active:scale-95 transition-all flex items-center justify-center flex-shrink-0"
+              className="w-10 h-10 rounded-full pc-btn-red text-white disabled:opacity-40 disabled:cursor-not-allowed active:scale-95 transition-all flex items-center justify-center flex-shrink-0 cursor-pointer"
             >
               {uploading || sendingMessage ? (
-                <Loader2 className="w-5 h-5 animate-spin" />
+                <Loader2 className="w-4 h-4 animate-spin" />
               ) : (
-                <Send className="w-5 h-5" />
+                <Send className="w-4 h-4" />
               )}
             </button>
           ) : (
@@ -523,9 +523,9 @@ export default function MessageInput({
               type="button"
               onClick={() => setIsRecordingVoice(true)}
               title="Voice note"
-              className="p-2 sm:p-2.5 rounded-full bg-[#202c33] hover:bg-[#2a3942] text-[#00a884] hover:text-[#25d366] active:scale-95 transition-all flex items-center justify-center flex-shrink-0 border border-[#2a3942]"
+              className="w-10 h-10 rounded-full pc-btn-red text-white active:scale-95 transition-all flex items-center justify-center flex-shrink-0 cursor-pointer"
             >
-              <Mic className="w-5 h-5" />
+              <Mic className="w-4 h-4" />
             </button>
           )}
         </form>

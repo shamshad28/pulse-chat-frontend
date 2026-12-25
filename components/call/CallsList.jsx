@@ -372,7 +372,7 @@ export default function CallsList({
   };
 
   return (
-    <div className="flex flex-col h-full bg-[#111b21] text-[#e9edef] select-none border-r border-[#222e35]">
+    <div className="flex flex-col h-full bg-[#081422] text-[#e9edef] select-none border-r border-[#162940]">
       {/* 1. Header: Calls Title, Search, and New Call Button */}
       <div className="flex items-center justify-between px-4 pt-3.5 pb-2">
         <h1 className="text-xl font-bold tracking-tight text-[#e9edef]">Calls</h1>
@@ -381,7 +381,7 @@ export default function CallsList({
             type="button"
             onClick={() => setIsNewCallModalOpen(true)}
             title="Start a new call"
-            className="w-8 h-8 rounded-full bg-[#00a884] hover:bg-[#008069] text-white flex items-center justify-center shadow-xs active:scale-95 transition-all"
+            className="w-8 h-8 rounded-full bg-[#D9232E] hover:bg-[#A0121E] text-white flex items-center justify-center shadow-xs active:scale-95 transition-all"
           >
             <Plus className="w-5 h-5 stroke-[2.5]" />
           </button>
@@ -397,7 +397,7 @@ export default function CallsList({
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search call logs"
-            className="w-full pl-10 pr-8 py-1.5 rounded-lg bg-[#202c33] text-xs text-[#d1d7db] placeholder-[#8696a0] focus:outline-none focus:ring-1 focus:ring-[#00a884]/80 transition-all border border-transparent"
+            className="w-full pl-10 pr-8 py-1.5 rounded-lg bg-[#0d1d31] text-xs text-[#d1d7db] placeholder-[#8696a0] focus:outline-none focus:ring-1 focus:ring-[#D9232E]/80 transition-all border border-transparent"
           />
           {searchQuery && (
             <button
@@ -411,15 +411,15 @@ export default function CallsList({
         </div>
       </div>
 
-      {/* 3. Filter Pills: All / Missed & Clear Log */}
-      <div className="flex items-center gap-2 px-3 py-2 border-b border-[#222e35]/60">
+      {/* Filter Pills: All / Missed & Clear Log */}
+      <div className="flex items-center gap-2 px-3 py-2 border-b border-[#162940]/60">
         <button
           type="button"
           onClick={() => setActiveFilter("all")}
-          className={`px-3 py-1 rounded-full text-xs font-medium transition-all ${
+          className={`px-3.5 py-1 rounded-full text-xs font-semibold transition-all ${
             activeFilter === "all"
-              ? "bg-[#103629] text-[#25d366]"
-              : "bg-[#202c33] text-[#8696a0] hover:text-[#d1d7db] hover:bg-[#2a3942]"
+              ? "bg-gradient-to-r from-[#A0121E] to-[#D9232E] text-white shadow-[0_0_12px_rgba(217,35,46,0.4)]"
+              : "bg-[#0d1d31] text-slate-300 hover:text-white hover:bg-[#172b45]"
           }`}
         >
           All
@@ -427,15 +427,15 @@ export default function CallsList({
         <button
           type="button"
           onClick={() => setActiveFilter("missed")}
-          className={`px-3 py-1 rounded-full text-xs font-medium transition-all flex items-center gap-1.5 ${
+          className={`px-3.5 py-1 rounded-full text-xs font-semibold transition-all flex items-center gap-1.5 ${
             activeFilter === "missed"
-              ? "bg-[#103629] text-[#25d366]"
-              : "bg-[#202c33] text-[#8696a0] hover:text-[#d1d7db] hover:bg-[#2a3942]"
+              ? "bg-gradient-to-r from-[#A0121E] to-[#D9232E] text-white shadow-[0_0_12px_rgba(217,35,46,0.4)]"
+              : "bg-[#0d1d31] text-slate-300 hover:text-white hover:bg-[#172b45]"
           }`}
         >
           <span>Missed</span>
           {calls.filter((c) => c.direction === "missed").length > 0 && (
-            <span className="text-[11px] font-bold text-rose-400">
+            <span className={`text-[11px] font-bold ${activeFilter === "missed" ? "text-white" : "text-rose-400"}`}>
               {calls.filter((c) => c.direction === "missed").length}
             </span>
           )}
@@ -453,20 +453,20 @@ export default function CallsList({
       </div>
 
       {/* 4. Call History Feed */}
-      <div className="flex-1 overflow-y-auto divide-y divide-[#222e35]/40">
+      <div className="flex-1 overflow-y-auto divide-y divide-[#162940]/40">
         {/* Create Call Link Banner */}
         <div
           onClick={handleCreateCallLink}
-          className="flex items-center gap-3 px-3 py-3 hover:bg-[#202c33] cursor-pointer transition-colors"
+          className="flex items-center gap-3 px-3 py-3 hover:bg-[#0d1d31] cursor-pointer transition-colors"
         >
-          <div className="w-11 h-11 rounded-full bg-[#00a884] flex items-center justify-center text-white shadow-xs flex-shrink-0">
+          <div className="w-11 h-11 rounded-full bg-[#D9232E] flex items-center justify-center text-white shadow-xs flex-shrink-0">
             <Link2 className="w-5 h-5 -rotate-45" />
           </div>
           <div className="min-w-0 flex-1">
             <div className="font-semibold text-sm text-[#e9edef] flex items-center gap-2">
               <span>Create call link</span>
               {copiedLink && (
-                <span className="text-[10px] text-[#25d366] font-normal flex items-center gap-0.5">
+                <span className="text-[10px] text-[#ef4444] font-normal flex items-center gap-0.5">
                   <Check className="w-3 h-3" /> Copied link
                 </span>
               )}
@@ -477,13 +477,13 @@ export default function CallsList({
           </div>
         </div>
 
-        <div className="px-3 py-2 text-[11px] font-semibold text-[#8696a0] uppercase tracking-wider bg-[#111b21]">
+        <div className="px-3 py-2 text-[11px] font-semibold text-[#8696a0] uppercase tracking-wider bg-[#081422]">
           Recent Calls
         </div>
 
         {filteredCalls.length === 0 ? (
           <div className="py-20 px-4 text-center text-[#8696a0]">
-            <div className="w-12 h-12 rounded-full bg-[#202c33] flex items-center justify-center mx-auto mb-3 text-xl">
+            <div className="w-12 h-12 rounded-full bg-[#0d1d31] flex items-center justify-center mx-auto mb-3 text-xl">
               📞
             </div>
             <p className="text-sm font-semibold text-[#e9edef]">No calls in history</p>
@@ -495,7 +495,7 @@ export default function CallsList({
             <button
               type="button"
               onClick={() => setIsNewCallModalOpen(true)}
-              className="mt-4 px-4 py-2 rounded-full bg-[#00a884] hover:bg-[#008069] text-white text-xs font-medium shadow-md transition-all active:scale-95"
+              className="mt-4 px-4 py-2 rounded-full bg-[#D9232E] hover:bg-[#A0121E] text-white text-xs font-medium shadow-md transition-all active:scale-95"
             >
               Start a Call
             </button>
@@ -508,8 +508,8 @@ export default function CallsList({
               <div
                 key={call.id}
                 onClick={() => setSelectedCallDetail(call)}
-                className={`group flex items-center justify-between px-3 py-2.5 hover:bg-[#202c33] cursor-pointer transition-colors ${
-                  selectedCallDetail?.id === call.id ? "bg-[#2a3942]" : ""
+                className={`group flex items-center justify-between px-3 py-2.5 hover:bg-[#0d1d31] cursor-pointer transition-colors ${
+                  selectedCallDetail?.id === call.id ? "bg-[#172b45]" : ""
                 }`}
               >
                 {/* Left: Avatar */}
@@ -518,7 +518,7 @@ export default function CallsList({
                     <img
                       src={call.avatar}
                       alt={call.contactName}
-                      className="w-11 h-11 rounded-full object-cover ring-1 ring-[#222e35]"
+                      className="w-11 h-11 rounded-full object-cover ring-1 ring-[#162940]"
                     />
                   ) : (
                     <div className="w-11 h-11 rounded-full bg-[#534b3e] flex items-center justify-center text-[#e9edef] font-semibold text-sm shadow-xs">
@@ -546,9 +546,9 @@ export default function CallsList({
                     {isMissed ? (
                       <PhoneMissed className="w-3.5 h-3.5 text-rose-500 flex-shrink-0" />
                     ) : call.direction === "incoming" ? (
-                      <PhoneIncoming className="w-3.5 h-3.5 text-[#25d366] flex-shrink-0" />
+                      <PhoneIncoming className="w-3.5 h-3.5 text-[#ef4444] flex-shrink-0" />
                     ) : (
-                      <PhoneOutgoing className="w-3.5 h-3.5 text-[#25d366] flex-shrink-0" />
+                      <PhoneOutgoing className="w-3.5 h-3.5 text-[#ef4444] flex-shrink-0" />
                     )}
 
                     <span className="truncate">{call.timestamp}</span>
@@ -569,7 +569,7 @@ export default function CallsList({
                       handleCallUser(call, false);
                     }}
                     title="Voice call"
-                    className="p-2 rounded-full text-[#00a884] hover:bg-[#2a3942] active:scale-95 transition-all"
+                    className="p-2 rounded-full text-[#D9232E] hover:bg-[#172b45] active:scale-95 transition-all"
                   >
                     <Phone className="w-4 h-4" />
                   </button>
@@ -581,7 +581,7 @@ export default function CallsList({
                       handleCallUser(call, true);
                     }}
                     title="Video call"
-                    className="p-2 rounded-full text-[#00a884] hover:bg-[#2a3942] active:scale-95 transition-all"
+                    className="p-2 rounded-full text-[#D9232E] hover:bg-[#172b45] active:scale-95 transition-all"
                   >
                     <Video className="w-4 h-4" />
                   </button>
@@ -591,7 +591,7 @@ export default function CallsList({
                     type="button"
                     onClick={(e) => handleDeleteCall(e, call.id)}
                     title="Delete call from log"
-                    className="p-2 rounded-full text-[#8696a0] hover:text-rose-400 hover:bg-[#2a3942] active:scale-95 transition-all opacity-80 group-hover:opacity-100"
+                    className="p-2 rounded-full text-[#8696a0] hover:text-rose-400 hover:bg-[#172b45] active:scale-95 transition-all opacity-80 group-hover:opacity-100"
                   >
                     <Trash2 className="w-3.5 h-3.5" />
                   </button>
@@ -604,7 +604,7 @@ export default function CallsList({
 
       {/* 5. Call Detail Popup / Modal Drawer */}
       {selectedCallDetail && (
-        <div className="p-4 bg-[#202c33] border-t border-[#222e35] animate-in slide-in-from-bottom-2 duration-150">
+        <div className="p-4 bg-[#0d1d31] border-t border-[#162940] animate-in slide-in-from-bottom-2 duration-150">
           <div className="flex items-center justify-between mb-2">
             <span className="text-xs font-semibold text-[#8696a0] uppercase tracking-wider">
               Call Details
@@ -635,7 +635,7 @@ export default function CallsList({
                 type="button"
                 onClick={() => handleOpenChatFromCall(selectedCallDetail)}
                 title="Open chat"
-                className="flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-[#2a3942] hover:bg-[#374248] text-[#d1d7db] text-xs font-medium"
+                className="flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-[#172b45] hover:bg-[#1d3452] text-[#d1d7db] text-xs font-medium"
               >
                 <MessageSquare className="w-3.5 h-3.5" />
                 <span>Chat</span>
@@ -645,7 +645,7 @@ export default function CallsList({
               <button
                 type="button"
                 onClick={() => handleCallUser(selectedCallDetail, false)}
-                className="flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-[#008069] hover:bg-[#00a884] text-white text-xs font-medium"
+                className="flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-[#A0121E] hover:bg-[#D9232E] text-white text-xs font-medium"
               >
                 <Phone className="w-3.5 h-3.5" />
                 <span>Call</span>
@@ -655,7 +655,7 @@ export default function CallsList({
               <button
                 type="button"
                 onClick={() => handleCallUser(selectedCallDetail, true)}
-                className="flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-[#2a3942] hover:bg-[#374248] text-[#00a884] text-xs font-medium border border-[#2a3942]"
+                className="flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-[#172b45] hover:bg-[#1d3452] text-[#D9232E] text-xs font-medium border border-[#172b45]"
               >
                 <Video className="w-3.5 h-3.5" />
                 <span>Video</span>
@@ -666,7 +666,7 @@ export default function CallsList({
                 type="button"
                 onClick={(e) => handleDeleteCall(e, selectedCallDetail.id)}
                 title="Delete call"
-                className="p-1.5 rounded-full text-[#8696a0] hover:text-rose-400 hover:bg-[#2a3942]"
+                className="p-1.5 rounded-full text-[#8696a0] hover:text-rose-400 hover:bg-[#172b45]"
               >
                 <Trash2 className="w-4 h-4" />
               </button>
@@ -678,7 +678,7 @@ export default function CallsList({
       {/* 6. Start New Call Modal */}
       {isNewCallModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs animate-in fade-in duration-150">
-          <div className="w-full max-w-sm rounded-2xl bg-[#111b21] border border-[#222e35] p-5 shadow-2xl animate-in zoom-in-95 duration-100 flex flex-col max-h-[85vh]">
+          <div className="w-full max-w-sm rounded-2xl bg-[#081422] border border-[#162940] p-5 shadow-2xl animate-in zoom-in-95 duration-100 flex flex-col max-h-[85vh]">
             <div className="flex items-center justify-between mb-3">
               <h3 className="font-semibold text-base text-white">New Call</h3>
               <button
@@ -705,7 +705,7 @@ export default function CallsList({
                 value={modalSearchQuery}
                 onChange={(e) => setModalSearchQuery(e.target.value)}
                 placeholder="Search contacts by name or username"
-                className="w-full pl-9 pr-7 py-1.5 rounded-lg bg-[#202c33] text-xs text-[#d1d7db] placeholder-[#8696a0] focus:outline-none focus:ring-1 focus:ring-[#00a884]/80 transition-all border border-transparent"
+                className="w-full pl-9 pr-7 py-1.5 rounded-lg bg-[#0d1d31] text-xs text-[#d1d7db] placeholder-[#8696a0] focus:outline-none focus:ring-1 focus:ring-[#D9232E]/80 transition-all border border-transparent"
               />
               {modalSearchQuery && (
                 <button
@@ -719,9 +719,9 @@ export default function CallsList({
             </div>
 
             {/* Contact list */}
-            <div className="overflow-y-auto flex-1 divide-y divide-[#222e35] space-y-1">
+            <div className="overflow-y-auto flex-1 divide-y divide-[#162940] space-y-1">
               {loadingModalUsers ? (
-                <div className="py-10 flex flex-col items-center justify-center text-[#00a884]">
+                <div className="py-10 flex flex-col items-center justify-center text-[#D9232E]">
                   <Loader2 className="w-5 h-5 animate-spin" />
                   <span className="text-xs text-[#8696a0] mt-2">Loading contacts...</span>
                 </div>
@@ -740,7 +740,7 @@ export default function CallsList({
                   return (
                     <div
                       key={contact._id}
-                      className="flex items-center justify-between py-2.5 px-2 hover:bg-[#202c33] rounded-xl transition-colors cursor-pointer group"
+                      className="flex items-center justify-between py-2.5 px-2 hover:bg-[#0d1d31] rounded-xl transition-colors cursor-pointer group"
                     >
                       <div className="flex items-center gap-2.5 min-w-0 flex-1 mr-2">
                         {/* Avatar */}
@@ -749,19 +749,19 @@ export default function CallsList({
                             <img
                               src={contact.avatar}
                               alt={contact.name}
-                              className="w-9 h-9 rounded-full object-cover ring-1 ring-[#222e35]"
+                              className="w-9 h-9 rounded-full object-cover ring-1 ring-[#162940]"
                             />
                           ) : (
-                            <div className="w-9 h-9 rounded-full bg-[#202c33] flex items-center justify-center text-[#e9edef] font-semibold text-xs border border-[#2a3942]">
+                            <div className="w-9 h-9 rounded-full bg-[#0d1d31] flex items-center justify-center text-[#e9edef] font-semibold text-xs border border-[#172b45]">
                               {contact.isGroup ? (
-                                <Users className="w-4 h-4 text-[#00a884]" />
+                                <Users className="w-4 h-4 text-[#D9232E]" />
                               ) : (
                                 getInitials(contact.name)
                               )}
                             </div>
                           )}
                           {isOnline && (
-                            <span className="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full bg-[#25d366] ring-2 ring-[#111b21]" />
+                            <span className="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full bg-[#25d366] ring-2 ring-[#081422]" />
                           )}
                         </div>
 
@@ -792,7 +792,7 @@ export default function CallsList({
                             handleCallUser(contact, false);
                           }}
                           title="Voice call"
-                          className="p-2 rounded-full text-[#00a884] hover:bg-[#2a3942] active:scale-95 transition-all"
+                          className="p-2 rounded-full text-[#D9232E] hover:bg-[#172b45] active:scale-95 transition-all"
                         >
                           <Phone className="w-4 h-4" />
                         </button>
@@ -804,7 +804,7 @@ export default function CallsList({
                             handleCallUser(contact, true);
                           }}
                           title="Video call"
-                          className="p-2 rounded-full text-[#00a884] hover:bg-[#2a3942] active:scale-95 transition-all"
+                          className="p-2 rounded-full text-[#D9232E] hover:bg-[#172b45] active:scale-95 transition-all"
                         >
                           <Video className="w-4 h-4" />
                         </button>
