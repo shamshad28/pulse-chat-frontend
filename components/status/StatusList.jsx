@@ -17,21 +17,8 @@ import {
 import { getInitials } from "../../lib/utils";
 import socket from "../../lib/socket";
 
-// Priya Mali is the only preset status kept
-const INITIAL_STATUSES = [
-  {
-    id: "st-priya",
-    contactName: "Priya Mali",
-    contactUsername: "priyamali",
-    avatar: null,
-    caption: "Coffee & Code ☕💻 Sprint goals progressing smoothly!",
-    mediaUrl: "https://images.unsplash.com/photo-1501386761578-eac5c94b800a?w=800&auto=format&fit=crop&q=60",
-    timestamp: "Today, 9:45 AM",
-    createdAt: new Date().toISOString(),
-    viewed: false,
-    isMine: false,
-  },
-];
+// No preset dummy statuses — only real user-posted statuses are shown
+const INITIAL_STATUSES = [];
 
 const PRESET_BACKGROUNDS = [
   { id: "bg-1", url: "https://images.unsplash.com/photo-1518495973542-4542c06a5843?w=800&auto=format&fit=crop&q=60", label: "Nature" },
@@ -77,7 +64,7 @@ export default function StatusList({ currentUser, onSendReply }) {
     }
   }, [currentUserId]);
 
-  // Load community statuses (ONLY Priya + real user-posted statuses; clean out any old dummy data)
+  // Load community statuses (real user-posted statuses only; clean out old dummy data)
   useEffect(() => {
     const loadCommunityStatuses = () => {
       try {
@@ -86,10 +73,12 @@ export default function StatusList({ currentUser, onSendReply }) {
         if (saved) {
           const parsed = JSON.parse(saved);
           if (Array.isArray(parsed)) {
-            // Strictly exclude any old dummy statuses for Afreen, Vaibhav, Muaz
+            // Strictly exclude old dummy statuses (Afreen, Vaibhav, Muaz, Priya Mali)
             extra = parsed.filter((s) => {
               const name = (s.contactName || "").toLowerCase();
               if (
+                s.id === "st-priya" ||
+                name.includes("priya mali") ||
                 name.includes("afreen") ||
                 name.includes("vaibhav") ||
                 name.includes("muaz")
@@ -105,7 +94,7 @@ export default function StatusList({ currentUser, onSendReply }) {
         // Resave cleaned list without old dummy names
         localStorage.setItem("wa_community_statuses", JSON.stringify(extra));
 
-        // Merge INITIAL_STATUSES (only Priya) with active user-posted statuses
+        // Merge active user-posted statuses
         const all = [...INITIAL_STATUSES];
         extra.forEach((st) => {
           if (!all.some((item) => item.id === st.id)) {
