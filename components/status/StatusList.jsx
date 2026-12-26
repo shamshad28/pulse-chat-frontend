@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useState, useEffect } from "react";
 import {
@@ -137,7 +137,7 @@ export default function StatusList({ currentUser, onSendReply }) {
           if (!list.some((s) => s.id === newStatus.id)) {
             localStorage.setItem("wa_community_statuses", JSON.stringify([newStatus, ...list]));
           }
-        } catch (err) {}
+        } catch (err) { }
         return updated;
       });
     };
@@ -238,7 +238,7 @@ export default function StatusList({ currentUser, onSendReply }) {
       const list = saved ? JSON.parse(saved) : [];
       const updatedList = [newStatusItem, ...list.filter((s) => s.id !== newStatusItem.id)];
       localStorage.setItem("wa_community_statuses", JSON.stringify(updatedList));
-    } catch (err) {}
+    } catch (err) { }
 
     // 3. Broadcast to all users in real-time
     socket.emit("status:new", newStatusItem);
@@ -262,7 +262,7 @@ export default function StatusList({ currentUser, onSendReply }) {
         const filtered = list.filter((s) => s.userId !== currentUserId);
         localStorage.setItem("wa_community_statuses", JSON.stringify(filtered));
       }
-    } catch (err) {}
+    } catch (err) { }
 
     if (activeStory?.isMine) {
       setActiveStory(null);
@@ -306,9 +306,8 @@ export default function StatusList({ currentUser, onSendReply }) {
           >
             <div className="relative flex-shrink-0">
               <div
-                className={`w-12 h-12 rounded-full overflow-hidden flex items-center justify-center text-white font-bold text-sm ${
-                  myStatus ? "p-[2.5px] border-2 border-[#D9232E]" : "bg-[#534b3e]"
-                }`}
+                className={`w-12 h-12 rounded-full overflow-hidden flex items-center justify-center text-white font-bold text-sm ${myStatus ? "p-[2.5px] border-2 border-[#D9232E]" : "bg-[#534b3e]"
+                  }`}
               >
                 {currentUser?.avatar ? (
                   <img
@@ -623,11 +622,10 @@ export default function StatusList({ currentUser, onSendReply }) {
                         setSelectedBg(selectedBg === bg.url ? "" : bg.url);
                         setNewStatusMedia("");
                       }}
-                      className={`relative h-14 rounded-lg overflow-hidden border-2 transition-all ${
-                        selectedBg === bg.url
+                      className={`relative h-14 rounded-lg overflow-hidden border-2 transition-all ${selectedBg === bg.url
                           ? "border-[#D9232E] shadow-md scale-102"
                           : "border-transparent opacity-70 hover:opacity-100"
-                      }`}
+                        }`}
                     >
                       <img src={bg.url} alt={bg.label} className="w-full h-full object-cover" />
                       <span className="absolute inset-0 bg-black/40 flex items-center justify-center text-[10px] font-medium text-white">

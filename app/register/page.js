@@ -20,6 +20,7 @@ export default function RegisterPage() {
   });
 
   const [error, setError] = useState("");
+  const [usernameSuggestions, setUsernameSuggestions] = useState([]);
   const [loading, setLoading] = useState(false);
 
   const handleChange = (e) => {
@@ -27,11 +28,21 @@ export default function RegisterPage() {
       ...form,
       [e.target.name]: e.target.value,
     });
+    if (e.target.name === "username" && usernameSuggestions.length > 0) {
+      setUsernameSuggestions([]);
+    }
+  };
+
+  const handlePickSuggestion = (suggestedUsername) => {
+    setForm((prev) => ({ ...prev, username: suggestedUsername }));
+    setError("");
+    setUsernameSuggestions([]);
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     setError("");
+    setUsernameSuggestions([]);
 
     if (!form.name.trim() || !form.username.trim() || !form.email.trim() || !form.password) {
       setError("Please fill in all required fields.");
@@ -56,6 +67,10 @@ export default function RegisterPage() {
       router.push("/chat");
     } catch (err) {
       const serverMsg = err.response?.data?.message;
+      const serverSuggestions = err.response?.data?.suggestions;
+      if (Array.isArray(serverSuggestions) && serverSuggestions.length > 0) {
+        setUsernameSuggestions(serverSuggestions);
+      }
       if (serverMsg) {
         setError(serverMsg);
       } else if (err.code === "ECONNABORTED" || !err.response) {
@@ -100,8 +115,22 @@ export default function RegisterPage() {
         </div>
 
         {error && (
-          <div className="mb-4 p-3 rounded-lg bg-[#A0121E]/25 border border-[#D9232E]/50 text-red-200 text-xs font-medium text-center">
-            {error}
+          <div className="mb-4 p-3 rounded-lg bg-[#A0121E]/25 border border-[#D9232E]/50 text-red-200 text-xs font-medium text-center space-y-2">
+            <p>{error}</p>
+            {usernameSuggestions.length > 0 && (
+              <div className="flex flex-wrap items-center justify-center gap-1.5 pt-1">
+                {usernameSuggestions.map((suggested) => (
+                  <button
+                    key={suggested}
+                    type="button"
+                    onClick={() => handlePickSuggestion(suggested)}
+                    className="px-2.5 py-1 rounded-full bg-[#081422]/80 border border-[#D9232E]/60 text-white hover:bg-gradient-to-r hover:from-[#A0121E] hover:to-[#D9232E] text-[11px] font-semibold transition-all cursor-pointer"
+                  >
+                    @{suggested}
+                  </button>
+                ))}
+              </div>
+            )}
           </div>
         )}
 
@@ -133,13 +162,16 @@ export default function RegisterPage() {
               <input
                 type="text"
                 name="username"
-                placeholder="janedoe"
+                placeholder="janedoe or janedoe1"
                 value={form.username}
                 onChange={handleChange}
                 required
                 className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white/5 border border-white/12 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-[#D9232E] focus:ring-1 focus:ring-[#D9232E]/70 transition-all"
               />
             </div>
+            <p className="mt-1 text-[11px] text-slate-400">
+              Same name is allowed — add a different number if taken (e.g. name1, name2).
+            </p>
           </div>
 
           <div>
