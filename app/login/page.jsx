@@ -45,9 +45,9 @@ export default function LoginPage() {
 
   return (
     <main className="relative min-h-screen w-screen flex flex-col items-center justify-center p-4 bg-[#081422] text-[#f1f5f9] overflow-hidden font-sans">
-      {/* Rainy Spider-Man blurred background */}
+      {/* Rainy Spider-Man background (sharp, no blur) */}
       <div className="absolute inset-0 spider-chat-wallpaper pointer-events-none" />
-      <div className="absolute inset-0 bg-[#081422]/35 backdrop-blur-[2px] pointer-events-none" />
+      <div className="absolute inset-0 bg-[#081422]/20 pointer-events-none" />
 
       {/* Brand Top Header */}
       <div className="relative z-10 flex items-center gap-3 mb-6 text-white select-none">

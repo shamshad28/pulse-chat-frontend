@@ -306,14 +306,13 @@ export default function useWebRTC() {
   const toggleScreenShare = useCallback(async () => {
     if (!pcRef.current || !localStreamRef.current) return;
 
-    if (isScreenSharing) {
-      // Revert back to camera
+    const stopSharing = () => {
       if (screenTrackRef.current) {
         screenTrackRef.current.stop();
         screenTrackRef.current = null;
       }
 
-      if (originalVideoTrackRef.current) {
+      if (originalVideoTrackRef.current && pcRef.current) {
         const videoSender = pcRef.current
           .getSenders()
           .find((s) => s.track && s.track.kind === "video");
@@ -322,6 +321,11 @@ export default function useWebRTC() {
         }
       }
       setScreenSharingAction(false);
+    };
+
+    if (isScreenSharing) {
+      // Revert back to camera
+      stopSharing();
     } else {
       try {
         const screenStream = await navigator.mediaDevices.getDisplayMedia({
@@ -338,9 +342,7 @@ export default function useWebRTC() {
           videoSender.replaceTrack(screenTrack);
         }
 
-        screenTrack.onended = () => {
-          toggleScreenShare();
-        };
+        screenTrack.onended = stopSharing;
 
         setScreenSharingAction(true);
       } catch (err) {

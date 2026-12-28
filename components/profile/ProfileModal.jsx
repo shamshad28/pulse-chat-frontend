@@ -76,7 +76,7 @@ export default function ProfileModal({ isOpen, onClose }) {
               />
             ) : (
               <div
-                className={`w-24 h-24 rounded-full bg-[#534b3e] flex items-center justify-center text-white text-3xl font-bold shadow-sm ring-4 ring-[#0d1d31]`}
+                className={`w-24 h-24 rounded-full bg-gradient-to-br from-blue-600 to-blue-900 flex items-center justify-center text-white text-3xl font-bold shadow-sm ring-4 ring-[#0d1d31]`}
               >
                 {getInitials(name || currentUser.name)}
               </div>

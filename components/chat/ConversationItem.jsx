@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo, useState, useRef, useEffect } from "react";
 import useChatStore from "../../store/chatStore";
 import useAuthStore from "../../store/authStore";
 import { formatRelativeTime, getInitials } from "../../lib/utils";
@@ -15,6 +15,8 @@ import {
   MoreVertical,
   Trash2,
   Eraser,
+  Archive,
+  ArchiveRestore,
 } from "lucide-react";
 
 export default function ConversationItem({
@@ -23,12 +25,33 @@ export default function ConversationItem({
   onClick,
   onDelete,
   onClear,
+  onToggleArchive,
 }) {
   const currentUser = useAuthStore((state) => state.user);
   const onlineUsers = useChatStore((state) => state.onlineUsers);
   const typingMap = useChatStore((state) => state.typingMap);
 
   const [menuOpen, setMenuOpen] = useState(false);
+  const menuRef = useRef(null);
+
+  // Close row dropdown menu on outside click or Escape key
+  useEffect(() => {
+    if (!menuOpen) return;
+    const handleOutside = (e) => {
+      if (menuRef.current && !menuRef.current.contains(e.target)) {
+        setMenuOpen(false);
+      }
+    };
+    const handleKey = (e) => {
+      if (e.key === "Escape") setMenuOpen(false);
+    };
+    document.addEventListener("mousedown", handleOutside);
+    window.addEventListener("keydown", handleKey);
+    return () => {
+      document.removeEventListener("mousedown", handleOutside);
+      window.removeEventListener("keydown", handleKey);
+    };
+  }, [menuOpen]);
 
   const isGroup = conversation.type === "group";
   const isMetaAI = conversation.isMetaAI || conversation.name === "Meta AI";
@@ -156,6 +179,14 @@ export default function ConversationItem({
     }
   };
 
+  const handleArchive = (e) => {
+    e.stopPropagation();
+    setMenuOpen(false);
+    if (onToggleArchive) {
+      onToggleArchive(conversation._id);
+    }
+  };
+
   return (
     <div
       onClick={onClick}
@@ -185,7 +216,7 @@ export default function ConversationItem({
           <div
             className={`w-12 h-12 rounded-full flex items-center justify-center text-white font-semibold text-base shadow-xs ${
               isSelected
-                ? "bg-[#6b5643]"
+                ? "bg-gradient-to-br from-[#A0121E] to-[#D9232E] ring-1 ring-white/25"
                 : "bg-gradient-to-br from-blue-600 to-blue-900"
             }`}
           >
@@ -251,28 +282,50 @@ export default function ConversationItem({
             )}
 
             {/* Hover Actions Menu for Delete / Clear */}
-            <div className="relative">
+            <div className="relative" ref={menuRef}>
               <button
                 type="button"
                 onClick={(e) => {
                   e.stopPropagation();
-                  setMenuOpen(!menuOpen);
+                  setMenuOpen((prev) => !prev);
                 }}
                 title="Options"
-                className="p-1 rounded-full text-slate-400 hover:text-white hover:bg-white/10 opacity-0 group-hover:opacity-100 transition-opacity"
+                aria-expanded={menuOpen}
+                aria-haspopup="menu"
+                className={`p-1 rounded-full text-slate-400 hover:text-white hover:bg-white/10 transition-opacity cursor-pointer ${
+                  menuOpen ? "opacity-100 text-white bg-white/10" : "opacity-0 group-hover:opacity-100"
+                }`}
               >
                 <MoreVertical className="w-3.5 h-3.5" />
               </button>
 
               {menuOpen && (
                 <div
+                  role="menu"
                   onClick={(e) => e.stopPropagation()}
-                  className="absolute right-0 top-6 w-36 py-1 rounded-xl bg-[#081422]/95 backdrop-blur-xl border border-white/15 shadow-2xl z-50 text-xs animate-in zoom-in-95 duration-100"
+                  className="absolute right-0 top-6 w-40 py-1 rounded-xl bg-[#081422]/95 backdrop-blur-xl border border-white/15 shadow-2xl z-50 text-xs animate-in"
                 >
                   <button
                     type="button"
+                    onClick={handleArchive}
+                    className="w-full px-3 py-2 text-left text-slate-200 hover:bg-white/10 hover:text-white flex items-center gap-2 cursor-pointer"
+                  >
+                    {conversation.isArchived ? (
+                      <>
+                        <ArchiveRestore className="w-3.5 h-3.5 text-[#ef4444]" />
+                        <span>Unarchive chat</span>
+                      </>
+                    ) : (
+                      <>
+                        <Archive className="w-3.5 h-3.5 text-[#ef4444]" />
+                        <span>Archive chat</span>
+                      </>
+                    )}
+                  </button>
+                  <button
+                    type="button"
                     onClick={handleClear}
-                    className="w-full px-3 py-2 text-left text-amber-400 hover:bg-white/10 flex items-center gap-2"
+                    className="w-full px-3 py-2 text-left text-amber-400 hover:bg-white/10 flex items-center gap-2 cursor-pointer"
                   >
                     <Eraser className="w-3.5 h-3.5" />
                     <span>Clear chat</span>

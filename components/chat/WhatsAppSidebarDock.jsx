@@ -11,6 +11,7 @@ import {
   Settings,
 } from "lucide-react";
 import { getInitials } from "../../lib/utils";
+import { useTranslation } from "../../store/languageStore";
 
 export default function WhatsAppSidebarDock({
   activeView = "chats", // 'chats' | 'calls' | 'status' | 'channels' | 'communities' | 'archived' | 'meta-ai'
@@ -22,6 +23,7 @@ export default function WhatsAppSidebarDock({
   missedCallsCount = 0,
   showMobileBar = true,
 }) {
+  const { t } = useTranslation();
   const activeDesktopCls =
     "bg-gradient-to-br from-[#A0121E] to-[#D9232E] text-white shadow-[0_0_16px_rgba(217,35,46,0.45)]";
   const idleDesktopCls =
@@ -203,7 +205,7 @@ export default function WhatsAppSidebarDock({
                 </span>
               )}
             </div>
-            <span className="text-[10px] font-medium mt-0.5">Chats</span>
+            <span className="text-[10px] font-medium mt-0.5">{t("chats")}</span>
           </button>
 
           {/* Status */}
@@ -220,7 +222,7 @@ export default function WhatsAppSidebarDock({
               <CircleDot className="w-5 h-5" />
               <span className="absolute top-0 right-0 w-2 h-2 rounded-full bg-[#D9232E]" />
             </div>
-            <span className="text-[10px] font-medium mt-0.5">Updates</span>
+            <span className="text-[10px] font-medium mt-0.5">{t("updates")}</span>
           </button>
 
           {/* Communities */}
@@ -234,7 +236,7 @@ export default function WhatsAppSidebarDock({
             }`}
           >
             <Users className="w-5 h-5" />
-            <span className="text-[10px] font-medium mt-0.5">Communities</span>
+            <span className="text-[10px] font-medium mt-0.5">{t("communities")}</span>
           </button>
 
           {/* Calls */}
@@ -255,7 +257,7 @@ export default function WhatsAppSidebarDock({
                 </span>
               )}
             </div>
-            <span className="text-[10px] font-medium mt-0.5">Calls</span>
+            <span className="text-[10px] font-medium mt-0.5">{t("calls")}</span>
           </button>
 
           {/* AI */}
@@ -283,7 +285,7 @@ export default function WhatsAppSidebarDock({
             className="flex flex-col items-center justify-center py-1 px-3 rounded-xl transition-all text-slate-400 hover:text-white"
           >
             <Settings className="w-5 h-5" />
-            <span className="text-[10px] font-medium mt-0.5">Settings</span>
+            <span className="text-[10px] font-medium mt-0.5">{t("settings")}</span>
           </button>
         </nav>
       )}

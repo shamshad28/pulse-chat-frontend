@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useEffect, useRef } from "react";
 import useCallStore from "../../store/callStore";
@@ -279,7 +279,7 @@ export default function VideoCallModal({
               title={isScreenSharing ? "Stop sharing screen" : "Share screen"}
               className={`p-3 rounded-full transition-all active:scale-95 ${
                 isScreenSharing
-                  ? "bg-violet-600 text-white"
+                  ? "bg-[#D9232E] text-white"
                   : "bg-[#0d1d31] text-zinc-200 hover:bg-[#172b45]"
               }`}
             >

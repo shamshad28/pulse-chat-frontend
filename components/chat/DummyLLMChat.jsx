@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useState, useRef, useEffect } from "react";
 import {
@@ -394,7 +394,7 @@ Here is what you should consider:
       }
       if (p.startsWith("`") && p.endsWith("`")) {
         return (
-          <code key={idx} className="px-1.5 py-0.5 rounded bg-[#102238] text-[#c084fc] font-mono text-xs">
+          <code key={idx} className="px-1.5 py-0.5 rounded bg-[#102238] text-red-300 font-mono text-xs">
             {p.slice(1, -1)}
           </code>
         );
@@ -419,9 +419,9 @@ Here is what you should consider:
           )}
 
           {/* Meta AI Gradient Ring Avatar */}
-          <div className="relative w-10 h-10 rounded-full p-[2px] bg-gradient-to-tr from-purple-500 via-indigo-500 to-cyan-400 shadow-[0_0_12px_rgba(168,85,247,0.5)]">
+          <div className="relative w-10 h-10 rounded-full p-[2px] bg-gradient-to-tr from-[#A0121E] via-[#D9232E] to-blue-400 shadow-[0_0_12px_rgba(217,35,46,0.45)]">
             <div className="w-full h-full rounded-full bg-[#081422] flex items-center justify-center">
-              <div className="w-4 h-4 rounded-full bg-gradient-to-br from-purple-400 to-cyan-400 animate-pulse" />
+              <div className="w-4 h-4 rounded-full bg-gradient-to-br from-[#D9232E] to-blue-400 animate-pulse" />
             </div>
             <span className="absolute bottom-0 right-0 w-3 h-3 rounded-full bg-[#25d366] border-2 border-[#0d1d31]" />
           </div>
@@ -431,7 +431,7 @@ Here is what you should consider:
               <h2 className="font-semibold text-sm sm:text-base text-[#e9edef]">
                 Meta AI
               </h2>
-              <span className="px-1.5 py-0.2 rounded-md bg-purple-950/80 border border-purple-500/30 text-[10px] font-medium text-purple-300">
+              <span className="px-1.5 py-0.2 rounded-md bg-[#3b0d14]/80 border border-[#D9232E]/40 text-[10px] font-medium text-red-200">
                 Llama 3.3
               </span>
             </div>
@@ -448,7 +448,7 @@ Here is what you should consider:
           <select
             value={selectedModel}
             onChange={(e) => setSelectedModel(e.target.value)}
-            className="hidden sm:block text-xs bg-[#081422] border border-[#172b45] rounded-lg px-2.5 py-1 text-[#d1d7db] focus:outline-none focus:border-purple-400"
+            className="hidden sm:block text-xs bg-[#081422] border border-[#172b45] rounded-lg px-2.5 py-1 text-[#d1d7db] focus:outline-none focus:border-[#D9232E]"
           >
             <option value="Llama 3.3 (70B)">Llama 3.3 (70B)</option>
             <option value="Llama 3.2 Vision">Llama 3.2 Vision</option>
@@ -472,9 +472,9 @@ Here is what you should consider:
         {/* Starter suggestion cards if only welcome message exists */}
         {messages.length <= 1 && (
           <div className="max-w-xl mx-auto my-6 text-center space-y-4">
-            <div className="w-16 h-16 rounded-full mx-auto p-[3px] bg-gradient-to-tr from-purple-500 via-indigo-500 to-cyan-400 shadow-[0_0_24px_rgba(168,85,247,0.4)]">
+            <div className="w-16 h-16 rounded-full mx-auto p-[3px] bg-gradient-to-tr from-[#A0121E] via-[#D9232E] to-blue-400 shadow-[0_0_24px_rgba(217,35,46,0.35)]">
               <div className="w-full h-full rounded-full bg-[#081422] flex items-center justify-center">
-                <Sparkles className="w-7 h-7 text-purple-400 animate-pulse" />
+                <Sparkles className="w-7 h-7 text-[#ef4444] animate-pulse" />
               </div>
             </div>
             <div>
@@ -494,7 +494,7 @@ Here is what you should consider:
                     onClick={() => handleSend(item.prompt)}
                     className="p-3 rounded-xl bg-[#0d1d31]/90 hover:bg-[#172b45] border border-[#172b45] transition-all flex items-start gap-3 text-left group active:scale-98"
                   >
-                    <div className="p-2 rounded-lg bg-[#081422] text-purple-400 group-hover:text-purple-300 transition-colors flex-shrink-0">
+                    <div className="p-2 rounded-lg bg-[#081422] text-[#ef4444] group-hover:text-red-300 transition-colors flex-shrink-0">
                       <IconComponent className="w-4 h-4" />
                     </div>
                     <div className="min-w-0">
@@ -526,7 +526,7 @@ Here is what you should consider:
                 }`}
               >
                 {!isUser && (
-                  <div className="flex items-center gap-1.5 text-xs font-semibold text-purple-400 mb-1.5">
+                  <div className="flex items-center gap-1.5 text-xs font-semibold text-[#ef4444] mb-1.5">
                     <Sparkles className="w-3.5 h-3.5" />
                     <span>Meta AI</span>
                   </div>
@@ -581,8 +581,8 @@ Here is what you should consider:
 
         {/* AI Typing Indicator */}
         {isTyping && (
-          <div className="flex items-center gap-2 p-3 rounded-2xl bg-[#0d1d31] border border-[#172b45] max-w-xs text-xs text-purple-300 animate-pulse">
-            <Loader2 className="w-4 h-4 animate-spin text-purple-400" />
+          <div className="flex items-center gap-2 p-3 rounded-2xl bg-[#0d1d31] border border-[#172b45] max-w-xs text-xs text-red-300 animate-pulse">
+            <Loader2 className="w-4 h-4 animate-spin text-[#ef4444]" />
             <span>Meta AI is generating response...</span>
           </div>
         )}
@@ -608,14 +608,14 @@ Here is what you should consider:
               onChange={(e) => setInput(e.target.value)}
               placeholder="Ask Meta AI anything..."
               disabled={isTyping}
-              className="w-full bg-[#172b45] border border-[#172b45] focus:border-purple-400 rounded-xl px-4 py-2.5 text-sm text-[#e9edef] placeholder-[#8696a0] focus:outline-none transition-colors"
+              className="w-full bg-[#172b45] border border-[#172b45] focus:border-[#D9232E] rounded-xl px-4 py-2.5 text-sm text-[#e9edef] placeholder-[#8696a0] focus:outline-none transition-colors"
             />
           </div>
 
           <button
             type="submit"
             disabled={!input.trim() || isTyping}
-            className="p-2.5 rounded-full bg-gradient-to-tr from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white disabled:opacity-40 disabled:cursor-not-allowed shadow-md transition-all active:scale-95 flex-shrink-0"
+            className="p-2.5 rounded-full bg-gradient-to-tr from-[#A0121E] to-[#D9232E] hover:from-[#b81523] hover:to-[#e52e3a] text-white disabled:opacity-40 disabled:cursor-not-allowed shadow-md transition-all active:scale-95 flex-shrink-0"
           >
             <Send className="w-5 h-5" />
           </button>

@@ -121,7 +121,7 @@ export default function NewChatModal({ isOpen, onClose, onSelectConversation }) 
                           />
                         ) : (
                           <div
-                            className={`w-10 h-10 rounded-full bg-[#534b3e] flex items-center justify-center font-bold text-white text-xs shadow-xs`}
+                            className={`w-10 h-10 rounded-full bg-gradient-to-br from-blue-600 to-blue-900 flex items-center justify-center font-bold text-white text-xs shadow-xs`}
                           >
                             {getInitials(u.name)}
                           </div>

@@ -5,6 +5,7 @@ import {
   Radio,
   Users,
   Archive,
+  ArchiveRestore,
   Star,
   Search,
   Check,
@@ -20,6 +21,7 @@ import {
 import { getInitials } from "../../lib/utils";
 import { getOrCreateCommunity } from "../../services/conversationService";
 import useChatStore from "../../store/chatStore";
+import useAuthStore from "../../store/authStore";
 
 const SAMPLE_CHANNELS = [
   {
@@ -79,9 +81,13 @@ export default function ChannelsCommunitiesView({
   onSelectConversation,
   conversations = [],
   onOpenNewGroup,
+  onToggleArchive,
 }) {
   const [channels, setChannels] = useState(SAMPLE_CHANNELS);
   const [openingId, setOpeningId] = useState(null);
+  const currentUser = useAuthStore((state) => state.user);
+  const currentUserId = (currentUser?._id || currentUser?.id)?.toString();
+  const archivedChats = (conversations || []).filter((c) => Boolean(c?.isArchived));
 
   const toggleFollow = (id) => {
     setChannels((prev) =>
@@ -388,17 +394,78 @@ export default function ChannelsCommunitiesView({
         </div>
       )}
 
-      {/* 4. ARCHIVED VIEW */}
+      {/* 4. ARCHIVED VIEW (Real MongoDB-backed archived chats) */}
       {viewType === "archived" && (
-        <div className="flex-1 overflow-y-auto p-4 text-center custom-scrollbar">
-          <div className="w-16 h-16 rounded-full bg-[#0d1d31] flex items-center justify-center mx-auto mb-3 text-[#8696a0]">
-            <Archive className="w-8 h-8" />
-          </div>
-          <h3 className="font-semibold text-sm text-white">No archived chats</h3>
-          <p className="text-xs text-[#8696a0] mt-1 max-w-xs mx-auto leading-relaxed">
-            Archive chats you don&apos;t need right now to keep your chat list clean. Archived chats
-            remain archived when new messages arrive.
-          </p>
+        <div className="flex-1 overflow-y-auto p-3 custom-scrollbar">
+          {archivedChats.length === 0 ? (
+            <div className="p-4 text-center mt-8">
+              <div className="w-16 h-16 rounded-full bg-[#0d1d31] flex items-center justify-center mx-auto mb-3 text-[#8696a0]">
+                <Archive className="w-8 h-8" />
+              </div>
+              <h3 className="font-semibold text-sm text-white">No archived chats</h3>
+              <p className="text-xs text-[#8696a0] mt-1 max-w-xs mx-auto leading-relaxed">
+                Open any chat&apos;s menu (⋮) and choose Archive chat to keep your main list clean.
+              </p>
+            </div>
+          ) : (
+            <div className="space-y-1.5">
+              {archivedChats.map((conv) => {
+                const isGroup = conv.type === "group";
+                const other = isGroup
+                  ? null
+                  : (conv.members || []).find(
+                      (m) => (m._id || m.id)?.toString() !== currentUserId
+                    );
+                const title = isGroup
+                  ? conv.name || "Group"
+                  : other?.name || other?.username || "Direct Chat";
+                const avatar = isGroup ? conv.avatar : other?.avatar;
+
+                return (
+                  <div
+                    key={conv._id}
+                    onClick={() => onSelectConversation?.(conv)}
+                    role="button"
+                    tabIndex={0}
+                    className="flex items-center justify-between gap-2.5 p-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 cursor-pointer transition-colors"
+                  >
+                    <div className="flex items-center gap-3 min-w-0 flex-1">
+                      {avatar ? (
+                        <img
+                          src={avatar}
+                          alt={title}
+                          className="w-10 h-10 rounded-full object-cover ring-1 ring-white/15 flex-shrink-0"
+                        />
+                      ) : (
+                        <div className="w-10 h-10 rounded-full bg-gradient-to-br from-blue-600 to-blue-900 flex items-center justify-center text-white text-xs font-bold flex-shrink-0">
+                          {isGroup ? <Users className="w-4 h-4" /> : getInitials(title)}
+                        </div>
+                      )}
+                      <div className="min-w-0 flex-1">
+                        <div className="text-sm font-semibold text-white truncate">{title}</div>
+                        <div className="text-[11px] text-slate-400 truncate">
+                          {conv.lastMessage?.content || "No messages yet"}
+                        </div>
+                      </div>
+                    </div>
+
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        onToggleArchive?.(conv._id);
+                      }}
+                      title="Unarchive chat"
+                      className="px-2.5 py-1.5 rounded-lg bg-[#3b0d14]/80 hover:bg-[#D9232E] border border-[#D9232E]/40 text-red-200 hover:text-white text-[11px] font-medium flex items-center gap-1 flex-shrink-0 cursor-pointer transition-colors"
+                    >
+                      <ArchiveRestore className="w-3.5 h-3.5" />
+                      <span>Unarchive</span>
+                    </button>
+                  </div>
+                );
+              })}
+            </div>
+          )}
         </div>
       )}
 

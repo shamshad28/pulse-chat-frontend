@@ -2,12 +2,14 @@
 
 import { FileText, UserPlus, Lock } from "lucide-react";
 import SpiderEmblem from "../ui/SpiderEmblem";
+import { useTranslation } from "../../store/languageStore";
 
 export default function WhatsAppEmptyState({
   onSendDocument,
   onAddContact,
   onAskMetaAI,
 }) {
+  const { t } = useTranslation();
   return (
     <div className="flex-1 flex flex-col items-center justify-center h-full spider-chat-wallpaper text-[#f1f5f9] select-none p-6 relative">
       {/* Centered Glass Container */}
@@ -20,7 +22,7 @@ export default function WhatsAppEmptyState({
           Pulse<span className="text-[#D9232E]">Chat</span>
         </h2>
         <p className="text-xs text-slate-400 text-center mb-8">
-          Select a conversation or start a new encrypted chat
+          {t("emptySubtitle")}
         </p>
 
         {/* Center 3 Action Buttons */}
@@ -35,7 +37,7 @@ export default function WhatsAppEmptyState({
               <FileText className="w-6 h-6" />
             </div>
             <span className="text-xs font-medium text-slate-300 group-hover:text-white transition-colors">
-              Send document
+              {t("sendDocument")}
             </span>
           </button>
 
@@ -49,7 +51,7 @@ export default function WhatsAppEmptyState({
               <UserPlus className="w-6 h-6" />
             </div>
             <span className="text-xs font-medium text-slate-300 group-hover:text-white transition-colors">
-              Add contact
+              {t("addContact")}
             </span>
           </button>
 
@@ -67,7 +69,7 @@ export default function WhatsAppEmptyState({
               </div>
             </div>
             <span className="text-xs font-medium text-slate-300 group-hover:text-[#ef4444] transition-colors">
-              Ask AI
+              {t("askAI")}
             </span>
           </button>
         </div>
@@ -77,7 +79,7 @@ export default function WhatsAppEmptyState({
       <div className="relative z-10 mt-6 flex flex-col items-center gap-1.5 text-xs text-slate-300/80 text-center">
         <div className="flex items-center gap-1.5">
           <Lock className="w-3.5 h-3.5 text-[#ef4444]" />
-          <span>End-to-end encrypted</span>
+          <span>{t("encrypted")}</span>
         </div>
         <div className="text-[11px] text-slate-400 font-medium tracking-wide">
           Made with <span className="text-[#D9232E]">❤️</span> by{" "}

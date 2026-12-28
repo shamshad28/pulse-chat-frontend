@@ -5,6 +5,8 @@ import { uploadFiles } from "../../services/uploadService";
 import socket from "../../lib/socket";
 import useChatStore from "../../store/chatStore";
 import useAuthStore from "../../store/authStore";
+import useChatSettingsStore from "../../store/chatSettingsStore";
+import { useTranslation } from "../../store/languageStore";
 import {
   Paperclip,
   Smile,
@@ -45,8 +47,42 @@ export default function MessageInput({
   const textareaRef = useRef(null);
   const typingTimerRef = useRef(null);
   const isTypingRef = useRef(false);
+  const emojiContainerRef = useRef(null);
+  const emojiBtnRef = useRef(null);
+  const attachContainerRef = useRef(null);
+
+  // Close emoji picker & attachment dropdown on outside click or Escape key
+  useEffect(() => {
+    if (!showEmojiPicker && !showAttachMenu) return;
+    const handleOutside = (e) => {
+      if (
+        emojiContainerRef.current &&
+        !emojiContainerRef.current.contains(e.target) &&
+        !emojiBtnRef.current?.contains(e.target)
+      ) {
+        setShowEmojiPicker(false);
+      }
+      if (attachContainerRef.current && !attachContainerRef.current.contains(e.target)) {
+        setShowAttachMenu(false);
+      }
+    };
+    const handleKey = (e) => {
+      if (e.key === "Escape") {
+        setShowEmojiPicker(false);
+        setShowAttachMenu(false);
+      }
+    };
+    document.addEventListener("mousedown", handleOutside);
+    window.addEventListener("keydown", handleKey);
+    return () => {
+      document.removeEventListener("mousedown", handleOutside);
+      window.removeEventListener("keydown", handleKey);
+    };
+  }, [showEmojiPicker, showAttachMenu]);
 
   const currentUser = useAuthStore((state) => state.user);
+  const enterIsSend = useChatSettingsStore((state) => state.enterIsSend);
+  const { t } = useTranslation();
   const replyingTo = useChatStore((state) => state.replyingTo);
   const setReplyingTo = useChatStore((state) => state.setReplyingTo);
   const sendingMessage = useChatStore((state) => state.sendingMessage);
@@ -82,14 +118,10 @@ export default function MessageInput({
 
   // Voice recording timer
   useEffect(() => {
-    let interval;
-    if (isRecordingVoice) {
-      interval = setInterval(() => {
-        setRecordingSeconds((s) => s + 1);
-      }, 1000);
-    } else {
-      setRecordingSeconds(0);
-    }
+    if (!isRecordingVoice) return;
+    const interval = setInterval(() => {
+      setRecordingSeconds((s) => s + 1);
+    }, 1000);
     return () => clearInterval(interval);
   }, [isRecordingVoice]);
 
@@ -250,7 +282,12 @@ export default function MessageInput({
   };
 
   const handleKeyDown = (e) => {
-    if (e.key === "Enter" && !e.shiftKey) {
+    if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) {
+      e.preventDefault();
+      handleSubmit();
+      return;
+    }
+    if (enterIsSend && e.key === "Enter" && !e.shiftKey) {
       e.preventDefault();
       handleSubmit();
     }
@@ -335,7 +372,10 @@ export default function MessageInput({
 
       {/* Emoji Picker Popup */}
       {showEmojiPicker && (
-        <div className="absolute bottom-16 left-2 sm:left-4 z-30 p-3 rounded-2xl bg-[#081422]/95 backdrop-blur-xl border border-white/15 shadow-2xl animate-in zoom-in-95 duration-150">
+        <div
+          ref={emojiContainerRef}
+          className="absolute bottom-16 left-2 sm:left-4 z-30 p-3 rounded-2xl bg-[#081422]/95 backdrop-blur-xl border border-white/15 shadow-2xl animate-in"
+        >
           <div className="grid grid-cols-8 gap-1">
             {EMOJI_PALETTE.map((emoji) => (
               <button
@@ -411,6 +451,7 @@ export default function MessageInput({
 
           {/* Emoji Trigger Button */}
           <button
+            ref={emojiBtnRef}
             type="button"
             title="Emojis"
             onClick={() => {
@@ -438,7 +479,7 @@ export default function MessageInput({
           </button>
 
           {/* Attachment Popup Menu Trigger */}
-          <div className="relative">
+          <div className="relative" ref={attachContainerRef}>
             <button
               type="button"
               title="Attach document or media"
@@ -498,7 +539,7 @@ export default function MessageInput({
               onChange={handleTextChange}
               onKeyDown={handleKeyDown}
               onPaste={handlePaste}
-              placeholder={selectedFiles.length > 0 ? "Add a caption..." : "Type a message..."}
+              placeholder={selectedFiles.length > 0 ? t("addCaption") : t("typeMessage")}
               rows={1}
               disabled={uploading || sendingMessage}
               className="w-full resize-none max-h-32 py-2.5 px-4 rounded-full bg-white/8 border border-white/10 text-white placeholder-slate-400 focus:outline-none focus:border-[#D9232E]/70 focus:ring-1 focus:ring-[#D9232E]/50 text-[16px] sm:text-sm leading-relaxed transition-all"

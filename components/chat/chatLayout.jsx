@@ -28,6 +28,8 @@ import { getCallHistory } from "../../lib/callHistory";
 
 import useAuthStore from "../../store/authStore";
 import useChatStore from "../../store/chatStore";
+import useLanguageStore from "../../store/languageStore";
+import useChatSettingsStore from "../../store/chatSettingsStore";
 import useSocket from "../../hooks/useSocket";
 import useWebRTC from "../../hooks/useWebRTC";
 
@@ -36,6 +38,7 @@ import {
   getConversationById,
   deleteConversation,
   clearChatMessages,
+  toggleArchiveConversation,
 } from "../../services/conversationService";
 import {
   getMessages,
@@ -82,6 +85,8 @@ import {
   Ban,
   MinusCircle,
   Check,
+  Archive,
+  ArchiveRestore,
 } from "lucide-react";
 
 export default function ChatLayout({ initialConversationId = null }) {
@@ -195,7 +200,12 @@ export default function ChatLayout({ initialConversationId = null }) {
   const [inChatSearchQuery, setInChatSearchQuery] = useState("");
 
   // Notification state
-  const [notificationEnabled, setNotificationEnabled] = useState(false);
+  const [notificationEnabled, setNotificationEnabled] = useState(() => {
+    if (typeof window !== "undefined" && "Notification" in window) {
+      return Notification.permission === "granted";
+    }
+    return false;
+  });
 
   // Responsive sidebar toggle for mobile
   const [showMobileSidebar, setShowMobileSidebar] = useState(!initialConversationId);
@@ -280,6 +290,21 @@ export default function ChatLayout({ initialConversationId = null }) {
     }
   };
 
+  // Hydrate saved display language & document dir (LTR/RTL) + chat settings on mount
+  useEffect(() => {
+    useLanguageStore.getState().hydrateLanguage();
+    useChatSettingsStore.getState().hydrateChatSettings();
+
+    const mq = window.matchMedia?.("(prefers-color-scheme: light)");
+    const handleSystemTheme = () => {
+      if (useChatSettingsStore.getState().theme === "system") {
+        useChatSettingsStore.getState().setTheme("system");
+      }
+    };
+    mq?.addEventListener?.("change", handleSystemTheme);
+    return () => mq?.removeEventListener?.("change", handleSystemTheme);
+  }, []);
+
   // Initialize socket hook
   useSocket();
 
@@ -315,13 +340,6 @@ export default function ChatLayout({ initialConversationId = null }) {
       loadConversations();
     }
   }, [currentUser, initialConversationId]);
-
-  // Check notification permission
-  useEffect(() => {
-    if (typeof window !== "undefined" && "Notification" in window) {
-      setNotificationEnabled(Notification.permission === "granted");
-    }
-  }, []);
 
   const handleToggleNotifications = async () => {
     const granted = await requestNotificationPermission();
@@ -483,6 +501,26 @@ export default function ChatLayout({ initialConversationId = null }) {
   const setReplyingTo = useChatStore((state) => state.setReplyingTo);
   const handleReplyToMessage = (message) => {
     setReplyingTo(message);
+  };
+
+  // Archive / Unarchive conversation (persisted in MongoDB)
+  const handleToggleArchive = async (conversationId = activeConversation?._id) => {
+    setIsHeaderMenuOpen(false);
+    if (!conversationId) return;
+    try {
+      const res = await toggleArchiveConversation(conversationId);
+      const isArchived = Boolean(res?.isArchived);
+      updateConversation({ _id: conversationId, isArchived });
+      if (isArchived && activeConversation?._id === conversationId && activeDockView === "chats") {
+        setActiveConversation(null);
+        setShowMobileSidebar(true);
+      }
+      setHeaderToast(isArchived ? "Chat archived" : "Chat unarchived");
+      setTimeout(() => setHeaderToast(""), 2500);
+    } catch (err) {
+      setHeaderToast(err.response?.data?.message || "Failed to update archive status");
+      setTimeout(() => setHeaderToast(""), 2500);
+    }
   };
 
   // Delete entire conversation with confirmation
@@ -785,6 +823,11 @@ export default function ChatLayout({ initialConversationId = null }) {
                 onLogout={handleLogout}
                 onDeleteConversation={promptDeleteConversation}
                 onClearConversation={promptClearChat}
+                onToggleArchive={handleToggleArchive}
+                onOpenArchived={() => {
+                  setShowMetaAIChat(false);
+                  setActiveDockView("archived");
+                }}
               />
             )}
 
@@ -843,6 +886,7 @@ export default function ChatLayout({ initialConversationId = null }) {
                 viewType={activeDockView}
                 conversations={conversations}
                 onOpenNewGroup={() => setIsNewGroupOpen(true)}
+                onToggleArchive={handleToggleArchive}
                 onSelectConversation={(conv) => {
                   setActiveDockView("chats");
                   handleSelectConversation(conv);
@@ -926,7 +970,7 @@ export default function ChatLayout({ initialConversationId = null }) {
                         />
                       ) : (
                         <div
-                          className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[#6b5643] flex items-center justify-center text-white font-semibold text-xs sm:text-sm shadow-xs group-hover:ring-1 group-hover:ring-[#D9232E] transition-all"
+                          className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-gradient-to-br from-blue-600 to-blue-900 flex items-center justify-center text-white font-semibold text-xs sm:text-sm shadow-xs ring-1 ring-white/15 group-hover:ring-[#D9232E] transition-all"
                         >
                           {isGroup ? <Users className="w-4 h-4 sm:w-5 sm:h-5" /> : getInitials(conversationTitle)}
                         </div>
@@ -1075,14 +1119,16 @@ export default function ChatLayout({ initialConversationId = null }) {
                               type="button"
                               onClick={() => {
                                 setIsHeaderMenuOpen(false);
-                                setHeaderToast("Notifications muted");
+                                const nextMuted = !activeConversation.isMuted;
+                                updateConversation({ ...activeConversation, isMuted: nextMuted });
+                                setHeaderToast(nextMuted ? "Notifications muted" : "Notifications unmuted");
                                 setTimeout(() => setHeaderToast(""), 2500);
                               }}
-                              className="w-full px-4 py-2.5 text-left hover:bg-[#0a1728] hover:text-white flex items-center justify-between transition-colors"
+                              className="w-full px-4 py-2.5 text-left hover:bg-[#0a1728] hover:text-white flex items-center justify-between transition-colors cursor-pointer"
                             >
                               <div className="flex items-center gap-3">
-                                <BellOff className="w-4 h-4 text-[#8696a0]" />
-                                <span>Mute notifications</span>
+                                <BellOff className={`w-4 h-4 ${activeConversation.isMuted ? "text-[#ef4444]" : "text-[#8696a0]"}`} />
+                                <span>{activeConversation.isMuted ? "Unmute notifications" : "Mute notifications"}</span>
                               </div>
                               <ChevronRight className="w-3.5 h-3.5 text-[#8696a0]" />
                             </button>
@@ -1091,10 +1137,9 @@ export default function ChatLayout({ initialConversationId = null }) {
                               type="button"
                               onClick={() => {
                                 setIsHeaderMenuOpen(false);
-                                setHeaderToast("Disappearing messages: Off");
-                                setTimeout(() => setHeaderToast(""), 2500);
+                                setIsContactInfoOpen(true);
                               }}
-                              className="w-full px-4 py-2.5 text-left hover:bg-[#0a1728] hover:text-white flex items-center gap-3 transition-colors"
+                              className="w-full px-4 py-2.5 text-left hover:bg-[#0a1728] hover:text-white flex items-center gap-3 transition-colors cursor-pointer"
                             >
                               <Clock className="w-4 h-4 text-[#8696a0]" />
                               <span>Disappearing messages</span>
@@ -1104,27 +1149,31 @@ export default function ChatLayout({ initialConversationId = null }) {
                               type="button"
                               onClick={() => {
                                 setIsHeaderMenuOpen(false);
-                                setHeaderToast("Added to favourites");
+                                const nextFav = !activeConversation.isFavourite;
+                                updateConversation({ ...activeConversation, isFavourite: nextFav });
+                                setHeaderToast(nextFav ? "Added to favourites" : "Removed from favourites");
                                 setTimeout(() => setHeaderToast(""), 2500);
                               }}
-                              className="w-full px-4 py-2.5 text-left hover:bg-[#0a1728] hover:text-white flex items-center gap-3 transition-colors"
+                              className="w-full px-4 py-2.5 text-left hover:bg-[#0a1728] hover:text-white flex items-center gap-3 transition-colors cursor-pointer"
                             >
-                              <Heart className="w-4 h-4 text-[#8696a0]" />
-                              <span>Add to favourites</span>
+                              <Heart className={`w-4 h-4 ${activeConversation.isFavourite ? "text-[#ef4444] fill-current" : "text-[#8696a0]"}`} />
+                              <span>{activeConversation.isFavourite ? "Remove from favourites" : "Add to favourites"}</span>
                             </button>
 
                             <button
                               type="button"
                               onClick={() => {
                                 setIsHeaderMenuOpen(false);
-                                setHeaderToast("Added to custom list");
+                                const nextPinned = !activeConversation.isPinned;
+                                updateConversation({ ...activeConversation, isPinned: nextPinned });
+                                setHeaderToast(nextPinned ? "Chat pinned to top" : "Chat unpinned");
                                 setTimeout(() => setHeaderToast(""), 2500);
                               }}
-                              className="w-full px-4 py-2.5 text-left hover:bg-[#0a1728] hover:text-white flex items-center justify-between transition-colors"
+                              className="w-full px-4 py-2.5 text-left hover:bg-[#0a1728] hover:text-white flex items-center justify-between transition-colors cursor-pointer"
                             >
                               <div className="flex items-center gap-3">
-                                <FolderPlus className="w-4 h-4 text-[#8696a0]" />
-                                <span>Add to list</span>
+                                <FolderPlus className={`w-4 h-4 ${activeConversation.isPinned ? "text-[#ef4444]" : "text-[#8696a0]"}`} />
+                                <span>{activeConversation.isPinned ? "Unpin chat" : "Pin chat"}</span>
                               </div>
                               <ChevronRight className="w-3.5 h-3.5 text-[#8696a0]" />
                             </button>
@@ -1136,6 +1185,24 @@ export default function ChatLayout({ initialConversationId = null }) {
                             >
                               <Download className="w-4 h-4 text-[#8696a0]" />
                               <span>Export chat</span>
+                            </button>
+
+                            <button
+                              type="button"
+                              onClick={() => handleToggleArchive(activeConversation._id)}
+                              className="w-full px-4 py-2.5 text-left hover:bg-[#0a1728] hover:text-white flex items-center gap-3 transition-colors cursor-pointer"
+                            >
+                              {activeConversation.isArchived ? (
+                                <>
+                                  <ArchiveRestore className="w-4 h-4 text-[#ef4444]" />
+                                  <span>Unarchive chat</span>
+                                </>
+                              ) : (
+                                <>
+                                  <Archive className="w-4 h-4 text-[#8696a0]" />
+                                  <span>Archive chat</span>
+                                </>
+                              )}
                             </button>
 
                             <button
@@ -1356,8 +1423,8 @@ export default function ChatLayout({ initialConversationId = null }) {
               const el = document.getElementById(`msg-${msg._id}`);
               if (el) {
                 el.scrollIntoView({ behavior: "smooth", block: "center" });
-                el.classList.add("ring-2", "ring-violet-500");
-                setTimeout(() => el.classList.remove("ring-2", "ring-violet-500"), 2000);
+                el.classList.add("ring-2", "ring-[#D9232E]", "rounded-2xl");
+                setTimeout(() => el.classList.remove("ring-2", "ring-[#D9232E]", "rounded-2xl"), 2000);
               }
             }, 300);
           }

@@ -190,7 +190,7 @@ export default function GroupSetting({ isOpen, onClose, conversation, onConversa
           {/* Group Icon & Name */}
           <div className="flex flex-col items-center pb-5 border-b border-[#162940] text-center">
             <div
-              className={`w-20 h-20 rounded-full bg-[#534b3e] flex items-center justify-center text-white text-2xl font-bold shadow-sm mb-3 ring-4 ring-[#0d1d31]`}
+              className={`w-20 h-20 rounded-full bg-gradient-to-br from-blue-600 to-blue-900 flex items-center justify-center text-white text-2xl font-bold shadow-sm mb-3 ring-4 ring-[#0d1d31]`}
             >
               {conversation.avatar ? (
                 <img
@@ -299,7 +299,7 @@ export default function GroupSetting({ isOpen, onClose, conversation, onConversa
                         }`}
                       >
                         <div className="flex items-center gap-2">
-                          <div className="w-6 h-6 rounded-full bg-[#534b3e] flex items-center justify-center font-bold text-[10px] text-white">
+                          <div className="w-6 h-6 rounded-full bg-gradient-to-br from-blue-600 to-blue-900 flex items-center justify-center font-bold text-[10px] text-white">
                             {getInitials(user.name)}
                           </div>
                           <span>{user.name}</span>
@@ -367,7 +367,7 @@ export default function GroupSetting({ isOpen, onClose, conversation, onConversa
                           />
                         ) : (
                           <div
-                            className={`w-9 h-9 rounded-full bg-[#534b3e] flex items-center justify-center text-white text-xs font-bold`}
+                            className={`w-9 h-9 rounded-full bg-gradient-to-br from-blue-600 to-blue-900 flex items-center justify-center text-white text-xs font-bold`}
                           >
                             {getInitials(m.name || "User")}
                           </div>

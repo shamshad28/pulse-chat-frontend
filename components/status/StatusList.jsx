@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useState, useEffect } from "react";
 import {
@@ -623,8 +623,8 @@ export default function StatusList({ currentUser, onSendReply }) {
                         setNewStatusMedia("");
                       }}
                       className={`relative h-14 rounded-lg overflow-hidden border-2 transition-all ${selectedBg === bg.url
-                          ? "border-[#D9232E] shadow-md scale-102"
-                          : "border-transparent opacity-70 hover:opacity-100"
+                        ? "border-[#D9232E] shadow-md scale-102"
+                        : "border-transparent opacity-70 hover:opacity-100"
                         }`}
                     >
                       <img src={bg.url} alt={bg.label} className="w-full h-full object-cover" />

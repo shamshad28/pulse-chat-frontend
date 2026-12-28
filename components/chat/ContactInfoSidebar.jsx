@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useState, useMemo } from "react";
 import {
@@ -48,6 +48,28 @@ export default function ContactInfoSidebar({
   const [showQrModal, setShowQrModal] = useState(false);
   const [blocked, setBlocked] = useState(false);
 
+  // Extract shared media, docs, and links from current messages (must stay above early return!)
+  const sharedMedia = useMemo(() => {
+    return (messages || [])
+      .filter((m) => m.type === "image" || (m.attachments && m.attachments.some((a) => a.mimeType?.startsWith("image"))))
+      .map((m) => m.attachments?.[0]?.url || m.content)
+      .filter((url) => url && typeof url === "string" && (url.startsWith("http") || url.startsWith("/uploads")));
+  }, [messages]);
+
+  const sharedDocs = useMemo(() => {
+    return (messages || []).filter(
+      (m) => m.type === "document" || (m.attachments && m.attachments.some((a) => a.mimeType?.includes("pdf") || a.fileName))
+    );
+  }, [messages]);
+
+  const sharedLinks = useMemo(() => {
+    return (messages || []).filter((m) => m.content && /https?:\/\/[^\s]+/.test(m.content));
+  }, [messages]);
+
+  const starredCount = useMemo(() => {
+    return (messages || []).filter((m) => m.isStarred).length;
+  }, [messages]);
+
   if (!isOpen || !conversation) return null;
 
   const isGroup = conversation.type === "group";
@@ -75,28 +97,6 @@ export default function ContactInfoSidebar({
     : otherUser?.about || "Hey there! I am using PulseChat.";
 
   const avatar = isGroup ? conversation.avatar : otherUser?.avatar;
-
-  // Extract shared media, docs, and links from current messages
-  const sharedMedia = useMemo(() => {
-    return messages
-      .filter((m) => m.type === "image" || (m.attachments && m.attachments.some((a) => a.mimeType?.startsWith("image"))))
-      .map((m) => m.attachments?.[0]?.url || m.content)
-      .filter((url) => url && typeof url === "string" && (url.startsWith("http") || url.startsWith("/uploads")));
-  }, [messages]);
-
-  const sharedDocs = useMemo(() => {
-    return messages.filter(
-      (m) => m.type === "document" || (m.attachments && m.attachments.some((a) => a.mimeType?.includes("pdf") || a.fileName))
-    );
-  }, [messages]);
-
-  const sharedLinks = useMemo(() => {
-    return messages.filter((m) => m.content && /https?:\/\/[^\s]+/.test(m.content));
-  }, [messages]);
-
-  const starredCount = useMemo(() => {
-    return messages.filter((m) => m.isStarred).length;
-  }, [messages]);
 
   const handleToggleMute = () => {
     setIsMuted(!isMuted);
@@ -160,7 +160,7 @@ export default function ContactInfoSidebar({
                 className="w-32 h-32 rounded-full object-cover ring-4 ring-[#0d1d31] shadow-lg"
               />
             ) : (
-              <div className="w-32 h-32 rounded-full bg-[#534b3e] flex items-center justify-center text-white font-bold text-4xl shadow-lg ring-4 ring-[#0d1d31]">
+              <div className="w-32 h-32 rounded-full bg-gradient-to-br from-blue-600 to-blue-900 flex items-center justify-center text-white font-bold text-4xl shadow-lg ring-4 ring-[#0d1d31]">
                 {isGroup ? <Users className="w-16 h-16 text-[#d1d7db]" /> : getInitials(title)}
               </div>
             )}
@@ -489,7 +489,7 @@ export default function ContactInfoSidebar({
                     className="flex items-center justify-between py-2 text-xs text-[#e9edef]"
                   >
                     <div className="flex items-center gap-2.5 truncate">
-                      <div className="w-8 h-8 rounded-full bg-[#534b3e] flex items-center justify-center font-bold text-xs text-white flex-shrink-0">
+                      <div className="w-8 h-8 rounded-full bg-gradient-to-br from-blue-600 to-blue-900 flex items-center justify-center font-bold text-xs text-white flex-shrink-0">
                         {member.avatar ? (
                           <img
                             src={member.avatar}

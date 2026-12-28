@@ -4,7 +4,8 @@ import { useEffect, useRef, useState, useLayoutEffect } from "react";
 import MessageBubble from "./MessageBubble";
 import TypingIndicator from "./TypingIndicator";
 import { formatDateDivider } from "../../lib/utils";
-import { ArrowDown, Loader2, X } from "lucide-react";
+import { useTranslation } from "../../store/languageStore";
+import { ArrowDown, Loader2, X, MessageSquare } from "lucide-react";
 
 export default function MessageList({
   messages = [],
@@ -24,6 +25,7 @@ export default function MessageList({
 
   const [showScrollBottom, setShowScrollBottom] = useState(false);
   const [selectedImageModal, setSelectedImageModal] = useState(null);
+  const { t } = useTranslation();
 
   // Preserve scroll position when older messages are prepended
   useLayoutEffect(() => {
@@ -70,9 +72,9 @@ export default function MessageList({
     const el = document.getElementById(`msg-${messageId}`);
     if (el) {
       el.scrollIntoView({ behavior: "smooth", block: "center" });
-      el.classList.add("ring-2", "ring-violet-500", "rounded-3xl");
+      el.classList.add("ring-2", "ring-[#D9232E]", "rounded-2xl");
       setTimeout(() => {
-        el.classList.remove("ring-2", "ring-violet-500", "rounded-3xl");
+        el.classList.remove("ring-2", "ring-[#D9232E]", "rounded-2xl");
       }, 2000);
     }
   };
@@ -111,12 +113,14 @@ export default function MessageList({
       )}
 
       {messages.length === 0 ? (
-        <div className="h-full flex flex-col items-center justify-center text-center py-20 text-zinc-500">
-          <div className="w-16 h-16 rounded-3xl bg-zinc-900 border border-zinc-800 flex items-center justify-center mb-3">
-            💬
+        <div className="h-full flex flex-col items-center justify-center text-center py-20 px-4">
+          <div className="px-7 py-6 rounded-2xl bg-[#081422]/75 border border-white/14 shadow-[0_12px_36px_rgba(0,0,0,0.45)] flex flex-col items-center">
+            <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#A0121E]/30 to-[#D9232E]/20 border border-[#D9232E]/45 flex items-center justify-center mb-3.5 text-[#ef4444]">
+              <MessageSquare className="w-6 h-6" />
+            </div>
+            <p className="font-semibold text-base text-white tracking-tight">{t("noMessagesYet")}</p>
+            <p className="text-xs text-slate-300/80 mt-1">{t("sendMessagePrompt")}</p>
           </div>
-          <p className="font-semibold text-zinc-300">No messages yet</p>
-          <p className="text-xs text-zinc-500 mt-1">Send a message to start the conversation.</p>
         </div>
       ) : (
         messages.map((message, idx) => {

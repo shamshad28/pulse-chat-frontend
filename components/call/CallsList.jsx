@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useState, useMemo, useEffect } from "react";
 import {
@@ -521,7 +521,7 @@ export default function CallsList({
                       className="w-11 h-11 rounded-full object-cover ring-1 ring-[#162940]"
                     />
                   ) : (
-                    <div className="w-11 h-11 rounded-full bg-[#534b3e] flex items-center justify-center text-[#e9edef] font-semibold text-sm shadow-xs">
+                    <div className="w-11 h-11 rounded-full bg-gradient-to-br from-blue-600 to-blue-900 flex items-center justify-center text-[#e9edef] font-semibold text-sm shadow-xs">
                       {call.isGroup ? (
                         <Users className="w-5 h-5 text-[#d1d7db]" />
                       ) : (

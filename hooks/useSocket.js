@@ -13,10 +13,29 @@ export default function useSocket() {
   const activeConversation = useChatStore((state) => state.activeConversation);
 
   const activeConvRef = useRef(activeConversation);
-  activeConvRef.current = activeConversation;
-
   const userRef = useRef(user);
-  userRef.current = user;
+
+  useEffect(() => {
+    activeConvRef.current = activeConversation;
+  }, [activeConversation]);
+
+  useEffect(() => {
+    userRef.current = user;
+  }, [user]);
+
+  useEffect(() => {
+    const restoreTitle = () => {
+      if (document.visibilityState === "visible") {
+        document.title = "PulseChat • Made by Shamshad Khan";
+      }
+    };
+    window.addEventListener("focus", restoreTitle);
+    document.addEventListener("visibilitychange", restoreTitle);
+    return () => {
+      window.removeEventListener("focus", restoreTitle);
+      document.removeEventListener("visibilitychange", restoreTitle);
+    };
+  }, []);
 
   const userId = (user?._id || user?.id)?.toString();
 

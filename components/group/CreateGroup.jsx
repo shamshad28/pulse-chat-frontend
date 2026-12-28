@@ -178,7 +178,7 @@ export default function CreateGroup({ isOpen, onClose, onGroupCreated }) {
                             />
                           ) : (
                             <div
-                              className={`w-9 h-9 rounded-full bg-[#534b3e] flex items-center justify-center font-bold text-white text-xs`}
+                              className={`w-9 h-9 rounded-full bg-gradient-to-br from-blue-600 to-blue-900 flex items-center justify-center font-bold text-white text-xs`}
                             >
                               {getInitials(u.name)}
                             </div>

@@ -74,3 +74,8 @@ export const getOrCreateCommunity = async ({ name, subgroup = "" }) => {
   }
 };
 
+export const toggleArchiveConversation = async (conversationId) => {
+  const response = await api.put(`/api/conversations/${conversationId}/archive`);
+  return response.data;
+};
+

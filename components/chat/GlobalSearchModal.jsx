@@ -18,7 +18,6 @@ export default function GlobalSearchModal({
 
   useEffect(() => {
     if (!isOpen || !query.trim()) {
-      setResults([]);
       return;
     }
 
@@ -39,6 +38,8 @@ export default function GlobalSearchModal({
 
     return () => clearTimeout(timer);
   }, [isOpen, query, onlyCurrentChat, activeConversationId]);
+
+  const visibleResults = query.trim() ? results : [];
 
   if (!isOpen) return null;
 
@@ -93,14 +94,14 @@ export default function GlobalSearchModal({
             <div className="py-12 flex justify-center text-[#D9232E]">
               <Loader2 className="w-6 h-6 animate-spin" />
             </div>
-          ) : results.length === 0 ? (
+          ) : visibleResults.length === 0 ? (
             <div className="py-12 text-center text-sm text-slate-400">
               {query.trim()
                 ? "No messages matching your search query."
                 : "Type to search messages across your chats."}
             </div>
           ) : (
-            results.map((msg, idx) => {
+            visibleResults.map((msg, idx) => {
               const conv = msg.conversation;
               const convName =
                 conv?.type === "group" ? conv.name : msg.sender?.name || "Chat";

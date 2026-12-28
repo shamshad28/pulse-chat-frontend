@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useState, useEffect } from "react";
 import {
@@ -27,11 +27,27 @@ import {
   Trash2,
 } from "lucide-react";
 import useAuthStore from "../../store/authStore";
+import { useTranslation } from "../../store/languageStore";
+import useChatSettingsStore from "../../store/chatSettingsStore";
+import AccountSettingsPanel from "../settings/AccountSettingsPanel";
+import PrivacySettingsPanel from "../settings/PrivacySettingsPanel";
+import HelpSettingsPanel from "../settings/HelpSettingsPanel";
 import { getAvatarColor, getInitials } from "../../lib/utils";
 
 export default function WhatsAppSettingsModal({ isOpen, onClose, onLogout }) {
   const currentUser = useAuthStore((state) => state.user);
   const setUser = useAuthStore((state) => state.setUser);
+  const { t, language, setLanguage, languages } = useTranslation();
+  const theme = useChatSettingsStore((state) => state.theme);
+  const wallpaper = useChatSettingsStore((state) => state.wallpaper);
+  const enterIsSend = useChatSettingsStore((state) => state.enterIsSend);
+  const mediaAutoDownload = useChatSettingsStore((state) => state.mediaAutoDownload);
+  const setTheme = useChatSettingsStore((state) => state.setTheme);
+  const setWallpaper = useChatSettingsStore((state) => state.setWallpaper);
+  const setEnterIsSend = useChatSettingsStore((state) => state.setEnterIsSend);
+  const toggleAutoDownload = useChatSettingsStore((state) => state.toggleAutoDownload);
+  const [langNotice, setLangNotice] = useState("");
+  const [chatNotice, setChatNotice] = useState("");
 
   const [activeTab, setActiveTab] = useState("general"); // 'general' | 'account' | 'chats' | 'notifications' | 'privacy' | 'shortcuts' | 'help'
   const [mobileDetailOpen, setMobileDetailOpen] = useState(false);
@@ -42,18 +58,6 @@ export default function WhatsAppSettingsModal({ isOpen, onClose, onLogout }) {
   const [isEditingName, setIsEditingName] = useState(false);
   const [isEditingAbout, setIsEditingAbout] = useState(false);
 
-  // Live Settings States (Persisted in localStorage)
-  const [theme, setTheme] = useState(() => {
-    if (typeof window !== "undefined") return localStorage.getItem("wa_theme") || "dark";
-    return "dark";
-  });
-
-  const [wallpaper, setWallpaper] = useState(() => {
-    if (typeof window !== "undefined") return localStorage.getItem("wa_wallpaper") || "doodle-dark";
-    return "doodle-dark";
-  });
-
-  const [enterIsSend, setEnterIsSend] = useState(true);
   const [readReceipts, setReadReceipts] = useState(true);
   const [securityNotifications, setSecurityNotifications] = useState(true);
   const [soundEnabled, setSoundEnabled] = useState(true);
@@ -64,32 +68,26 @@ export default function WhatsAppSettingsModal({ isOpen, onClose, onLogout }) {
   const [lowDataMode, setLowDataMode] = useState(false);
   const [cacheCleared, setCacheCleared] = useState(false);
 
-  // Reset mobile view when modal opens or closes
-  useEffect(() => {
-    if (!isOpen) {
-      setMobileDetailOpen(false);
-    }
-  }, [isOpen]);
+  const handleClose = () => {
+    setMobileDetailOpen(false);
+    onClose?.();
+  };
 
   if (!isOpen) return null;
 
+  const flashChatNotice = (msg) => {
+    setChatNotice(msg);
+    setTimeout(() => setChatNotice(""), 2000);
+  };
+
   const handleThemeChange = (newTheme) => {
     setTheme(newTheme);
-    if (typeof window !== "undefined") {
-      localStorage.setItem("wa_theme", newTheme);
-      if (newTheme === "light") {
-        document.documentElement.classList.remove("dark");
-      } else {
-        document.documentElement.classList.add("dark");
-      }
-    }
+    flashChatNotice(`Theme set to ${newTheme}`);
   };
 
   const handleWallpaperChange = (wp) => {
     setWallpaper(wp);
-    if (typeof window !== "undefined") {
-      localStorage.setItem("wa_wallpaper", wp);
-    }
+    flashChatNotice("Chat wallpaper updated");
   };
 
   const handleSaveProfile = () => {
@@ -105,14 +103,21 @@ export default function WhatsAppSettingsModal({ isOpen, onClose, onLogout }) {
   };
 
   const tabLabels = {
-    profile: "Profile",
-    general: "General",
-    account: "Account",
-    chats: "Chats",
-    notifications: "Notifications",
-    privacy: "Privacy",
-    shortcuts: "Keyboard Shortcuts",
-    help: "Help",
+    profile: t("profile"),
+    general: t("general"),
+    account: t("account"),
+    chats: t("chats"),
+    notifications: t("notifications"),
+    privacy: t("privacy"),
+    shortcuts: t("shortcuts"),
+    help: t("help"),
+  };
+
+  const handleLanguageChange = (e) => {
+    const nextLang = e.target.value;
+    setLanguage(nextLang);
+    setLangNotice(nextLang);
+    setTimeout(() => setLangNotice(""), 2500);
   };
 
   return (
@@ -128,10 +133,10 @@ export default function WhatsAppSettingsModal({ isOpen, onClose, onLogout }) {
           <div>
             {/* Header */}
             <div className="p-4 border-b border-[#162940] flex items-center justify-between">
-              <h2 className="text-base font-semibold text-[#e9edef]">Settings</h2>
+              <h2 className="text-base font-semibold text-[#e9edef]">{t("settings")}</h2>
               <button
                 type="button"
-                onClick={onClose}
+                onClick={handleClose}
                 className="p-1.5 rounded-full hover:bg-[#0d1d31] text-[#8696a0] hover:text-[#e9edef] transition-colors"
                 title="Close settings"
               >
@@ -152,7 +157,7 @@ export default function WhatsAppSettingsModal({ isOpen, onClose, onLogout }) {
               }`}
             >
               <div className="flex items-center gap-3 min-w-0 flex-1">
-                <div className="relative w-12 h-12 rounded-full overflow-hidden flex-shrink-0 bg-[#534b3e] flex items-center justify-center font-bold text-base text-white">
+                <div className="relative w-12 h-12 rounded-full overflow-hidden flex-shrink-0 bg-gradient-to-br from-blue-600 to-blue-900 flex items-center justify-center font-bold text-base text-white">
                   {currentUser?.avatar ? (
                     <img src={currentUser.avatar} alt={name} className="w-full h-full object-cover" />
                   ) : (
@@ -170,13 +175,13 @@ export default function WhatsAppSettingsModal({ isOpen, onClose, onLogout }) {
             {/* Navigation Tabs List */}
             <nav className="px-2 space-y-0.5">
               {[
-                { id: "general", label: "General", icon: SettingsIcon },
-                { id: "account", label: "Account", icon: Shield },
-                { id: "chats", label: "Chats", icon: MessageSquare },
-                { id: "notifications", label: "Notifications", icon: Bell },
-                { id: "privacy", label: "Privacy", icon: Lock },
-                { id: "shortcuts", label: "Keyboard shortcuts", icon: Keyboard },
-                { id: "help", label: "Help", icon: HelpCircle },
+                { id: "general", label: t("general"), icon: SettingsIcon },
+                { id: "account", label: t("account"), icon: Shield },
+                { id: "chats", label: t("chats"), icon: MessageSquare },
+                { id: "notifications", label: t("notifications"), icon: Bell },
+                { id: "privacy", label: t("privacy"), icon: Lock },
+                { id: "shortcuts", label: t("shortcuts"), icon: Keyboard },
+                { id: "help", label: t("help"), icon: HelpCircle },
               ].map((tab) => {
                 const IconComp = tab.icon;
                 const isActive = activeTab === tab.id;
@@ -213,7 +218,7 @@ export default function WhatsAppSettingsModal({ isOpen, onClose, onLogout }) {
               className="w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-xs font-medium text-rose-400 hover:bg-rose-500/10 transition-colors"
             >
               <LogOut className="w-4 h-4" />
-              <span>Log out</span>
+              <span>{t("logout")}</span>
             </button>
           </div>
         </div>
@@ -266,7 +271,7 @@ export default function WhatsAppSettingsModal({ isOpen, onClose, onLogout }) {
 
               {/* Avatar section */}
               <div className="flex flex-col items-center">
-                <div className="group relative w-24 h-24 sm:w-32 sm:h-32 rounded-full overflow-hidden bg-[#534b3e] flex items-center justify-center text-3xl sm:text-4xl font-bold text-white shadow-lg ring-4 ring-[#0d1d31]">
+                <div className="group relative w-24 h-24 sm:w-32 sm:h-32 rounded-full overflow-hidden bg-gradient-to-br from-blue-600 to-blue-900 flex items-center justify-center text-3xl sm:text-4xl font-bold text-white shadow-lg ring-4 ring-[#0d1d31]">
                   {currentUser?.avatar ? (
                     <img src={currentUser.avatar} alt={name} className="w-full h-full object-cover" />
                   ) : (
@@ -369,8 +374,8 @@ export default function WhatsAppSettingsModal({ isOpen, onClose, onLogout }) {
           {activeTab === "general" && (
             <div className="space-y-5 w-full max-w-full md:max-w-lg">
               <div>
-                <h3 className="text-base sm:text-lg font-semibold text-white">General</h3>
-                <p className="text-xs text-[#8696a0] mt-0.5">Manage startup, language, audio, and device performance</p>
+                <h3 className="text-base sm:text-lg font-semibold text-white">{t("general")}</h3>
+                <p className="text-xs text-[#8696a0] mt-0.5">{t("generalDesc")}</p>
               </div>
 
               <div className="space-y-3.5">
@@ -378,8 +383,8 @@ export default function WhatsAppSettingsModal({ isOpen, onClose, onLogout }) {
                 <div className="p-3.5 sm:p-4 rounded-xl bg-[#0d1d31] border border-[#172b45] space-y-2">
                   <div className="flex items-center justify-between gap-3">
                     <div className="min-w-0 flex-1">
-                      <h4 className="text-xs sm:text-sm font-semibold text-white">Startup</h4>
-                      <p className="text-[11px] text-[#8696a0] mt-0.5">Start PulseChat automatically when your device boots</p>
+                      <h4 className="text-xs sm:text-sm font-semibold text-white">{t("startup")}</h4>
+                      <p className="text-[11px] text-[#8696a0] mt-0.5">{t("startupDesc")}</p>
                     </div>
                     <label className="relative inline-flex items-center cursor-pointer flex-shrink-0">
                       <input
@@ -393,20 +398,30 @@ export default function WhatsAppSettingsModal({ isOpen, onClose, onLogout }) {
 
                 {/* Language Card */}
                 <div className="p-3.5 sm:p-4 rounded-xl bg-[#0d1d31] border border-[#172b45] space-y-2.5">
-                  <div className="flex items-center gap-2">
-                    <Globe className="w-4 h-4 text-[#D9232E] flex-shrink-0" />
-                    <h4 className="text-xs sm:text-sm font-semibold text-white">Language</h4>
+                  <div className="flex items-center justify-between gap-2">
+                    <div className="flex items-center gap-2">
+                      <Globe className="w-4 h-4 text-[#D9232E] flex-shrink-0" />
+                      <h4 className="text-xs sm:text-sm font-semibold text-white">{t("language")}</h4>
+                    </div>
+                    {langNotice && (
+                      <span className="text-[11px] font-medium text-[#ef4444] flex items-center gap-1">
+                        <Check className="w-3 h-3" />
+                        {t("languageUpdated")}
+                      </span>
+                    )}
                   </div>
+                  <p className="text-[11px] text-[#8696a0]">{t("languageDesc")}</p>
                   <select
-                    defaultValue="English"
-                    className="w-full bg-[#081422] border border-[#172b45] rounded-lg p-2.5 text-xs text-white focus:outline-none focus:border-[#D9232E] transition-colors"
+                    value={language}
+                    onChange={handleLanguageChange}
+                    aria-label={t("language")}
+                    className="w-full bg-[#081422] border border-[#172b45] rounded-lg p-2.5 text-xs text-white focus:outline-none focus:border-[#D9232E] transition-colors cursor-pointer"
                   >
-                    <option value="English">English (United States)</option>
-                    <option value="Hindi">हिन्दी (Hindi)</option>
-                    <option value="Spanish">Español (Spanish)</option>
-                    <option value="French">Français (French)</option>
-                    <option value="Arabic">العربية (Arabic)</option>
-                    <option value="Urdu">اردو (Urdu)</option>
+                    {Object.entries(languages).map(([key, meta]) => (
+                      <option key={key} value={key} className="bg-[#081422] text-white">
+                        {meta.label}
+                      </option>
+                    ))}
                   </select>
                 </div>
 
@@ -418,13 +433,13 @@ export default function WhatsAppSettingsModal({ isOpen, onClose, onLogout }) {
                     ) : (
                       <VolumeX className="w-4 h-4 text-[#8696a0] flex-shrink-0" />
                     )}
-                    <h4 className="text-xs sm:text-sm font-semibold text-white">Typing & Sounds</h4>
+                    <h4 className="text-xs sm:text-sm font-semibold text-white">{t("typingSounds")}</h4>
                   </div>
 
                   <label className="flex items-center justify-between gap-3 text-xs text-[#d1d7db] cursor-pointer pt-1">
                     <div className="min-w-0 flex-1">
-                      <span className="font-medium">Outgoing message audio cues</span>
-                      <p className="text-[11px] text-[#8696a0]">Play audio tone when messages are sent</p>
+                      <span className="font-medium">{t("outgoingAudio")}</span>
+                      <p className="text-[11px] text-[#8696a0]">{t("outgoingAudioDesc")}</p>
                     </div>
                     <input
                       type="checkbox"
@@ -439,8 +454,8 @@ export default function WhatsAppSettingsModal({ isOpen, onClose, onLogout }) {
                 <div className="p-3.5 sm:p-4 rounded-xl bg-[#0d1d31] border border-[#172b45] space-y-2">
                   <div className="flex items-center justify-between gap-3">
                     <div className="min-w-0 flex-1">
-                      <h4 className="text-xs sm:text-sm font-semibold text-white">Low data usage</h4>
-                      <p className="text-[11px] text-[#8696a0] mt-0.5">Conserve mobile bandwidth during calls</p>
+                      <h4 className="text-xs sm:text-sm font-semibold text-white">{t("lowData")}</h4>
+                      <p className="text-[11px] text-[#8696a0] mt-0.5">{t("lowDataDesc")}</p>
                     </div>
                     <input
                       type="checkbox"
@@ -455,8 +470,8 @@ export default function WhatsAppSettingsModal({ isOpen, onClose, onLogout }) {
                 <div className="p-3.5 sm:p-4 rounded-xl bg-[#0d1d31] border border-[#172b45] space-y-2.5">
                   <div className="flex items-center justify-between gap-3">
                     <div className="min-w-0 flex-1">
-                      <h4 className="text-xs sm:text-sm font-semibold text-white">Local storage & cache</h4>
-                      <p className="text-[11px] text-[#8696a0] mt-0.5">Clear temporary cached images, audio and media</p>
+                      <h4 className="text-xs sm:text-sm font-semibold text-white">{t("localCache")}</h4>
+                      <p className="text-[11px] text-[#8696a0] mt-0.5">{t("localCacheDesc")}</p>
                     </div>
                     <button
                       type="button"
@@ -466,7 +481,7 @@ export default function WhatsAppSettingsModal({ isOpen, onClose, onLogout }) {
                       }}
                       className="px-3 py-1.5 rounded-lg bg-[#172b45] hover:bg-[#1d3452] text-xs font-medium text-[#d1d7db] active:scale-95 transition-all flex-shrink-0"
                     >
-                      {cacheCleared ? "Cleared!" : "Clear Cache"}
+                      {cacheCleared ? t("cleared") : t("clearCache")}
                     </button>
                   </div>
                 </div>
@@ -474,61 +489,25 @@ export default function WhatsAppSettingsModal({ isOpen, onClose, onLogout }) {
             </div>
           )}
 
-          {/* 3. Account Tab */}
+          {/* 3. Account Tab (Full real DB-backed interactive panel) */}
           {activeTab === "account" && (
-            <div className="space-y-5 w-full max-w-full md:max-w-lg">
-              <div>
-                <h3 className="text-base sm:text-lg font-semibold text-white">Account</h3>
-                <p className="text-xs text-[#8696a0] mt-0.5">Security, verification, and personal account data</p>
-              </div>
-
-              <div className="space-y-3">
-                <div className="p-3.5 sm:p-4 rounded-xl bg-[#0d1d31] border border-[#172b45] flex items-center justify-between gap-3">
-                  <div className="min-w-0 flex-1">
-                    <div className="text-xs sm:text-sm font-medium text-white">Security notifications</div>
-                    <div className="text-[11px] text-[#8696a0] mt-0.5">
-                      Show security alerts when end-to-end encryption keys change
-                    </div>
-                  </div>
-                  <input
-                    type="checkbox"
-                    checked={securityNotifications}
-                    onChange={(e) => setSecurityNotifications(e.target.checked)}
-                    className="w-4 h-4 accent-[#D9232E] rounded flex-shrink-0"
-                  />
-                </div>
-
-                <div className="p-3.5 sm:p-4 rounded-xl bg-[#0d1d31] border border-[#172b45] flex items-center justify-between gap-3">
-                  <div className="min-w-0 flex-1">
-                    <div className="text-xs sm:text-sm font-medium text-white">Two-step verification</div>
-                    <div className="text-[11px] text-[#8696a0] mt-0.5">
-                      Enabled with security PIN protection
-                    </div>
-                  </div>
-                  <span className="text-[11px] font-semibold text-[#D9232E] bg-[#3b0d14]/80 px-2 py-0.5 rounded border border-[#D9232E]/30 flex-shrink-0">
-                    Active
-                  </span>
-                </div>
-
-                <div className="p-3.5 sm:p-4 rounded-xl bg-[#0d1d31] border border-[#172b45] flex items-center justify-between gap-3 cursor-pointer hover:bg-[#172b45] transition-colors">
-                  <div className="min-w-0 flex-1">
-                    <div className="text-xs sm:text-sm font-medium text-white">Request account information</div>
-                    <div className="text-[11px] text-[#8696a0] mt-0.5">
-                      Download a verified report of your account records
-                    </div>
-                  </div>
-                  <ChevronRight className="w-4 h-4 text-[#8696a0] flex-shrink-0" />
-                </div>
-              </div>
-            </div>
+            <AccountSettingsPanel onClose={handleClose} />
           )}
 
-          {/* 4. Chats Tab (Theme, Wallpaper, Enter is Send) */}
+          {/* 4. Chats Tab (Live Theme, Wallpaper, Enter is Send, Media Auto-Download) */}
           {activeTab === "chats" && (
             <div className="space-y-5 w-full max-w-full md:max-w-lg">
-              <div>
-                <h3 className="text-base sm:text-lg font-semibold text-white">Chats</h3>
-                <p className="text-xs text-[#8696a0] mt-0.5">Theme, wallpapers, and chat composer preferences</p>
+              <div className="flex items-start justify-between gap-3">
+                <div>
+                  <h3 className="text-base sm:text-lg font-semibold text-white">{t("chats")}</h3>
+                  <p className="text-xs text-[#8696a0] mt-0.5">Theme, wallpapers, and chat composer preferences</p>
+                </div>
+                {chatNotice && (
+                  <span className="text-[11px] font-medium text-[#ef4444] flex items-center gap-1 flex-shrink-0">
+                    <Check className="w-3.5 h-3.5" />
+                    {chatNotice}
+                  </span>
+                )}
               </div>
 
               {/* Theme Selector */}
@@ -540,21 +519,24 @@ export default function WhatsAppSettingsModal({ isOpen, onClose, onLogout }) {
                     { id: "light", label: "Light", icon: Sun },
                     { id: "system", label: "System Default", icon: Monitor },
                     { id: "amoled", label: "AMOLED Black", icon: Moon },
-                  ].map((t) => {
-                    const IconC = t.icon;
+                  ].map((opt) => {
+                    const IconC = opt.icon;
                     return (
                       <button
-                        key={t.id}
+                        key={opt.id}
                         type="button"
-                        onClick={() => handleThemeChange(t.id)}
-                        className={`p-2.5 sm:p-3 rounded-xl border flex items-center gap-2 text-xs font-medium transition-all ${
-                          theme === t.id
-                            ? "bg-[#081422] border-[#D9232E] text-[#D9232E]"
-                            : "bg-[#081422]/50 border-[#172b45] text-[#8696a0] hover:text-white"
+                        onClick={() => handleThemeChange(opt.id)}
+                        className={`p-2.5 sm:p-3 rounded-xl border flex items-center justify-between gap-2 text-xs font-medium transition-all cursor-pointer ${
+                          theme === opt.id
+                            ? "bg-[#3b0d14]/60 border-[#D9232E] text-white"
+                            : "bg-[#081422]/60 border-[#172b45] text-[#8696a0] hover:text-white hover:border-white/25"
                         }`}
                       >
-                        <IconC className="w-4 h-4 flex-shrink-0" />
-                        <span className="truncate">{t.label}</span>
+                        <span className="flex items-center gap-2 min-w-0">
+                          <IconC className={`w-4 h-4 flex-shrink-0 ${theme === opt.id ? "text-[#ef4444]" : ""}`} />
+                          <span className="truncate">{opt.label}</span>
+                        </span>
+                        {theme === opt.id && <Check className="w-3.5 h-3.5 text-[#ef4444] flex-shrink-0" />}
                       </button>
                     );
                   })}
@@ -564,64 +546,74 @@ export default function WhatsAppSettingsModal({ isOpen, onClose, onLogout }) {
               {/* Chat Wallpaper Chooser */}
               <div className="p-3.5 sm:p-4 rounded-xl bg-[#0d1d31] border border-[#172b45] space-y-3">
                 <h4 className="text-xs sm:text-sm font-semibold text-white">Chat Wallpaper</h4>
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
                   {[
-                    { id: "doodle-dark", label: "Doodle Dark", bg: "bg-[#081422]" },
+                    { id: "spider-rain", label: "Spider-Man Rain", bg: "bg-[url('/spider-rain-bg.jpg')] bg-cover bg-center" },
+                    { id: "doodle-dark", label: "Doodle Dark", bg: "bg-[#0b141a]" },
                     { id: "teal", label: "Forest Teal", bg: "bg-[#054740]" },
-                    { id: "navy", label: "Midnight Navy", bg: "bg-[#0f172a]" },
+                    { id: "navy", label: "Midnight Navy", bg: "bg-[#0b1f3a]" },
                     { id: "charcoal", label: "Charcoal", bg: "bg-[#18181b]" },
                   ].map((wp) => (
                     <button
                       key={wp.id}
                       type="button"
                       onClick={() => handleWallpaperChange(wp.id)}
-                      className={`h-14 sm:h-16 rounded-xl border-2 flex flex-col items-center justify-center p-1 text-[10px] font-medium transition-all ${wp.bg} ${
-                        wallpaper === wp.id ? "border-[#D9232E] shadow-md scale-102" : "border-transparent opacity-70 hover:opacity-100"
+                      className={`relative h-14 sm:h-16 rounded-xl border-2 flex flex-col items-center justify-center p-1 text-[10px] font-semibold transition-all overflow-hidden cursor-pointer ${wp.bg} ${
+                        wallpaper === wp.id ? "border-[#D9232E] shadow-[0_0_12px_rgba(217,35,46,0.45)]" : "border-white/10 opacity-80 hover:opacity-100"
                       }`}
                     >
-                      {wallpaper === wp.id && <Check className="w-3.5 h-3.5 text-[#D9232E]" />}
-                      <span className="text-white mt-0.5 truncate">{wp.label}</span>
+                      <span className="absolute inset-0 bg-black/35 pointer-events-none" />
+                      {wallpaper === wp.id && <Check className="relative z-10 w-3.5 h-3.5 text-[#ef4444]" />}
+                      <span className="relative z-10 text-white mt-0.5 truncate px-1 drop-shadow">{wp.label}</span>
                     </button>
                   ))}
                 </div>
               </div>
 
               {/* Enter is Send Toggle */}
-              <div className="p-3.5 sm:p-4 rounded-xl bg-[#0d1d31] border border-[#172b45] flex items-center justify-between gap-3">
+              <label className="p-3.5 sm:p-4 rounded-xl bg-[#0d1d31] border border-[#172b45] flex items-center justify-between gap-3 cursor-pointer hover:border-white/20 transition-colors">
                 <div className="min-w-0 flex-1">
                   <div className="text-xs sm:text-sm font-medium text-white">Enter is Send</div>
                   <div className="text-[11px] text-[#8696a0] mt-0.5">
-                    Pressing Enter on keyboard will dispatch your message
+                    {enterIsSend
+                      ? "Press Enter to send, Shift+Enter for new line"
+                      : "Press Enter for new line, Ctrl+Enter to send"}
                   </div>
                 </div>
                 <input
                   type="checkbox"
                   checked={enterIsSend}
-                  onChange={(e) => setEnterIsSend(e.target.checked)}
-                  className="w-4 h-4 accent-[#D9232E] rounded flex-shrink-0"
+                  onChange={(e) => {
+                    setEnterIsSend(e.target.checked);
+                    flashChatNotice(e.target.checked ? "Enter sends messages" : "Ctrl+Enter sends messages");
+                  }}
+                  className="w-4 h-4 accent-[#D9232E] rounded flex-shrink-0 cursor-pointer"
                 />
-              </div>
+              </label>
 
-              {/* Media Auto-Download */}
-              <div className="p-3.5 sm:p-4 rounded-xl bg-[#0d1d31] border border-[#172b45] space-y-2">
+              {/* Media Auto-Download (Persisted) */}
+              <div className="p-3.5 sm:p-4 rounded-xl bg-[#0d1d31] border border-[#172b45] space-y-2.5">
                 <h4 className="text-xs sm:text-sm font-semibold text-white">Media auto-download</h4>
-                <div className="grid grid-cols-2 gap-2 text-xs text-[#d1d7db]">
-                  <label className="flex items-center gap-2 cursor-pointer">
-                    <input type="checkbox" defaultChecked className="accent-[#D9232E]" />
-                    <span>Photos</span>
-                  </label>
-                  <label className="flex items-center gap-2 cursor-pointer">
-                    <input type="checkbox" defaultChecked className="accent-[#D9232E]" />
-                    <span>Audio</span>
-                  </label>
-                  <label className="flex items-center gap-2 cursor-pointer">
-                    <input type="checkbox" className="accent-[#D9232E]" />
-                    <span>Videos</span>
-                  </label>
-                  <label className="flex items-center gap-2 cursor-pointer">
-                    <input type="checkbox" defaultChecked className="accent-[#D9232E]" />
-                    <span>Documents</span>
-                  </label>
+                <div className="grid grid-cols-2 gap-2.5 text-xs text-[#d1d7db]">
+                  {[
+                    { key: "photos", label: "Photos" },
+                    { key: "audio", label: "Audio" },
+                    { key: "videos", label: "Videos" },
+                    { key: "documents", label: "Documents" },
+                  ].map((item) => (
+                    <label key={item.key} className="flex items-center gap-2 cursor-pointer select-none">
+                      <input
+                        type="checkbox"
+                        checked={Boolean(mediaAutoDownload[item.key])}
+                        onChange={() => {
+                          toggleAutoDownload(item.key);
+                          flashChatNotice("Auto-download saved");
+                        }}
+                        className="w-4 h-4 accent-[#D9232E] rounded cursor-pointer"
+                      />
+                      <span>{item.label}</span>
+                    </label>
+                  ))}
                 </div>
               </div>
             </div>
@@ -683,70 +675,8 @@ export default function WhatsAppSettingsModal({ isOpen, onClose, onLogout }) {
             </div>
           )}
 
-          {/* 6. Privacy Tab */}
-          {activeTab === "privacy" && (
-            <div className="space-y-5 w-full max-w-full md:max-w-lg">
-              <div>
-                <h3 className="text-base sm:text-lg font-semibold text-white">Privacy</h3>
-                <p className="text-xs text-[#8696a0] mt-0.5">Read receipts, activity visibility, and message timers</p>
-              </div>
-
-              <div className="space-y-3">
-                {/* Read receipts */}
-                <div className="p-3.5 sm:p-4 rounded-xl bg-[#0d1d31] border border-[#172b45] flex items-center justify-between gap-3">
-                  <div className="min-w-0 flex-1">
-                    <div className="text-xs sm:text-sm font-medium text-white">Read receipts (Blue ticks)</div>
-                    <div className="text-[11px] text-[#8696a0] mt-0.5">
-                      If turned off, read receipts won't be sent or received for 1:1 chats.
-                    </div>
-                  </div>
-                  <input
-                    type="checkbox"
-                    checked={readReceipts}
-                    onChange={(e) => setReadReceipts(e.target.checked)}
-                    className="w-4 h-4 accent-[#D9232E] rounded flex-shrink-0"
-                  />
-                </div>
-
-                {/* Last seen & online */}
-                <div className="p-3.5 sm:p-4 rounded-xl bg-[#0d1d31] border border-[#172b45] flex items-center justify-between gap-3 flex-wrap sm:flex-nowrap">
-                  <div className="min-w-0 flex-1">
-                    <div className="text-xs sm:text-sm font-medium text-white">Last seen & online</div>
-                    <div className="text-[11px] text-[#8696a0] mt-0.5">Control who can see your online presence</div>
-                  </div>
-                  <select
-                    value={lastSeenPrivacy}
-                    onChange={(e) => setLastSeenPrivacy(e.target.value)}
-                    className="bg-[#081422] border border-[#172b45] rounded-lg px-2.5 py-1.5 text-xs text-white focus:outline-none flex-shrink-0"
-                  >
-                    <option value="Everyone">Everyone</option>
-                    <option value="My contacts">My contacts</option>
-                    <option value="Nobody">Nobody</option>
-                  </select>
-                </div>
-
-                {/* Disappearing messages */}
-                <div className="p-3.5 sm:p-4 rounded-xl bg-[#0d1d31] border border-[#172b45] flex items-center justify-between gap-3 flex-wrap sm:flex-nowrap">
-                  <div className="min-w-0 flex-1">
-                    <div className="text-xs sm:text-sm font-medium text-white">Default message timer</div>
-                    <div className="text-[11px] text-[#8696a0] mt-0.5">
-                      Start new chats with auto-clearing timer
-                    </div>
-                  </div>
-                  <select
-                    value={disappearingTimer}
-                    onChange={(e) => setDisappearingTimer(e.target.value)}
-                    className="bg-[#081422] border border-[#172b45] rounded-lg px-2.5 py-1.5 text-xs text-white focus:outline-none flex-shrink-0"
-                  >
-                    <option value="Off">Off</option>
-                    <option value="24 hours">24 hours</option>
-                    <option value="7 days">7 days</option>
-                    <option value="90 days">90 days</option>
-                  </select>
-                </div>
-              </div>
-            </div>
-          )}
+          {/* 6. Privacy Tab (Full real DB-backed interactive panel) */}
+          {activeTab === "privacy" && <PrivacySettingsPanel />}
 
           {/* 7. Keyboard Shortcuts */}
           {activeTab === "shortcuts" && (
@@ -785,50 +715,8 @@ export default function WhatsAppSettingsModal({ isOpen, onClose, onLogout }) {
             </div>
           )}
 
-          {/* 8. Help Tab */}
-          {activeTab === "help" && (
-            <div className="space-y-5 w-full max-w-full md:max-w-lg">
-              <div>
-                <h3 className="text-base sm:text-lg font-semibold text-white">Help</h3>
-                <p className="text-xs text-[#8696a0] mt-0.5">About PulseChat, license, and developer info</p>
-              </div>
-
-              <div className="p-3.5 sm:p-4 rounded-xl bg-[#0d1d31] border border-[#172b45] space-y-3.5 text-xs">
-                <div className="flex items-center justify-between">
-                  <div className="text-sm font-semibold text-[#D9232E]">
-                    PulseChat Desktop & Web
-                  </div>
-                  <span className="text-[10px] text-[#8696a0] bg-[#081422] px-2 py-0.5 rounded-full border border-[#172b45]">
-                    v2.24.18
-                  </span>
-                </div>
-
-                <div className="p-3 rounded-lg bg-[#081422] border border-[#172b45] flex items-center gap-3">
-                  <div className="w-9 h-9 rounded-full bg-[#D9232E]/20 text-[#D9232E] flex items-center justify-center font-bold text-sm flex-shrink-0">
-                    SK
-                  </div>
-                  <div className="min-w-0 flex-1">
-                    <div className="font-semibold text-white">Made by Shamshad Khan</div>
-                    <div className="text-[11px] text-[#8696a0] truncate">
-                      Real-time messaging, audio & video calling
-                    </div>
-                  </div>
-                </div>
-
-                <div className="border-t border-[#172b45] pt-3 space-y-2">
-                  <a href="#" className="block text-[#D9232E] hover:underline">
-                    Help Center & FAQs
-                  </a>
-                  <a href="#" className="block text-[#D9232E] hover:underline">
-                    Terms & Privacy Policy
-                  </a>
-                  <a href="#" className="block text-[#D9232E] hover:underline">
-                    Licenses & Third-Party Notices
-                  </a>
-                </div>
-              </div>
-            </div>
-          )}
+          {/* 8. Help Tab (Interactive FAQs, Terms, Licenses, Bug Report & Live Status) */}
+          {activeTab === "help" && <HelpSettingsPanel />}
         </div>
       </div>
     </div>
